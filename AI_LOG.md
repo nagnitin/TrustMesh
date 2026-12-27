@@ -38,3 +38,8 @@ A screenshot review caught an empty status badge and a preview instruction left 
 Codex compared the three attacks against the brief. The old review fixture tried to reward an unrelated analyst. Echo and Echo2 now try to boost Luna, an account with the same test owner. The ledger still credits verified work only. The audit also found an empty decision list on Stop before assignment.
 
 Atlas now builds a typed calculation plan from the metric, input and prior verdict, checks worker tool access and binds the plan to signed work. A mismatch triggers a new two-book calculation and weekly reconciliation. Codex added tests for unavailable tools, no eligible replacement, signature binding, shared ownership and six retry paths. All 27 Python tests passed. The local demo uses a trusted process and synthetic profiles.
+
+## 10. Live playback, evaluation lab and rubric audit
+Codex wrote the five-scene controller, automatic live captions, speed and pause controls, interactive evidence charts, browser tests, judging checklist and one-page PDF. The lab reads stored trial summaries instead of copying headline values. The audit distinguishes executed fixtures from claims about a production network. A rendered page check verified the report fits one page.
+
+Chrome checks passed for stopping before assignment, pausing, resuming and stopping playback, all five scenes, four chart metrics, the 30-seed drill-down, narrow layout and missing-tool routing. Python checks reproduced the 800 benchmark rows excluding timings, learning stream, 1,200 task validations and 3,600 paired routing jobs. The new console uses port 8768 to leave earlier active instances undisturbed.

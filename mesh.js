@@ -59,7 +59,7 @@ function inspect(){
   const fallback=decision.without[focus];
   const notes=r.events.filter(e=>e.worker===focus && e.diagnosis && e.attempt===index+1);
   const links=r.edges.filter(e=>[e.source,e.target].includes(focus)).map(e=>e.source+' → '+e.target+' × '+e.count);
-  $('detail').innerHTML='<h3>'+focus+'</h3><p>'+roles[p.skill]+' · Owner '+p.owner+' · '+p.permission+'</p>'+
+  $('detail').innerHTML='<h3>'+focus+'</h3><p>'+roles[p.skill]+' · Owner '+p.owner+' · '+p.permission+'</p>'+(p.tools.length?'<details><summary>Calculation tools</summary>'+p.tools.join(' · ')+'</details>':'')+
     '<div class="stats"><div><small>TRUST NOW</small><strong>'+pct(p.score)+'</strong></div><div><small>VERDICTS</small><strong>'+p.count+'</strong></div></div>'+
     (candidate?'<b>Tier '+candidate.tier+' · '+pct(candidate.predicted)+' estimated success</b><p>At selection · '+(candidate.seen?candidate.successes+' of '+candidate.seen+' verified tasks succeeded in this context. ':'No prior tasks in this context. ')+'Calibration prior '+pct(candidate.prior)+'.</p>':'<p>'+(decision.selected.excluded[focus]||'Outside this selection')+'</p>')+
     notes.map(e=>'<div class="note">'+e.diagnosis+' · Updated estimate '+pct(e.posterior.predicted)+'.</div>').join('')+
@@ -77,6 +77,8 @@ function selectAttempt(i,keep=false){
     '<p>Without circles → <b>'+(decision.global_policy.winner?.name||'None')+'</b><br>Lifetime ranking → <b>'+(decision.lifetime?.name||'None')+'</b></p>'+
     '<details><summary>Eligibility and scoring</summary><p>Nearest tier first, then estimated success for this type of task. Two prior observations anchor the estimate. Scores here are frozen at selection.</p>'+
     Object.entries(decision.selected.excluded).map(([n,s])=>n+' · '+s).join('<br>')+'</details>';
+  const plan=decision.plan||r.plan;
+  $('workPlan').innerHTML='<small>ATLAS PLAN</small><b>'+plan.source+'</b><span>→</span>'+plan.operation+'<span>→</span>'+plan.checks.join(' + ')+'<div>'+plan.reason+'</div>';
   draw();inspect();
 }
 narrow.addEventListener('change',()=>{positions=layout();zoom=1;if(r)draw()});
@@ -103,11 +105,15 @@ $('attempt').onchange=()=>selectAttempt(Number($('attempt').value));
 function timeline(e){
   const note=e.path?e.path.join(' → ')+' · auditor '+e.auditor+' · '+e.discovery_us+' µs':
     e.mismatches?e.worker+' '+pct(e.before)+' → '+pct(e.after)+' · '+e.diagnosis+' SQL '+money(e.expected_amount)+' · '+e.audit_us+' µs':
-    e.target?e.test_actor+' → '+e.target+' · both scores unchanged':e.store?e.actor+' · '+e.tool+' · '+e.store+' · '+money(e.amount):e.excluded?'Excluded '+e.excluded:'';
+    e.target?e.test_actor+' → '+e.target+' · target '+pct(e.before)+' → '+pct(e.after)+' · sender gains 0':e.store?e.actor+' · '+e.tool+' · '+e.store+' · '+money(e.amount):e.excluded?'Excluded '+e.excluded:'';
   return '<div class="event"><small>'+String(e.seq).padStart(2,'0')+'</small><div><strong class="'+(e.mismatches?.length||e.target?'bad':'good')+'">'+e.kind+'</strong><p>'+note+'</p></div></div>';
 }
 function terminal(){return ['ACCEPTED','ABSTAINED','STOPPED'].includes(r?.state)}
 function controls(){
+  $('tour').disabled=!r||playing||busy;
+  $('lab').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
+  $('scenario').disabled=$('retry').disabled=playing||busy;
+
   $('step').disabled=$('go').disabled=terminal()||playing||busy||dirty;
   $('plan').disabled=$('prompt').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
   for(const b of $('samples').children)b.disabled=$('plan').disabled;
@@ -130,7 +136,7 @@ function show(data){
   $('result').textContent=a?'Verified · '+message:terminal()?'No result released':r.task.label;
   $('trace').innerHTML=r.events.map(timeline).join('')||'<p>Run the workflow or step through one decision at a time.</p>';
   $('trace').scrollTop=$('trace').scrollHeight;
-  $('registry').innerHTML=table(['Agent','Owner','Skill','Permission','Verdicts','Trust'],r.profiles.map(p=>[p.name,p.owner,p.skill,p.permission,p.count,pct(p.score)]));
+  $('registry').innerHTML=table(['Agent','Owner','Skill','Permission','Verdicts','Trust','Tools'],r.profiles.map(p=>[p.name,p.owner,p.skill,p.permission,p.count,pct(p.score),p.tools.join(', ')||'—']));
   const latest=r.decisions.length-(r.preview?0:1);
   selectAttempt(latest,same&&latest===index);
 }
@@ -162,21 +168,6 @@ $('stop').onclick=()=>{halt();send('stop')};$('reset').onclick=$('retry').onchan
 $('next').onclick=()=>send('next/refunds');$('standard').onclick=()=>send('next/standard');
 function tab(lab){$('bench').hidden=!lab;$('desk').hidden=lab;$('lab').className=lab?'active':'';$('live').className=lab?'':'active'}
 $('lab').onclick=()=>tab(true);$('live').onclick=()=>tab(false);
-fetch('/summary').then(r=>r.json()).then(rows=>$('comparison').innerHTML=table(['Condition','Policy','Correct','Wrong','Withheld','Avg attempts'],rows.map(r=>[r.condition,({A:'Global',B:'Social',C:'Global + retry',D:'Social + retry'})[r.policy],r.correct+'/'+r.n,r.wrong,r.abstained,r.attempts])));
-fetch('/learning').then(r=>r.json()).then(data=>{
-  for(const [mode,rows] of Object.entries(data)){
-    const label=document.createElement('h3');label.textContent=mode+' · '+rows.filter(x=>!x.first_ok).length+' first-choice errors';
-    const strip=document.createElement('div');strip.className='strip';
-    rows.forEach((x,i)=>{
-      const button=document.createElement('button');button.textContent=i+1;button.className=x.first_ok?'':'miss';
-      button.title=mode+' · Case '+(i+1)+' · '+x.context+' · '+x.worker+' · '+x.attempts+' attempt(s)';
-      button.onfocus=button.onmouseenter=button.onclick=()=>$('explain').textContent=button.title;
-      strip.append(button);
-    });
-    $('series').append(label,strip);
-  }
-  $('explain').textContent='Coral marks a failed first choice. Both policies completed all 14 tasks after recovery.';
-});
 const examples=[
   ['Decline','Which store had the largest drop in net sales?'],
   ['Growth','Where did net sales rise the most?'],
@@ -202,9 +193,4 @@ $('ask').onsubmit=e=>{
   halt();
   send('reset/'+$('scenario').value+'/'+Number($('retry').checked),$('prompt').value);
 };
-fetch('/validation').then(v=>v.json()).then(v=>{
-  $('validation').innerHTML='<strong>'+v.exact+' / '+v.prompts.length+' matching interpretations · '+v.false_accept+' false acceptances</strong>'+
-    table(['Condition','Runs','Correct','Wrong','Withheld','Attempts'],Object.entries(v.cases).map(([name,x])=>[name,x.runs,x.correct||0,x.wrong||0,x.withheld||0,x.attempts]));
-  $('language').innerHTML=table(['Question','Expected','Observed'],v.prompts.map(x=>[x.question||'(blank)',x.expected,x.actual]));
-});
-send('state');
+document.addEventListener('DOMContentLoaded',()=>send('state'));

@@ -25,8 +25,10 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
-        elif path in ("/mesh.js", "/mesh.css"):
+        elif path in ("/mesh.js", "/mesh.css", "/lab.js", "/playback.js"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
+        elif path == "/streams":
+            self.reply((ROOT/"evidence"/"streams.json").read_bytes())
         elif path == "/validation":
             self.reply((ROOT/"evidence"/"validation.json").read_bytes())
         elif path == "/learning":
@@ -71,17 +73,20 @@ class Handler(BaseHTTPRequestHandler):
         profiles = [dict(name=n, **asdict(p), score=r.reg.score(n, p.skill),
                          count=len(r.reg.history(n, p.skill)))
                     for n, p in r.reg.profiles.items()]
+        for p in profiles:
+            if p["skill"] != "net-sales":
+                p["tools"] = []
         links = {}
         for receipt in r.reg.receipts.values():
             if receipt.passed and receipt.issuer in r.reg.profiles:
                 pair = receipt.issuer, receipt.worker
                 links[pair] = links.get(pair, 0) + 1
         edges = [dict(source=a, target=b, count=n) for (a,b), n in links.items()]
-        preview = r.planner.snapshot(r.floor, r.blocked) if r.state == "DISCOVER" else None
+        preview = r.planner.snapshot(r.floor, r.blocked) if r.state == "DISCOVER" or not r.decisions else None
         self.reply(json.dumps(dict(**r.trace(), profiles=profiles, edges=edges, preview=preview)).encode())
 
 
-def server(port=8767):
+def server(port=8768):
     httpd = HTTPServer(("127.0.0.1", port), Handler)
     httpd.run = Run()
     return httpd
@@ -89,5 +94,5 @@ def server(port=8767):
 
 if __name__ == "__main__":
     with server() as httpd:
-        print("TrustMesh at http://127.0.0.1:8767", flush=True)
+        print("TrustMesh at http://127.0.0.1:8768", flush=True)
         httpd.serve_forever()

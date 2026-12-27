@@ -4,6 +4,8 @@
 
 This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
 
+**[Judging audit](JUDGING.md) · [One-page design and AI summary](TrustMesh.pdf) · [Full AI log](AI_LOG.md)**
+
 ## Start the console
 
 Use Python 3.12. These commands use PowerShell from the repository root.
@@ -15,13 +17,15 @@ python -m venv .venv
 .venv\Scripts\python.exe app.py
 ~~~
 
-Open [the local console](http://127.0.0.1:8767). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
+Open [the local console](http://127.0.0.1:8768). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
+
+**Play judge demo** runs the normal task, impersonation, self-serving reviews, bad work and safe failure in order. It resets the current case and uses live signed calculations. Pause, resume, set 0.5× to 4× speed or stop the sequence. The tour is local and uses a fresh synthetic fixture per scene. For a single case, use these controls.
 
 1. Run **Normal workflow**. Compare the direct collaborator with the global candidate in the Partner ranking panel.
 2. Select **Bad work + recovery**. Step through the rejection and the Atlas → Iris → Orion referral. The alternative route uses the same pre-decision scores.
 3. Clear **Allow retry** and run again. The system withholds the answer. Try Stop before verification to cancel without a penalty.
 4. Try the two identity and review scenarios. The invalid messages are refused. A legitimate task then continues. Save trace exports a JSON record without signing keys.
-5. Open **Evaluation lab** for the committed seed-42 experiment. Changing scenario, retry settings or resetting starts a fresh fixture.
+5. Open **Evaluation lab** to compare errors, releases, abstentions and attempts. Expand the sequence table for seed-level evidence or download the paired JSON. Changing scenario, retry settings or resetting starts a fresh fixture.
 
 ## Ask Atlas
 
@@ -66,6 +70,7 @@ python -m trustmesh.validation
 python -m trustmesh.streams
 python -m trustmesh.cli --scenario normal --global-only
 python -m trustmesh.cli --scenario all-fail
+python -m trustmesh.cli --scenario tool-gap
 python -m trustmesh.cli --stop-after 2
 python -m trustmesh.evaluate --seed 42 --cases 50
 python -m trustmesh.drift
@@ -73,7 +78,13 @@ python -m trustmesh.drift
 
 The benchmark writes fresh trials.csv and summary.json to results/. The console reads the frozen [summary](evidence/summary.json). Inspect [raw runs](evidence/trials.csv) and the [shift experiment](evidence/drift.txt). Timings vary by machine.
 
+For an optional browser smoke test, run the server on port 8768 with no active user. With Chrome and the Playwright Node package available, run `node tests/console.cjs`. This resets the local demo session. The app itself needs neither Node nor Playwright.
+
 ## How the network decides
+
+The planner turns the task and ledger into an executable source, reduction and check list. The candidate must have access to the selected tool. Missing calculation tool limits Nova to gross totals so an input with refunds routes through Iris to Orion. The signed assignment binds the plan. On rejection the replacement computes separate gross and refund books, combines the weekly aggregates and submits the result for SQL verification and conservation checks. A worker cannot choose an easier retry path.
+
+
 
 - **Atlas** searches direct collaborators, two-hop referrals, vetted specialists and then other registered workers. Each edge points to successful calibration or task evidence. The scheduler filters eligibility before ranking by context estimate, then sample count and ID. Lifetime mode uses (successes + 1) / (verdicts + 2). The same selector with circles disabled supplies the alternative choice.
 - **Nova or Orion** computes net sales in Python using integer paise. **Sentinel**, selected under a separate owner, independently aggregates original rows in SQLite and compares totals, store, amount and row coverage. Global newcomers get an additional conservation check.
@@ -87,7 +98,7 @@ The social search draws on prior work on multi-tier emergency escalation in Trus
 | Local fixture | Behavior |
 |---|---|
 | Impersonation | A test signer submits in place of Nova. Signature mismatch. Both scores unchanged at refusal. |
-| Fake reviews | Two unsolicited positive reviews receive no credit. No relationship is created. |
+| Fake reviews | Echo and Echo2 try to boost Luna under the same owner. Both reviews receive no credit. No relationship is created. |
 | Bad work | Nova-Test drops from 10/11 to 10/12. Orion completes the replacement task and rises from 5/6 to 6/7. |
 | Universal failure | Both attempts fail. No result is released. |
 
