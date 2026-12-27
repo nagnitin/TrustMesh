@@ -1,0 +1,81 @@
+"""Transparent agent policies. Learning consumes audited outcomes only."""
+from copy import copy
+from dataclasses import replace
+from .circles import SKILL
+from .sales import analyze, audit
+
+
+def context(rows):
+    return "refunds" if any(row[4] for row in rows) else "standard"
+
+
+def estimate(registry, name, segment):
+    """Beta posterior mean with two pseudo-observations from calibration."""
+    receipts = [r for r in registry.receipts.values()
+                if r.worker == name and r.skill == SKILL]
+    baseline = [r.passed for r in receipts if not r.segment]
+    history = [r.passed for r in receipts if r.segment == segment]
+    prior = (sum(baseline) + 1) / (len(baseline) + 2)
+    return dict(prior=prior, seen=len(history), successes=sum(history),
+                predicted=(2 * prior + sum(history)) / (2 + len(history)))
+
+
+class Planner:
+    def __init__(self, reg, rows, social=True, adaptive=True):
+        self.reg, self.segment = reg, context(rows)
+        self.social, self.adaptive = social, adaptive
+
+    def rank(self, floor, blocked, removed=None):
+        reg = self.reg
+        if removed:
+            # Simulate loss of a bridge too. Do not mutate the live registry.
+            profiles = dict(reg.profiles)
+            profiles[removed] = replace(profiles[removed], active=False)
+            reg = replace(reg, profiles=profiles)
+        decision = reg.discover(self.social, floor, blocked)
+        candidates = decision["candidates"]
+        for item in candidates:
+            item.update(estimate(reg, item["name"], self.segment))
+        if self.adaptive:
+            candidates.sort(key=lambda c: (c["tier"] if self.social else 0,
+                                           -c["predicted"], -c["n"], c["name"]))
+        decision["winner"] = candidates[0] if candidates else None
+        return decision
+
+    def snapshot(self, floor, blocked):
+        selected = self.rank(floor, blocked)
+        global_choice = copy(self)
+        global_choice.social = False
+        alternatives = {}
+        for name, profile in self.reg.profiles.items():
+            if profile.skill in (SKILL, "refer"):
+                alternatives[name] = self.rank(floor, blocked, name)["winner"]
+        return dict(selected=selected, global_policy=global_choice.rank(1, blocked),
+                    without=alternatives, segment=self.segment, adaptive=self.adaptive,
+                    lifetime=self.reg.discover(self.social, floor, blocked)["winner"])
+
+
+class Analyst:
+    @staticmethod
+    def solve(rows, ignore_refunds=False):
+        tool = "net after refunds" if context(rows) == "refunds" and not ignore_refunds else "gross totals"
+        return analyze(rows, ignore_refunds=tool == "gross totals"), tool
+
+
+class Auditor:
+    @staticmethod
+    def inspect(rows, answer, tier):
+        truth = audit(rows)
+        differences = [key for key in truth if truth[key] != answer.get(key)]
+        diagnosis = "SQL agrees with the submitted calculation"
+        if differences:
+            diagnosis = "Independent SQL totals or row evidence disagree"
+            if context(rows) == "refunds" and answer == audit([(*row[:4], 0) for row in rows]):
+                diagnosis = "Matches gross sales exactly. Recalculate after refunds."
+        if tier == 4 and not differences:
+            for week in (1, 2):
+                actual = sum(pair[week-1] for pair in answer["totals"].values())
+                if actual != sum(g-r for _, _, w, g, r in rows if w == week):
+                    differences.append("conservation")
+                    diagnosis = "Week totals failed reconciliation"
+        return truth, differences, diagnosis

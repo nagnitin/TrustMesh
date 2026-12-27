@@ -7,7 +7,8 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from .circles import fixture, Profile, Receipt, SKILL
-from .sales import SALES, analyze, audit, validate
+from .sales import SALES, validate
+from .agents import Planner, Analyst, Auditor, estimate
 
 SCENARIOS = ("normal", "impersonation", "fake-reviews", "bad-work", "all-fail")
 TERMINAL = {"ACCEPTED", "STOPPED", "ABSTAINED"}
@@ -19,7 +20,7 @@ def encode(value):
 
 class Run:
     def __init__(self, scenario="normal", rows=SALES, social=True, retries=1,
-                 registry=None, faults=()):
+                 registry=None, faults=(), adaptive=True):
         if scenario not in SCENARIOS or retries not in (0, 1):
             raise ValueError("Unknown scenario or retry budget")
         self.rows = tuple(tuple(row) for row in rows)
@@ -31,6 +32,7 @@ class Run:
         if scenario in ("fake-reviews", "impersonation"):
             for name in ("Echo", "Echo2"):
                 self.reg.profiles[name] = Profile("Test", "review", "review")
+        self.planner = Planner(self.reg, self.rows, social, adaptive)
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
         self.pinned = {n: k.public_key() for n, k in self.keys.items()}
         self.social, self.retries = social, retries
@@ -53,9 +55,9 @@ class Run:
 
     def discover(self):
         start = perf_counter_ns()
-        choices = self.reg.discover(self.social, self.floor, self.blocked)
-        alternative = self.reg.discover(False, blocked=self.blocked)
-        self.decisions.append(dict(selected=choices, global_policy=alternative))
+        decision = self.planner.snapshot(self.floor, self.blocked)
+        self.decisions.append(decision)
+        choices = decision["selected"]
         pick = choices["winner"]
         if not pick:
             self.state = "ABSTAINED"
@@ -107,12 +109,12 @@ class Run:
                     raise AssertionError("Unassigned message accepted")
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
                          test_actor=actor, target=self.worker, actor_delta=0, target_delta=0)
-        answer = analyze(self.rows, ignore_refunds=self.worker == "Nova-Test")
+        answer, tool = Analyst.solve(self.rows, ignore_refunds=self.worker == "Nova-Test")
         if self.worker in self.faults or self.scenario == "all-fail":
             answer["drop"] += 100
         self.packet = self.sign(self.worker, "result", answer)
         self.proposal = answer
-        self.log("Proposed result", actor=self.worker, store=answer["store"], drop=answer["drop"])
+        self.log("Proposed result", tool=tool, actor=self.worker, store=answer["store"], drop=answer["drop"])
         self.state = "VERIFY"
 
     def verify(self):
@@ -122,26 +124,20 @@ class Run:
             self.log("Invalid or expired assignment")
             return
         answer = self.packet[0]["payload"]
-        truth = audit(self.rows)
-        differences = [key for key in truth if truth[key] != answer.get(key)]
         tier = self.decisions[-1]["selected"]["winner"]["tier"]
-        if tier == 4:
-            # Additional conservation check across all store totals.
-            for week in (1, 2):
-                actual = sum(pair[week-1] for pair in answer["totals"].values())
-                if actual != sum(g-r for _, _, w, g, r in self.rows if w == week):
-                    differences.append("conservation")
+        truth, differences, diagnosis = Auditor.inspect(self.rows, answer, tier)
         verdict = self.sign(self.auditor, "verdict", dict(
-            result_digest=sha256(encode(answer)).hexdigest(), mismatches=differences))
+            result_digest=sha256(encode(answer)).hexdigest(), mismatches=differences, diagnosis=diagnosis))
         if not self.authorized(self.auditor, "verdict", verdict):
             self.state = "ABSTAINED"
             self.log("Unverified verdict")
             return
         key = self.assignment["nonce"]
         before = self.reg.score(self.worker)
-        self.reg.receipts[key] = Receipt("Atlas", self.worker, SKILL, not differences)
+        self.reg.receipts[key] = Receipt("Atlas", self.worker, SKILL, not differences, self.planner.segment)
         self.log("Rejected" if differences else "Verified", actor=self.auditor,
-                 worker=self.worker, mismatches=differences, expected_drop=truth["drop"],
+                 worker=self.worker, mismatches=differences, diagnosis=diagnosis,
+                 posterior=estimate(self.reg, self.worker, self.planner.segment), expected_drop=truth["drop"],
                  before=before, after=self.reg.score(self.worker),
                  audit_us=(perf_counter_ns()-start)//1000)
         self.assignment = None
@@ -167,5 +163,6 @@ class Run:
         return self
 
     def trace(self):
-        return dict(run=self.id, scenario=self.scenario, state=self.state, events=self.events,
+        return dict(run=self.id, segment=self.planner.segment, adaptive=self.planner.adaptive,
+                    retries=self.retries, scenario=self.scenario, state=self.state, events=self.events,
                     decisions=self.decisions, output=self.output, input_digest=self.digest)

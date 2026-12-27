@@ -35,7 +35,7 @@ def trials(seed, cases):
         rows, truth, counts = world(rng)
         for condition, faults in FAULTS.items():
             for policy, (social, retries) in POLICIES.items():
-                run = Run(rows=rows, registry=fixture(counts=counts), faults=faults,
+                run = Run(adaptive=False, rows=rows, registry=fixture(counts=counts), faults=faults,
                           social=social, retries=retries).finish()
                 answer = run.output
                 picks = [e for e in run.events if e["kind"] == "Partner selected"]

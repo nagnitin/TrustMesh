@@ -1,0 +1,202 @@
+{
+  "lifetime": [
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Nova-Test",
+      "attempts": 2,
+      "first_ok": false,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Nova-Test",
+      "attempts": 2,
+      "first_ok": false,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Vega",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Vega",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Vega",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Vega",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    }
+  ],
+  "adaptive": [
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Nova-Test",
+      "attempts": 2,
+      "first_ok": false,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Orion",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Orion",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "refunds",
+      "worker": "Orion",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    },
+    {
+      "context": "standard",
+      "worker": "Nova-Test",
+      "attempts": 1,
+      "first_ok": true,
+      "final": "ACCEPTED"
+    }
+  ]
+}

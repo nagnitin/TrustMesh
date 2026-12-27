@@ -19,6 +19,7 @@ class Receipt:
     worker: str
     skill: str
     passed: bool
+    segment: str = ""
 
 
 @dataclass

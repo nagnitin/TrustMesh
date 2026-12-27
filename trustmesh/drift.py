@@ -16,7 +16,7 @@ def experiment(window=None):
             for j, ok in enumerate(observed):
                 reg.receipts[f"prior-{worker}-{j}"] = Receipt("Atlas", worker, SKILL, ok)
         rows = SALES if i >= 20 else tuple((*r[:4], 0) for r in SALES)
-        r = Run(rows=rows, registry=reg).finish()
+        r = Run(adaptive=False, rows=rows, registry=reg).finish()
         chosen = r.decisions[0]["selected"]["winner"]["name"]
         ok = next(e for e in r.events if "mismatches" in e)["kind"] == "Verified"
         history[chosen].append(ok)
