@@ -7,14 +7,34 @@
 <script defer src="/mesh.js"></script>
 <script defer src="/playback.js"></script>
 <script defer src="/lab.js"></script>
+<link rel="stylesheet" href="/outages.css">
+<script defer src="/outages.js"></script>
 </head>
 <body>
 <header><div class="bar">
 <div class="brand"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 34 15 30 31 10 31 6 15Z M20 6 30 31 6 15 34 15 10 31Z" stroke="currentColor" fill="none" stroke-width="2"/><g fill="currentColor"><circle cx="20" cy="6" r="4"/><circle cx="34" cy="15" r="4"/><circle cx="30" cy="31" r="4"/><circle cx="10" cy="31" r="4"/><circle cx="6" cy="15" r="4"/></g></svg>TrustMesh</div>
-<nav><button id="live" class="active">Network</button><button id="lab">Evaluation lab</button></nav>
+<nav><button id="live" class="active">Network</button><button id="stress">Break a feed</button><button id="lab">Evaluation lab</button></nav>
 <small class="local">● &nbsp; LOCAL SIMULATION</small></div></header>
 <main>
 <div id="error" role="alert"></div>
+<section id="faultLab" hidden>
+<div class="kicker">FIELD TEST 01 &nbsp; / &nbsp; CORRELATED FAILURES</div>
+<div class="row"><h1>Two agents. One broken ledger.</h1><button id="example">Show a win</button><button id="loss">Show a loss</button></div>
+<p>Which store lost the most net sales? Change who shares a feed. Atlas gets one retry. Sentinel checks the original six rows.</p>
+<div class="experiment"><aside>
+<h2>01 &nbsp; Wire the analysts</h2>
+<p>Click to switch feeds</p><div id="wire"></div>
+<label for="failure">02 &nbsp; Inject a fault</label><select id="failure"></select>
+<p id="cause"></p>
+</aside>
+<div class="race"><div>Switch feeds only when the rejected calculation matches sales before refunds.</div><div id="tracks" aria-live="polite"></div>
+<div class="row"><strong id="explain"></strong><a id="proof" download="paired-traces.json">Trace JSON ↓</a></div></div></div>
+<div class="sweep"><div><h2>All 288 cases</h2><p>Each square compares the diagnosis rule with changing owners alone. Columns run from AAAA to BBBB in analyst order.</p>
+<div class="key"><span>+ Saved</span><span>− Lost</span><span>✓ Both verified</span><span>× Both withheld</span></div>
+<p id="cellNote"></p><a href="/outages" download="outages.json">Download results ↓</a></div>
+<div id="matrix"></div><div><small>VERIFIED TASKS</small><p>Owner only → Prefer new feed → Diagnosis rule</p><div id="rates"></div></div></div>
+<p>Fixed synthetic ledger · 16 feed layouts × 18 fault settings · 864 executions. Feed labels are trusted. The verifier has an independent reference. Counts describe this grid, not real-world failure probabilities.</p>
+</section>
 <section id="desk">
 <div class="row launch"><button id="tour" disabled>▶ &nbsp; Play judge demo</button><span id="tourMessage">Five live scenarios · starts fresh and clears current history</span></div>
 <article id="stage">

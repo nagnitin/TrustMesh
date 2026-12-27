@@ -22,7 +22,8 @@ def encode(value):
 
 class Run:
     def __init__(self, scenario="normal", rows=SALES, social=True, retries=1,
-                 registry=None, faults=(), adaptive=True, task=Task()):
+                 registry=None, faults=(), adaptive=True, task=Task(), *,
+                 feeds=None, stale_feed=None, policy="owner", omissions=()):
         if scenario not in SCENARIOS or retries not in (0, 1):
             raise ValueError("Unknown scenario or retry budget")
         self.task = task
@@ -40,6 +41,12 @@ class Run:
         if scenario == "fake-reviews":
             self.reg.profiles["Luna"] = replace(self.reg.profiles["Luna"], owner="Test")
         self.planner = Planner(self.reg, self.rows, social, adaptive)
+        self.planner.feeds = dict(feeds or {})
+        self.stale_feed = stale_feed
+        if policy not in ("owner", "diverse", "diagnosed"):
+            raise ValueError("Unknown retry policy")
+        self.policy = policy
+        self.omissions = set(omissions)
         self.plan = self.planner.decompose(task, self.rows)
         if task.kind != "decline":
             self.planner.segment = task.kind + ":" + self.planner.segment
@@ -90,6 +97,10 @@ class Run:
         self.assignment = dict(run=self.id, attempt=self.attempt, worker=self.worker,
                                auditor=self.auditor, nonce=token_hex(12), digest=self.digest,
                                skill=SKILL, plan=asdict(self.plan), task=asdict(self.task), deadline=monotonic()+300)
+        if self.planner.feeds:
+            self.assignment["feed"] = self.planner.feeds[self.worker]
+            decision["feed"] = self.assignment["feed"]
+            decision["avoid_feed"] = self.planner.avoid_feed
         self.state = "WORK"
         self.log("Partner selected", **pick, auditor=self.auditor,
                  discovery_us=(perf_counter_ns()-start)//1000)
@@ -127,7 +138,9 @@ class Run:
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
                          test_actor=actor, target=target, actor_delta=0, before=before,
                          after=self.reg.score(target), target_delta=self.reg.score(target)-before)
-        answer, tool = Analyst.solve(self.rows, self.plan, self.task, self.worker == "Nova-Test")
+        stale = self.stale_feed is not None and self.assignment.get("feed") == self.stale_feed
+        answer, tool = Analyst.solve(self.rows, self.plan, self.task,
+                                     self.worker == "Nova-Test" or stale or self.worker in self.omissions)
         if self.worker in self.faults or self.scenario == "all-fail":
             answer[self.task.field] += 100
         self.packet = self.sign(self.worker, "result", answer)
@@ -165,6 +178,11 @@ class Run:
             self.state = "ACCEPTED"
         elif self.attempt <= self.retries:
             self.blocked.add(self.reg.profiles[self.worker].owner)
+            signal = diagnosis in (Auditor.GROSS_MATCH, Auditor.REFUNDS_MISSING)
+            switch = self.policy == "diverse" or (self.policy == "diagnosed" and signal)
+            if switch and self.worker in self.planner.feeds:
+                self.planner.avoid_feed = self.planner.feeds[self.worker]
+                self.log("Prefer another feed", feed=self.planner.avoid_feed)
             self.floor = tier + 1
             self.plan = self.planner.decompose(self.task, self.rows, differences)
             self.state = "DISCOVER"

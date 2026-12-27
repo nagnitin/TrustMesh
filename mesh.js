@@ -111,7 +111,7 @@ function timeline(e){
 function terminal(){return ['ACCEPTED','ABSTAINED','STOPPED'].includes(r?.state)}
 function controls(){
   $('tour').disabled=!r||playing||busy;
-  $('lab').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
+  $('stress').disabled=$('lab').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
   $('scenario').disabled=$('retry').disabled=playing||busy;
 
   $('step').disabled=$('go').disabled=terminal()||playing||busy||dirty;
@@ -166,7 +166,7 @@ async function tick(){const current=generation;await send('step');if(current!==g
 $('go').onclick=()=>{playing=true;tick()};$('step').onclick=()=>send('step');
 $('stop').onclick=()=>{halt();send('stop')};$('reset').onclick=$('retry').onchange=$('scenario').onchange=reset;
 $('next').onclick=()=>send('next/refunds');$('standard').onclick=()=>send('next/standard');
-function tab(lab){$('bench').hidden=!lab;$('desk').hidden=lab;$('lab').className=lab?'active':'';$('live').className=lab?'':'active'}
+function tab(lab){$('faultLab').hidden=true;$('stress').className='';$('bench').hidden=!lab;$('desk').hidden=lab;$('lab').className=lab?'active':'';$('live').className=lab?'':'active'}
 $('lab').onclick=()=>tab(true);$('live').onclick=()=>tab(false);
 const examples=[
   ['Decline','Which store had the largest drop in net sales?'],

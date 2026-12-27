@@ -1,0 +1,6762 @@
+{
+  "feed": {
+    "cases": 32,
+    "gains": 6,
+    "losses": 0,
+    "owner": 24,
+    "diverse": 30,
+    "diagnosed": 30,
+    "rows": [
+      {
+        "layout": "AAAA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "A",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "B",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      }
+    ]
+  },
+  "single": {
+    "cases": 64,
+    "gains": 0,
+    "losses": 0,
+    "owner": 64,
+    "diverse": 64,
+    "diagnosed": 64,
+    "rows": [
+      {
+        "layout": "AAAA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "N",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "O",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "V",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "L",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      }
+    ]
+  },
+  "double": {
+    "cases": 96,
+    "gains": 0,
+    "losses": 0,
+    "owner": 80,
+    "diverse": 80,
+    "diagnosed": 80,
+    "rows": [
+      {
+        "layout": "AAAA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      }
+    ]
+  },
+  "mimic": {
+    "cases": 96,
+    "gains": 6,
+    "losses": 6,
+    "owner": 80,
+    "diverse": 80,
+    "diagnosed": 80,
+    "rows": [
+      {
+        "layout": "AAAA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~NO",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~NV",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Vega"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Luna"
+          ],
+          "accepted": false
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~NL",
+        "owner": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova",
+            "Orion"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~OV",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~OL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AAAB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "AABB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABAB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "ABBB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BAAB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BABB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBAB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBA",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      },
+      {
+        "layout": "BBBB",
+        "fault": "~VL",
+        "owner": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diverse": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        },
+        "diagnosed": {
+          "route": [
+            "Nova"
+          ],
+          "accepted": true
+        }
+      }
+    ]
+  }
+}

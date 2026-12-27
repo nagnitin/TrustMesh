@@ -48,3 +48,8 @@ Chrome checks passed for stopping before assignment, pausing, resuming and stopp
 Codex recorded a live local browser run with synthetic data, a compact presentation layout, chapter captions and an end card. The silent H.264 video includes the three safety fixtures, independent verification, the operator stop action and the benchmark trade-off. FFmpeg decoded the full 86-second recording. The result was checked against the actual console and stored measurements.
 
 Codex drafted the timed technical walkthrough and reviewed the submission fields. A failed local clone initially caused the practice edit to run in the working tree. It was reverted, the diff was checked, and the exercise was repeated in an isolated archive. Granting the net-ledger tool changed the selected analyst from Orion to Nova without changing the verified amount. The published fixture remains unchanged. No private tracking information or résumé is included.
+
+## 12. Shared dependency experiment
+The user requested a more distinctive project with measurable evidence. Codex proposed testing a shared missing-refund feed, implemented the retry preferences, interactive replay and offline export, and ran the experiments. After inspecting the unconditional switch losses, Codex added a diagnosis rule and an independent omission control. This is exploratory work on a fixed synthetic fixture. The diagnosis rule was developed on these examples. No held-out performance claim is intended.
+
+All 30 Python tests passed, including replay of the saved grid. Chrome exercised the main tour, mobile controls, a rescue and a counterexample. The offline recording loaded all 288 settings at desktop and mobile sizes. The original video predates this separate experiment.

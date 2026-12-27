@@ -91,3 +91,9 @@ python -m trustmesh.cli --scenario bad-work --no-retry
 ## Final self-check
 
 Without reading the answer, predict the two scores after Nova-Test fails, name the independent truth source, trace the two-hop path, explain why a no-retry case withholds, and identify one result where the simpler policy tied. Then rehearse the edit under a four-minute timer.
+
+## A 45-second challenge for the interviewer
+
+Open Break a feed. Ask which analyst should retry if Nova reports ₹300. Orion has a verified referral through Iris. Reveal that both read A. Switch to Vega on B and recover ₹500. In Show a loss, Nova and Vega each omit refunds locally. Orion would have succeeded. Both failures look identical to Sentinel on the first attempt.
+
+Point to Run.verify in trustmesh/runtime.py and Planner.rank in trustmesh/agents.py. The simulation fault is private to the work step. A matching gross-only calculation is evidence for the policy, never proof of a shared cause. The comparison enumerates 16 feed assignments on a fixed ledger. A useful next experiment would independently verify feed provenance and vary whether the reference itself is stale.

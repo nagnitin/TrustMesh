@@ -27,6 +27,8 @@ class Planner:
         self.plan = build(Task(), rows)
         self.reg, self.segment = reg, context(rows)
         self.social, self.adaptive = social, adaptive
+        self.feeds = {}
+        self.avoid_feed = None
 
     def decompose(self, task, rows, errors=()):
         self.plan = build(task, rows, errors)
@@ -58,6 +60,9 @@ class Planner:
         if self.adaptive:
             candidates.sort(key=lambda c: (c["tier"] if self.social else 0,
                                            -c["predicted"], -c["n"], c["name"]))
+        # Stable sort preserves the social ranking within each feed group.
+        if self.avoid_feed:
+            candidates.sort(key=lambda c: self.feeds.get(c["name"]) == self.avoid_feed)
         decision["winner"] = candidates[0] if candidates else None
         return decision
 
@@ -82,6 +87,9 @@ class Analyst:
 
 
 class Auditor:
+    GROSS_MATCH = "Matches gross sales exactly. Recalculate after refunds."
+    REFUNDS_MISSING = "Refunds omitted. Use the refund ledger."
+
     @staticmethod
     def inspect(rows, answer, tier, task=Task(), reconcile=False):
         truth = audit(rows, task)
@@ -90,8 +98,7 @@ class Auditor:
         if differences:
             diagnosis = "Independent SQL totals or row evidence disagree"
             if context(rows) == "refunds" and answer == audit([(*row[:4], 0) for row in rows], task):
-                diagnosis = ("Refunds omitted. Use the refund ledger." if task.refund_metric else
-                             "Matches gross sales exactly. Recalculate after refunds.")
+                diagnosis = (Auditor.REFUNDS_MISSING if task.refund_metric else Auditor.GROSS_MATCH)
         if (tier == 4 or reconcile) and not differences:
             for week in (1, 2):
                 actual = sum(pair[week-1] for pair in answer["totals"].values())

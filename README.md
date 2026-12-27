@@ -1,5 +1,28 @@
 # TrustMesh
 
+**If two analysts use the same broken ledger, what does a second opinion buy you?**
+
+[Download the interactive offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) and open it in a browser, or start the server below and select **Break a feed** to execute fresh runs. Pick **Show a win**, then **Show a loss**. The earlier video covers the core network. This experiment is a separate tab.
+
+When the first analyst’s feed omitted refunds, changing owners recovered **8/16** cases. Preferring another feed after a matching diagnosis recovered **14/16**. The remaining two layouts have no alternate feed. Across all 32 feed tests, including 16 where the first analyst was unaffected, verified completions rose from 24 to 30.
+
+| Fixed ledger, one retry | Owner only | Prefer another feed | Switch on diagnosis | Diagnosis wins / losses vs owner |
+|---|---:|---:|---:|---:|
+| One stale feed | 24/32 | 30/32 | 30/32 | 6 / 0 |
+| One analyst adds ₹1 | 64/64 | 64/64 | 64/64 | 0 / 0 |
+| Two analysts add ₹1 | 80/96 | 80/96 | 80/96 | 0 / 0 |
+| Two analysts independently omit refunds | 80/96 | 80/96 | 80/96 | 6 / 6 |
+
+The aggregate tie hides different decisions. Always switching feeds loses six previously successful tasks in the two-analyst ₹1 condition and saves six others. The diagnosis rule keeps the original route in that condition. Independent omissions still mimic a broken feed. See [every route](evidence/outages.json).
+
+Each of four analysts can use A or B. The experiment crosses all 16 assignments with 18 fault settings and three policies. These are 864 deterministic executions on one synthetic ledger, including symmetric layouts. There were zero incorrect releases against the fixed C / ₹500 reference. This measures coverage of specified faults. It cannot estimate production reliability.
+
+The planner only sees the previous verifier diagnosis and trusted feed labels. It keeps owner exclusion, tool checks, social tier floor and a one-retry limit. Within eligible retries it prefers an alternate feed when indicated. SQL has an independent reference copy. A feed outage is simulated by dropping refunds during worker calculation. A shared error in the reference would undermine the check.
+
+Run `python -m trustmesh.outages` to regenerate results/outages.json and `python -m trustmesh.portable` to export results/TrustMesh.html with compact offline traces. The server returns full decision traces. The main Network workflow retains the original policy.
+
+## Core network
+
 **Can a familiar collaborator be the wrong choice?** Atlas picks a sales analyst through prior verified collaborations. When that analyst ignores refunds, Sentinel catches the incorrect ₹300 decline. Atlas follows a two-hop connection through Iris to Orion, who reports the independently verified ₹500 decline at store C.
 
 This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.

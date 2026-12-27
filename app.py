@@ -4,6 +4,7 @@ from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+from trustmesh.outages import compare_routes, FAULTS, LAYOUTS
 from trustmesh.learning import next_case
 from trustmesh.intent import interpret, Clarify
 from trustmesh.runtime import Run, SCENARIOS
@@ -25,8 +26,15 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
-        elif path in ("/mesh.js", "/mesh.css", "/lab.js", "/playback.js"):
+        elif path in ("/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
+        elif path == "/outages":
+            self.reply((ROOT/"evidence"/"outages.json").read_bytes())
+        elif path.startswith("/replay/"):
+            parts = path.split("/")
+            if len(parts) != 4 or parts[2] not in LAYOUTS or parts[3] not in FAULTS:
+                return self.send_error(404)
+            self.reply(json.dumps(compare_routes(*parts[2:], traces=True)).encode())
         elif path == "/streams":
             self.reply((ROOT/"evidence"/"streams.json").read_bytes())
         elif path == "/validation":
