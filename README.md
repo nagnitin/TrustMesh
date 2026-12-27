@@ -4,7 +4,11 @@
 
 This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
 
+**[Watch or download the 86-second demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Technical walkthrough](INTERVIEW.md)**
+
 **[Judging audit](JUDGING.md) · [One-page design and AI summary](TrustMesh.pdf) · [Full AI log](AI_LOG.md)**
+
+The [captioned MP4](TrustMesh-Demo.mp4) records a live local run. It covers automatic discovery, impersonation, self-serving reviews, incorrect work, a two-hop recovery, the human stop control and paired experiments. It is silent and includes on-screen explanations. The recording uses a compact presentation layout.
 
 ## Start the console
 

@@ -12,7 +12,7 @@ Run `python app.py` after [setup](README.md). Open [the console](http://127.0.0.
 | Trust and safety | 25 | Run the three fixtures below. Inspect trace events and registry deltas. Stop before work, during verification or between demo scenes. Try All analysts fail. | Trusted local runtime and auditor. Synthetic owner identities cannot establish real-world independence. Stop is cooperative between bounded steps. |
 | Code quality | 20 | Run `python -m unittest -v`. Inspect [operator planning](trustmesh/plan.py), [policy](trustmesh/agents.py), [signed workflow](trustmesh/runtime.py) and [browser checks](tests/console.cjs). Reproduce the saved results from the README. | Single operator, in-memory state. No durable multi-user store or distributed key custody. |
 | Original thinking | 15 | In Bad work inspect Attempt 2, then Iris. Remove Iris in the comparison and observe Vega. Compare the social and global choices. Switch the Evaluation lab metric and inspect paired sequences. | TrustNet inspired widening circles. CircuitScope inspired removing one decision input. Controlled comparisons cannot establish general superiority. |
-| Demo and explanation | 15 | The five-scene live tour, [one-page PDF](TrustMesh.pdf), [AI log](AI_LOG.md) and setup steps are present. The lab separates benchmark populations. | The demo runs locally. No separate video or hosted deployment is included. Confirm the submission form's required media format. |
+| Demo and explanation | 15 | The five-scene live tour, [one-page PDF](TrustMesh.pdf), [AI log](AI_LOG.md) and setup steps are present. The lab separates benchmark populations. | The [recorded demo](TrustMesh-Demo.mp4) is available alongside the local tour. The interactive app runs locally. |
 
 ## Required safety cases
 
@@ -37,4 +37,6 @@ No injected error escaped in these three fixtures. A compromised registry or aud
 
 For a small live change, edit Nova's tools in the tool-gap fixture to include net-ledger, rerun that scenario and explain why the direct partner becomes eligible. Alternatively switch off Allow retry, run Bad work and explain why withholding the answer is correct. Be prepared to explain why signing proves message origin but cannot guarantee output quality.
 
-The official brief asks for working code, setup and attack instructions, a short demonstration, and a one-page design and AI summary. This audit did not submit the project, validate the private portal or evaluate live interview performance.
+## Submission checklist
+
+The participant form asks for a public repository, a shareable video link, a proposal and a résumé. Each document accepts PDF or DOCX up to 5 MB. Notes and a live deployment link are optional. Use the one-page PDF for the proposal and supply the résumé privately through the portal. Do not put credentials or private tracking links in the repository. See the [technical walkthrough](INTERVIEW.md) for a timed rehearsal. No portal submission is performed by this project.
