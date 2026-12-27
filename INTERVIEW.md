@@ -23,7 +23,7 @@ Select Iris on Attempt 2. Without the bridge, Vega would win. The frozen compari
 
 ## 4:00–6:00 · Defend the design
 
-**Why is this an agent network?** Atlas selects a plan, partner and independent verifier based on the task, registry, history and last verdict. An analyst runs a tool. Sentinel recomputes and diagnoses. A bounded coordinator controls transitions. All roles run locally and share a process. There is no LLM or distributed isolation. The English grammar is intentionally limited to six checkable sales questions.
+**Why is this an agent network?** Atlas selects a plan, partner and independent verifier based on the task, registry, history and last verdict. An analyst runs a tool. Sentinel recomputes and diagnoses. A bounded coordinator controls transitions. The optional local Qwen runtime serves two roles. Atlas maps a request to a supported task, then an analyst chooses a direct or split calculation. Both choices use restricted output labels. A wrong interpretation can still yield valid arithmetic. Sentinel works independently of the model. Discovery, signed receipts and recovery remain bounded Python policies. There is no distributed isolation.
 
 **Why can a signed answer still be wrong?** The signature binds a result to the registered signing key, assignment, task, plan and attempt. It cannot prove the calculation is correct. The runtime checks the key, role, expiry, active assignment and nonce. The separate SQL calculation checks correctness. The registry, process and verifier are trusted.
 

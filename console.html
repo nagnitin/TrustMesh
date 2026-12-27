@@ -49,6 +49,10 @@
 <button id="advanced">Explore network ↗</button></div>
 <div class="paper">
 <form id="sheet">
+<div id="askLocal" hidden><label><input type="checkbox" id="useModel" checked> Ask Atlas · <span id="localName"></span> · local</label>
+<input id="request" list="askExamples" aria-label="Question for Atlas" maxlength="180" value="Which store lost the most sales?" autocomplete="off">
+<datalist id="askExamples"><option>Which store lost the most sales?</option><option>Which store led sales in week 2?</option><option>Audit the total refunds for week 2</option><option>How much did we sell in week 1?</option></datalist>
+</div>
 <div class="head"><h2>Sales ledger</h2><button type="button" id="restore">Restore sample</button></div>
 <table><thead><tr><th>Store</th><th>Week</th><th>Sales ₹</th><th>Refunds ₹</th><th>Net ₹</th></tr></thead><tbody id="entries"></tbody></table>
 <div class="head actions"><button id="calculate" disabled>Run analysis →</button><button type="button" id="cancelRun" disabled>Stop</button></div>
@@ -57,12 +61,12 @@
 <div class="report">
 <small id="caseTitle">YOUR TEAM</small>
 <h2 id="outcome" aria-live="polite">Ready to check the numbers</h2>
-<div id="agents"></div>
+<div id="decisionText"></div><div id="agents"></div>
 <div id="verdict" aria-live="polite"></div>
 <div id="breakdown"></div>
 <a id="download" href="/trace" download="trustmesh-run.json" hidden>Download this run ↓</a>
 </div></div>
-<div class="try"><div><h2>Test the safeguards</h2><p>Each test starts a fresh run with the sample ledger.</p></div>
+<div class="try"><div><h2>Test the safeguards</h2><p>Tests run the sample with fixed rules so you can repeat them.</p></div>
 <button data-case="impersonation">Impersonation</button><button data-case="fake-reviews">Fake reviews</button><button data-case="bad-work">Bad work</button></div>
 <details id="owners"><summary>Agent profiles, permissions and trust</summary><div id="people"></div><p>Trust is successful checks plus one, divided by all checks plus two. The registry starts with example work history. Only a signed assignment and an independent verdict can add a new result. A review alone earns nothing.</p></details>
 </div>

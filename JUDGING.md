@@ -16,6 +16,8 @@ Run `python app.py` after [setup](README.md). Open [the console](http://127.0.0.
 | Original thinking | 15 | In Bad work inspect Attempt 2, then Iris. Remove Iris in the comparison and observe Vega. Compare the social and global choices. Switch the Evaluation lab metric and inspect paired sequences. | TrustNet inspired widening circles. CircuitScope inspired removing one decision input. Controlled comparisons cannot establish general superiority. |
 | Demo and explanation | 15 | The five-scene live tour, [one-page PDF](TrustMesh.pdf), [AI log](AI_LOG.md) and setup steps are present. The lab separates benchmark populations. | The [recorded demo](TrustMesh-Demo.mp4) is available alongside the local tour. The interactive app runs locally. |
 
+For local language planning, follow [the optional Windows setup](README.md#ask-atlas-with-local-qwen). Ask for week 2 refunds and inspect the model choice in the trace. The interactive attack fixtures and routing comparisons intentionally bypass inference.
+
 ## Required safety cases
 
 All commands use disposable local test identities and fabricated data. There are no public posts, purchases or external communications by agents.

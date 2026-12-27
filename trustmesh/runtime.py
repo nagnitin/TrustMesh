@@ -23,7 +23,7 @@ def encode(value):
 class Run:
     def __init__(self, scenario="normal", rows=SALES, social=True, retries=1,
                  registry=None, faults=(), adaptive=True, task=Task(), *,
-                 feeds=None, stale_feed=None, policy="owner", omissions=()):
+                 feeds=None, stale_feed=None, policy="owner", omissions=(), inference=None):
         if scenario not in SCENARIOS or retries not in (0, 1):
             raise ValueError("Unknown scenario or retry budget")
         self.task = task
@@ -48,6 +48,12 @@ class Run:
         self.policy = policy
         self.omissions = set(omissions)
         self.plan = self.planner.decompose(task, self.rows)
+        self.inference = inference
+        if inference and inference["method"] == "split":
+            self.plan = replace(self.plan, source="split-ledgers",
+                                checks=(*self.plan.checks, "weekly reconciliation"),
+                                reason="Analyst chose separate gross and refund books with reconciliation.")
+            self.planner.plan = self.plan
         if task.kind != "decline":
             self.planner.segment = task.kind + ":" + self.planner.segment
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
@@ -201,6 +207,6 @@ class Run:
         return self
 
     def trace(self):
-        return dict(run=self.id, plan=asdict(self.plan), task=dict(**asdict(self.task), label=self.task.label), segment=self.planner.segment, adaptive=self.planner.adaptive,
+        return dict(run=self.id, inference=self.inference, plan=asdict(self.plan), task=dict(**asdict(self.task), label=self.task.label), segment=self.planner.segment, adaptive=self.planner.adaptive,
                     retries=self.retries, scenario=self.scenario, state=self.state, events=self.events,
                     decisions=self.decisions, output=self.output, input_digest=self.digest)

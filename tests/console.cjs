@@ -22,7 +22,7 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(()=>document.querySelector("#outcome").textContent.includes("Stopped"));
     for(const [key,note] of [["impersonation","signature failed"],["fake-reviews","Both lacked verified work"],["bad-work","83.3%"]]){
       await page.click('[data-case="'+key+'"]');
-      await page.waitForFunction(()=>document.querySelector("#status").textContent==="ACCEPTED",null,{timeout:9000});
+      await page.waitForFunction(()=>!document.querySelector("#calculate").disabled && document.querySelector("#status").textContent==="ACCEPTED",null,{timeout:9000});
       assert((await page.textContent("#verdict")).includes(note));
       console.log(key,await page.textContent("#verdict"));
     }

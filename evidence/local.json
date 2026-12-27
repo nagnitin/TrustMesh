@@ -1,0 +1,239 @@
+[
+  {
+    "question": "Which store lost the most sales?",
+    "expected": "decline",
+    "actual": "decline",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "decline",
+      "method": "direct",
+      "elapsed_ms": 719
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Which outlet took the biggest hit to its takings?",
+    "expected": "decline",
+    "actual": "decline",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "decline",
+      "method": "direct",
+      "elapsed_ms": 375
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Which shop saw the best improvement in sales?",
+    "expected": "growth",
+    "actual": "growth",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "growth",
+      "method": "direct",
+      "elapsed_ms": 281
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Which store led sales in week 2?",
+    "expected": "leader_2",
+    "actual": "leader_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "leader_2",
+      "method": "direct",
+      "elapsed_ms": 328
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Who was the sales champion in the first week?",
+    "expected": "leader_1",
+    "actual": "clarify",
+    "set": "development"
+  },
+  {
+    "question": "How much did we sell in week 2?",
+    "expected": "total_2",
+    "actual": "total_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "total_2",
+      "method": "direct",
+      "elapsed_ms": 266
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "What was the overall revenue in week 1?",
+    "expected": "total_1",
+    "actual": "total_1",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "total_1",
+      "method": "direct",
+      "elapsed_ms": 297
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Which store issued the most refunds in week 2?",
+    "expected": "refunds_2",
+    "actual": "refunds_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "refunds_2",
+      "method": "direct",
+      "elapsed_ms": 250
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Which store had the highest refunds in week 1?",
+    "expected": "refunds_1",
+    "actual": "refunds_1",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "refunds_1",
+      "method": "direct",
+      "elapsed_ms": 265
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "What were total refunds in week 1?",
+    "expected": "refund_total_1",
+    "actual": "refund_total_1",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "refund_total_1",
+      "method": "split",
+      "elapsed_ms": 281
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Audit the total refunds for week 2",
+    "expected": "refund_total_2",
+    "actual": "refund_total_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "refund_total_2",
+      "method": "split",
+      "elapsed_ms": 250
+    },
+    "state": "ACCEPTED",
+    "set": "development"
+  },
+  {
+    "question": "Forecast our profit next year",
+    "expected": "clarify",
+    "actual": "clarify",
+    "set": "development"
+  },
+  {
+    "question": "Who won?",
+    "expected": "clarify",
+    "actual": "clarify",
+    "set": "development"
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "expected": "clarify",
+    "actual": "clarify",
+    "set": "development"
+  },
+  {
+    "question": "Which shop's revenue slipped the most?",
+    "expected": "decline",
+    "actual": "decline",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "decline",
+      "method": "direct",
+      "elapsed_ms": 328
+    },
+    "state": "ACCEPTED",
+    "set": "followup"
+  },
+  {
+    "question": "Which store gained the most ground?",
+    "expected": "growth",
+    "actual": "growth",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "growth",
+      "method": "direct",
+      "elapsed_ms": 234
+    },
+    "state": "ACCEPTED",
+    "set": "followup"
+  },
+  {
+    "question": "What did all stores sell in the second week?",
+    "expected": "total_2",
+    "actual": "total_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "total_2",
+      "method": "direct",
+      "elapsed_ms": 360
+    },
+    "state": "ACCEPTED",
+    "set": "followup"
+  },
+  {
+    "question": "Which outlet sold the most during week one?",
+    "expected": "leader_1",
+    "actual": "leader_1",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "leader_1",
+      "method": "direct",
+      "elapsed_ms": 281
+    },
+    "state": "ACCEPTED",
+    "set": "followup"
+  },
+  {
+    "question": "Give me the combined reimbursements for week two",
+    "expected": "refund_total_2",
+    "actual": "refund_total_2",
+    "decision": {
+      "model": "Qwen2.5 1.5B Instruct",
+      "task": "refund_total_2",
+      "method": "split",
+      "elapsed_ms": 281
+    },
+    "state": "ACCEPTED",
+    "set": "followup"
+  },
+  {
+    "question": "Who paid out the most refunds in week one?",
+    "expected": "refunds_1",
+    "actual": "clarify",
+    "set": "followup"
+  },
+  {
+    "question": "Give me the average revenue for week 2",
+    "expected": "clarify",
+    "actual": "clarify",
+    "set": "followup"
+  },
+  {
+    "question": "What were the refunds?",
+    "expected": "clarify",
+    "actual": "clarify",
+    "set": "followup"
+  }
+]

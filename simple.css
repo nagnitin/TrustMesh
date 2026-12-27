@@ -41,3 +41,8 @@ body:has(#desk.simple:not([hidden])){background:#f4f3ec}
 #easy #people{overflow:auto}
 @media(max-width:900px){#easy:has(#calculate:disabled) .actions{position:fixed;bottom:0;left:0;right:0;padding:10px;z-index:4;background:white}#easy .paper{grid-template-columns:1fr}#easy .intro{align-items:start;flex-wrap:wrap}#easy .report{border-left:0}#easy .try{gap:6px}#easy .try button{font-size:12px;padding:8px}#easy .try>div{width:100%}.bar{gap:10px;padding-block:12px}}
 @media(max-width:550px){#easy table{font-size:12px}#easy th,#easy td{padding:5px 2px}#easy input{padding:7px 2px}#easy #sheet{padding:12px}#sheet td:nth-child(3),#sheet td:nth-child(4){width:24%}#easy{padding-bottom:42px}nav button{padding:7px}}
+#askLocal{padding-bottom:14px}
+#askLocal label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#00634e;font-weight:600;font-size:13px}
+#easy #useModel{width:16px;height:16px;appearance:auto;accent-color:#00634e}
+#easy #request{margin-top:6px;padding:10px;text-align:left;border-color:#7ba896}
+#decisionText:not(:empty){padding:8px 0 12px;color:#005942;font-size:14px;font-weight:600}

@@ -1,6 +1,15 @@
 # AI usage log
 
-Codex assisted with research, implementation, debugging, tests, recording and documentation. Two corrections matter most. A first fake-review test used the wrong owner relationship, and the diagnosis rule missed failures beyond full refund omissions. The revised test checks shared ownership. The final demo reports the stronger baseline and the diagnosis rule’s limits.
+Codex assisted with research, implementation, debugging, tests, recording and documentation. 
+## 15. Local language planning and new demo
+
+Codex helped integrate and debug Qwen, run evaluations and record the new UI. The first model prompt matched 8/14 checks and sometimes invented a week. Restricting available operations by period and metric improved the combined system to 13/14 development checks and 7/8 follow-ups. Both remaining misses requested clarification. The model chooses a task and calculation method. Deterministic checks still control release and trust.
+
+All 40 Python tests passed. Chrome exercised real local inference, cancellation and fallback. The first recording stalled on a hidden navigation button in the filming layout. The corrected 110-second captioned edit uses live browser captures and held frames. FFmpeg decoded the full file.
+
+<details>
+<summary>Earlier development log and corrections</summary>
+
 
 ## 14. Direct, editable Network workflow
 
@@ -9,9 +18,6 @@ Codex implemented a simplified ledger, one-click safety cases, Windows launcher 
 ## 13. Post-design tests and revised submission materials
 
 Codex built the synthetic challenge and browser comparison, replayed three unchanged policies, recorded the revised demo and updated the proposal. The comparisons use 48 new synthetic ledgers and include four new failure mechanisms. All 34 Python tests passed. Chrome checked the live console and offline results. The first recording attempt stopped at a title overlay. The completed 108-second edit uses readable stills from the live comparison and a continuous recording of the core workflow. FFmpeg decoded the complete file. No portal action was performed.
-
-<details>
-<summary>Earlier development log and corrections</summary>
 
 ## 1. Planning and discovery
 Codex helped turn the TrustNet escalation idea and CircuitScope ablations into a receipt graph, a global comparison and a synthetic sales task. Codex wrote the Python selector, independent SQLite calculation and unittest checks. The earlier plan included a web framework and a classifier. We deferred the classifier because a fixed sales question needs no intent classification. The demo uses transparent rules. The first checks compare hand calculations with Python and SQL and remove referral evidence to test routing.

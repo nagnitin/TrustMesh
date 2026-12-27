@@ -1,5 +1,8 @@
 """Loopback-only console for one local operator. No external requests."""
 import json
+import threading
+from secrets import token_hex
+from trustmesh.local import startup, decide, NAME, TASKS
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -11,6 +14,31 @@ from trustmesh.intent import interpret, Clarify, Task
 from trustmesh.runtime import Run, SCENARIOS
 
 ROOT = Path(__file__).resolve().parent
+
+
+class PlanningJob:
+    def __init__(self, model, question, rows):
+        self.id = token_hex(12)
+        self.rows = rows
+        self.cancel = threading.Event()
+        self.result = None
+        self.thread = threading.Thread(target=self.compute, args=(model, question), daemon=True)
+        self.thread.start()
+
+    def compute(self, model, question):
+        try:
+            self.result = decide(model, question, self.rows, self.cancel.is_set)
+        except Clarify as error:
+            self.result = {"clarify": str(error)}
+        except Exception:
+            self.result = {"clarify": "Local model unavailable. Turn off Qwen to use basic analysis."}
+
+
+def parse_rows(fields):
+    if not isinstance(fields, list) or len(fields) != 12 or any(
+            type(v) is not int or not 0 <= v <= 99999999 for v in fields):
+        raise ValueError
+    return tuple((*row[:3], fields[2*i], fields[2*i+1]) for i, row in enumerate(SALES))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -55,6 +83,36 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("X-TrustMesh") != "local":
             return self.send_error(403)
         parts = self.path.split("/")
+        if self.path == "/think":
+            if self.server.model is None:
+                return self.send_error(409)
+            try:
+                size = int(self.headers.get("Content-Length", 0))
+                if not 0 < size <= 2048:
+                    return self.send_error(413)
+                data = json.loads(self.rfile.read(size))
+                rows = parse_rows(data["fields"])
+                question = data["question"]
+            except (TypeError, KeyError, ValueError, RecursionError):
+                return self.send_error(400)
+            if self.server.job:
+                self.server.job.cancel.set()
+            self.server.job = PlanningJob(self.server.model, question, rows)
+            return self.reply(json.dumps({"id": self.server.job.id}).encode())
+        if len(parts) == 3 and parts[1] == "apply":
+            job = self.server.job
+            if not job or job.id != parts[2] or job.cancel.is_set():
+                return self.send_error(409)
+            if job.result is None:
+                return self.reply(b'{"pending":true}')
+            self.server.job = None
+            if "clarify" in job.result:
+                return self.reply(json.dumps(job.result).encode())
+            self.server.run = Run(rows=job.rows, task=TASKS[job.result["task"]], inference=job.result)
+        if self.path == "/stop" or self.path.startswith(("/reset/", "/next/")):
+            if self.server.job:
+                self.server.job.cancel.set()
+                self.server.job = None
         if len(parts) == 4 and parts[1] == "reset" and parts[2] in SCENARIOS:
             try:
                 size = int(self.headers.get("Content-Length", 0))
@@ -67,11 +125,7 @@ class Handler(BaseHTTPRequestHandler):
             if size and self.headers.get_content_type() == "application/json":
                 try:
                     fields = json.loads(self.rfile.read(size))
-                    if not isinstance(fields, list) or len(fields) != 12 or any(
-                            type(v) is not int or not 0 <= v <= 99999999 for v in fields):
-                        raise ValueError
-                    rows = tuple((*row[:3], fields[2*i], fields[2*i+1])
-                                 for i, row in enumerate(SALES))
+                    rows = parse_rows(fields)
                     task = Task()
                 except (ValueError, UnicodeDecodeError, RecursionError):
                     return self.send_error(400)
@@ -91,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
             r.step()
         elif self.path == "/stop":
             r.stop()
-        elif not self.path.startswith(("/reset/", "/next/")) and self.path != "/state":
+        elif not self.path.startswith(("/reset/", "/next/", "/apply/")) and self.path != "/state":
             return self.send_error(404)
         profiles = [dict(name=n, **asdict(p), score=r.reg.score(n, p.skill),
                          count=len(r.reg.history(n, p.skill)))
@@ -106,16 +160,17 @@ class Handler(BaseHTTPRequestHandler):
                 links[pair] = links.get(pair, 0) + 1
         edges = [dict(source=a, target=b, count=n) for (a,b), n in links.items()]
         preview = r.planner.snapshot(r.floor, r.blocked) if r.state == "DISCOVER" or not r.decisions else None
-        self.reply(json.dumps(dict(**r.trace(), rows=r.rows, profiles=profiles, edges=edges, preview=preview)).encode())
+        self.reply(json.dumps(dict(**r.trace(), model=NAME if self.server.model else None, rows=r.rows, profiles=profiles, edges=edges, preview=preview)).encode())
 
 
-def server(port=8768):
+def server(port=8768, model=None):
     httpd = HTTPServer(("127.0.0.1", port), Handler)
+    httpd.model, httpd.job = model, None
     httpd.run = Run()
     return httpd
 
 
 if __name__ == "__main__":
-    with server() as httpd:
+    with server(model=startup()) as httpd:
         print("TrustMesh at http://127.0.0.1:8768", flush=True)
         httpd.serve_forever()

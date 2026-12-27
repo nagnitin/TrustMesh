@@ -7,11 +7,32 @@
 3. Try **Impersonation**, **Fake reviews** or **Bad work**. Each replaces the ledger with the sample and starts fresh. Press **Stop** during a run to cancel between steps.
 4. Expand **Agent profiles, permissions and trust** or select **Explore network** for the graph, other questions, step controls and automated tour. To retain reputation between tasks in the detailed view, use **Next with refunds** or **Next without refunds** after completion. Those follow-ups use the sample ledger.
 
-The live Network executes Python policies, per-run signatures and SQLite verification locally. The data, ownership and adversaries are synthetic. The simple form accepts six fixed store/week rows with amounts from ₹0 to ₹999,999.99. Use fabricated values. Each browser window on the same port shares a single run. The downloadable HTML below only replays recorded experiments. The video shows the detailed view from before the simple page was added.
+The live Network executes Python policies, per-run signatures and SQLite verification locally. The data, ownership and adversaries are synthetic. The simple form accepts six fixed store/week rows with amounts from ₹0 to ₹999,999.99. Use fabricated values. Each browser window on the same port shares a single run. The downloadable HTML below only replays recorded experiments. The video uses a compact presentation layout with held frames and edited timing.
+
+## Ask Atlas with local Qwen
+
+Windows x64 users can enable the model after the Python setup below. Close the previous server, then run these commands in the repository.
+
+~~~powershell
+.venv\Scripts\python.exe install_model.py
+.venv\Scripts\python.exe start.py
+~~~
+
+The optional installer checks SHA-256 for the [llama.cpp CPU runtime](https://github.com/ggml-org/llama.cpp/releases/tag/b13735) and [Qwen2.5 1.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) before use. Budget about 1.2 GB of download space. Both stay under the ignored .local-model folder. No API key is required. Subsequent launches use the local files. Without the model the ledger and attack controls still work.
+
+When the checkbox shows **Ask Atlas**, type a question and select **Run analysis**. Try “Which store led sales in week 2?” or “Audit the total refunds for week 2”. Uncheck the box for the original decline task. The separate attack scenarios and routing experiments run fixed policies for repeatability.
+
+One shared local model serves two roles. Atlas maps your text to one of ten tasks or asks for clarification. The analyst sees the request and refund row count and selects a direct tool or split ledgers with weekly reconciliation. Constrained decoding limits both decisions to known labels. The original parser vetoes conflicting recognized tasks and some unsupported operations. Check the displayed interpretation because a model can select the wrong valid task. SQL verifies its arithmetic, not the meaning of your question.
+
+The model never writes SQL, signs work, awards reputation or authorizes a release. A background planning job leaves Stop available. Cancellation discards its plan even if an inference call is still finishing. The runtime and viewer bind to loopback for one trusted local user. The generated trace records the selected model, task, method and elapsed time. It omits raw question text.
+
+Run `python -m trustmesh.model_eval` with the model installed to test the authored question suite. Run `node tests/local.cjs` against a fresh model-enabled server on 8768 with Playwright and Chrome installed.
 
 **If two analysts use the same broken ledger, what does a second opinion buy you?**
 
 [Download the interactive offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) and open it in a browser, or start the server below and select **Break a feed** to execute fresh runs. Pick **Show a win**, then **Show a loss**. Select **New tests** to compare results by failure, task or ledger. [Watch the captioned demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4).
+
+The [local model results](evidence/local.json) cover 14 development questions and eight follow-up questions. The combined model and validation rules matched 13/14 and 7/8 respectively. Both misses asked for clarification on a valid question. This small authored check includes inputs rejected by rules before inference. It measures the complete workflow. The earlier 48-question regression suite tests the original parser separately.
 
 ## What happened on new cases?
 
@@ -60,7 +81,7 @@ Run `python -m trustmesh.outages` to regenerate results/outages.json and `python
 
 **Can a familiar collaborator be the wrong choice?** Atlas picks a sales analyst through prior verified collaborations. When that analyst ignores refunds, Sentinel catches the incorrect ₹300 decline. Atlas follows a two-hop connection through Iris to Orion, who reports the independently verified ₹500 decline at store C.
 
-This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
+This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. The basic workflow works without a cloud account, API key or model.
 
 **[Watch or download the updated demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Technical walkthrough](INTERVIEW.md)**
 
