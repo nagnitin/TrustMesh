@@ -6,3 +6,6 @@ The first run incorrectly expected Luna after removing the Iris edge. Orion stil
 
 ## 2. Identity, audit and bounded recovery
 Codex implemented the local rule-based workflow, per-run Ed25519 key pairs, single-use signed results and verdicts, three isolated safety fixtures, tier escalation and operator stop. Eight unittest checks passed including tampered amounts, duplicate delivery, same-owner audit refusal and failure with retries disabled. A legitimate subsequent task can still earn credit after an invalid message is refused. The fixture actors and signing keys share a process, so this is a protocol simulation with a trusted runtime.
+
+## 3. Paired evaluation
+Codex generated the seed-42 synthetic worlds, test harness and summary. The four policies share the same fault maps, audit and input. Nine tests passed including an 80-trial smoke check. The 800-run experiment produced 150/200 correct completions for each retry policy and 100/200 for each single-attempt policy. Both routing strategies tied overall. The full factorial comparison replaced an earlier three-policy idea that mixed recovery and ranking effects. The four scripted conditions are balanced by design and do not estimate production reliability.

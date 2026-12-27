@@ -1,0 +1,801 @@
+seed,case,condition,policy,first,first_failed,paths,verdicts,state,correct,wrong,attempts,discovery_us,audit_us
+42,0,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,81,678
+42,0,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,415
+42,0,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,690
+42,0,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,63,389
+42,0,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,351
+42,0,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,342
+42,0,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,364
+42,0,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,88,680
+42,0,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,52,346
+42,0,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,350
+42,0,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,83,680
+42,0,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,530
+42,0,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,60,445
+42,0,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,56,350
+42,0,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,85,686
+42,0,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,91,675
+42,1,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,354
+42,1,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,342
+42,1,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,389
+42,1,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,349
+42,1,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,340
+42,1,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,345
+42,1,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,392
+42,1,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,107,834
+42,1,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,55,364
+42,1,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,390
+42,1,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,91,694
+42,1,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,54,366
+42,1,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,345
+42,1,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,372
+42,1,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,110,783
+42,1,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,104,1046
+42,2,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,369
+42,2,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,464
+42,2,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,367
+42,2,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,359
+42,2,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,375
+42,2,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,348
+42,2,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,359
+42,2,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,89,659
+42,2,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,327
+42,2,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,61,392
+42,2,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,84,686
+42,2,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,332
+42,2,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,354
+42,2,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,353
+42,2,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,84,685
+42,2,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,90,673
+42,3,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,356
+42,3,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,352
+42,3,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,361
+42,3,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,384
+42,3,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,367
+42,3,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,348
+42,3,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,42,358
+42,3,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,95,689
+42,3,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,374
+42,3,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,362
+42,3,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,77,686
+42,3,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,373
+42,3,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,43,381
+42,3,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,442
+42,3,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,83,748
+42,3,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,97,771
+42,4,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,368
+42,4,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,357
+42,4,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,353
+42,4,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,353
+42,4,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,352
+42,4,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,345
+42,4,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,473
+42,4,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,119,854
+42,4,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,358
+42,4,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,61,349
+42,4,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,92,696
+42,4,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,357
+42,4,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,355
+42,4,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,341
+42,4,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,96,674
+42,4,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,145,895
+42,5,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,383
+42,5,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,359
+42,5,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,351
+42,5,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,353
+42,5,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,346
+42,5,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,345
+42,5,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,339
+42,5,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,89,743
+42,5,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,341
+42,5,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,399
+42,5,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,97,759
+42,5,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,363
+42,5,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,346
+42,5,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,358
+42,5,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,91,698
+42,5,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,85,673
+42,6,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,376
+42,6,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,359
+42,6,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,392
+42,6,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,71,419
+42,6,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,67,377
+42,6,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,555
+42,6,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,402
+42,6,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,92,764
+42,6,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,376
+42,6,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,380
+42,6,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,86,717
+42,6,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,394
+42,6,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,58,438
+42,6,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,383
+42,6,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,90,804
+42,6,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,103,1130
+42,7,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,371
+42,7,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,377
+42,7,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,362
+42,7,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,350
+42,7,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,377
+42,7,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,358
+42,7,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,56,357
+42,7,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,93,700
+42,7,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,342
+42,7,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,360
+42,7,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,88,680
+42,7,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,350
+42,7,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,348
+42,7,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,343
+42,7,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,852
+42,7,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,98,713
+42,8,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,346
+42,8,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,343
+42,8,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,336
+42,8,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,337
+42,8,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,363
+42,8,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,338
+42,8,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,334
+42,8,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,90,658
+42,8,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,339
+42,8,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,399
+42,8,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,117,734
+42,8,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,333
+42,8,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,335
+42,8,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,325
+42,8,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,682
+42,8,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,88,642
+42,9,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,373
+42,9,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,344
+42,9,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,79,439
+42,9,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,357
+42,9,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,361
+42,9,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,346
+42,9,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,347
+42,9,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,86,673
+42,9,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,373
+42,9,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,351
+42,9,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,81,668
+42,9,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,416
+42,9,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,61,425
+42,9,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,356
+42,9,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,94,701
+42,9,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,85,673
+42,10,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,356
+42,10,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,345
+42,10,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,340
+42,10,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,357
+42,10,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,334
+42,10,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,342
+42,10,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,375
+42,10,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,98,752
+42,10,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,326
+42,10,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,340
+42,10,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,84,676
+42,10,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,325
+42,10,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,43,346
+42,10,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,366
+42,10,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,82,649
+42,10,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,84,647
+42,11,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,58,468
+42,11,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,520
+42,11,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,57,378
+42,11,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,385
+42,11,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,370
+42,11,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,376
+42,11,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,411
+42,11,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,88,722
+42,11,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,390
+42,11,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,353
+42,11,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,97,794
+42,11,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,370
+42,11,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,346
+42,11,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,366
+42,11,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,93,704
+42,11,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,83,695
+42,12,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,356
+42,12,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,335
+42,12,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,339
+42,12,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,43,360
+42,12,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,393
+42,12,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,356
+42,12,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,345
+42,12,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,85,655
+42,12,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,336
+42,12,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,369
+42,12,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,79,673
+42,12,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,335
+42,12,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,331
+42,12,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,338
+42,12,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,86,713
+42,12,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,84,671
+42,13,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,375
+42,13,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,359
+42,13,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,43,361
+42,13,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,355
+42,13,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,42,372
+42,13,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,363
+42,13,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,350
+42,13,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,83,743
+42,13,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,415
+42,13,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,399
+42,13,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,94,824
+42,13,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,366
+42,13,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,376
+42,13,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,358
+42,13,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,81,703
+42,13,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,85,770
+42,14,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,373
+42,14,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,54,493
+42,14,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,371
+42,14,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,359
+42,14,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,334
+42,14,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,358
+42,14,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,350
+42,14,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,87,656
+42,14,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,366
+42,14,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,336
+42,14,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,84,678
+42,14,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,232,432
+42,14,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,350
+42,14,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,356
+42,14,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,95,679
+42,14,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,89,703
+42,15,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,353
+42,15,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,367
+42,15,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,359
+42,15,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,364
+42,15,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,382
+42,15,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,60,419
+42,15,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,382
+42,15,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,91,721
+42,15,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,356
+42,15,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,372
+42,15,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,91,703
+42,15,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,363
+42,15,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,358
+42,15,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,351
+42,15,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,97,843
+42,15,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,117,962
+42,16,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,469
+42,16,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,382
+42,16,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,363
+42,16,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,362
+42,16,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,380
+42,16,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,347
+42,16,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,351
+42,16,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,140,744
+42,16,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,51,364
+42,16,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,56,366
+42,16,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,85,782
+42,16,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,370
+42,16,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,351
+42,16,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,348
+42,16,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,88,710
+42,16,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,95,697
+42,17,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,451
+42,17,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,59,439
+42,17,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,62,464
+42,17,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,62,365
+42,17,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,355
+42,17,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,52,373
+42,17,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,349
+42,17,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,90,714
+42,17,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,54,350
+42,17,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,340
+42,17,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,103,842
+42,17,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,363
+42,17,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,360
+42,17,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,362
+42,17,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,96,696
+42,17,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,90,686
+42,18,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,350
+42,18,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,329
+42,18,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,342
+42,18,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,342
+42,18,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,390
+42,18,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,378
+42,18,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,350
+42,18,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,94,737
+42,18,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,346
+42,18,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,328
+42,18,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,86,687
+42,18,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,331
+42,18,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,329
+42,18,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,358
+42,18,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,91,881
+42,18,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,102,723
+42,19,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,60,367
+42,19,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,351
+42,19,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,368
+42,19,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,363
+42,19,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,350
+42,19,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,382
+42,19,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,360
+42,19,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,95,751
+42,19,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,59,418
+42,19,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,367
+42,19,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,95,742
+42,19,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,352
+42,19,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,369
+42,19,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,54,353
+42,19,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,93,708
+42,19,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,94,714
+42,20,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,352
+42,20,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,58,380
+42,20,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,348
+42,20,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,346
+42,20,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,339
+42,20,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,361
+42,20,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,352
+42,20,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,87,672
+42,20,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,354
+42,20,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,338
+42,20,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,82,680
+42,20,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,83,433
+42,20,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,51,406
+42,20,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,429
+42,20,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,108,902
+42,20,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,96,699
+42,21,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,350
+42,21,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,334
+42,21,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,331
+42,21,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,330
+42,21,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,295,480
+42,21,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,57,380
+42,21,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,359
+42,21,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,87,686
+42,21,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,355
+42,21,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,360
+42,21,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,87,658
+42,21,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,346
+42,21,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,351
+42,21,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,456
+42,21,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,94,909
+42,21,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,102,671
+42,22,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,352
+42,22,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,376
+42,22,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,359
+42,22,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,374
+42,22,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,374
+42,22,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,355
+42,22,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,405
+42,22,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,91,857
+42,22,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,368
+42,22,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,377
+42,22,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,93,714
+42,22,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,349
+42,22,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,359
+42,22,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,357
+42,22,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,715
+42,22,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,92,707
+42,23,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,378
+42,23,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,405
+42,23,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,363
+42,23,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,55,474
+42,23,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,372
+42,23,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,350
+42,23,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,43,351
+42,23,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,82,683
+42,23,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,363
+42,23,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,343
+42,23,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,82,845
+42,23,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,401
+42,23,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,360
+42,23,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,380
+42,23,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,84,732
+42,23,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,99,739
+42,24,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,354
+42,24,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,402
+42,24,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,410
+42,24,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,604
+42,24,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,411
+42,24,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,366
+42,24,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,352
+42,24,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,94,732
+42,24,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,53,355
+42,24,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,343
+42,24,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,91,707
+42,24,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,344
+42,24,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,358
+42,24,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,355
+42,24,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,98,802
+42,24,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,93,690
+42,25,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,384
+42,25,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,362
+42,25,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,347
+42,25,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,360
+42,25,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,349
+42,25,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,358
+42,25,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,58,359
+42,25,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,98,843
+42,25,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,61,411
+42,25,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,431
+42,25,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,99,767
+42,25,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,405
+42,25,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,357
+42,25,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,373
+42,25,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,88,721
+42,25,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,98,718
+42,26,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,62,471
+42,26,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,356
+42,26,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,346
+42,26,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,354
+42,26,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,351
+42,26,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,341
+42,26,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,361
+42,26,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,93,692
+42,26,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,356
+42,26,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,343
+42,26,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,97,866
+42,26,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,357
+42,26,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,59,353
+42,26,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,356
+42,26,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,92,693
+42,26,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,99,694
+42,27,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,380
+42,27,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,380
+42,27,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,358
+42,27,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,54,361
+42,27,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,374
+42,27,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,354
+42,27,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,372
+42,27,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,87,702
+42,27,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,377
+42,27,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,360
+42,27,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,85,726
+42,27,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,346
+42,27,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,348
+42,27,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,356
+42,27,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,735
+42,27,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,93,730
+42,28,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,343
+42,28,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,361
+42,28,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,350
+42,28,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,340
+42,28,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,347
+42,28,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,349
+42,28,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,352
+42,28,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,84,817
+42,28,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,56,390
+42,28,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,384
+42,28,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,83,698
+42,28,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,374
+42,28,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,360
+42,28,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,345
+42,28,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,804
+42,28,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,89,687
+42,29,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,439
+42,29,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,362
+42,29,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,375
+42,29,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,350
+42,29,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,370
+42,29,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,374
+42,29,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,355
+42,29,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,97,738
+42,29,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,365
+42,29,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,355
+42,29,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,83,754
+42,29,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,57,423
+42,29,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,424
+42,29,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,363
+42,29,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,737
+42,29,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,89,703
+42,30,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,358
+42,30,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,353
+42,30,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,338
+42,30,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,345
+42,30,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,377
+42,30,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,411
+42,30,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,405
+42,30,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,106,734
+42,30,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,346
+42,30,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,342
+42,30,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,97,699
+42,30,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,341
+42,30,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,56,343
+42,30,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,349
+42,30,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,99,828
+42,30,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,93,706
+42,31,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,426
+42,31,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,351
+42,31,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,334
+42,31,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,324
+42,31,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,338
+42,31,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,53,338
+42,31,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,327
+42,31,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,101,674
+42,31,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,55,390
+42,31,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,364
+42,31,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,94,685
+42,31,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,326
+42,31,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,341
+42,31,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,321
+42,31,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,92,672
+42,31,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,95,634
+42,32,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,382
+42,32,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,368
+42,32,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,358
+42,32,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,386
+42,32,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,371
+42,32,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,351
+42,32,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,379
+42,32,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,88,711
+42,32,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,381
+42,32,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,366
+42,32,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,93,711
+42,32,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,367
+42,32,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,410
+42,32,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,56,401
+42,32,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,93,764
+42,32,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,94,744
+42,33,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,351
+42,33,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,352
+42,33,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,355
+42,33,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,344
+42,33,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,331
+42,33,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,345
+42,33,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,97,470
+42,33,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,95,699
+42,33,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,344
+42,33,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,346
+42,33,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,96,711
+42,33,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,344
+42,33,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,52,337
+42,33,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,343
+42,33,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,89,669
+42,33,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,137,890
+42,34,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,63,369
+42,34,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,362
+42,34,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,374
+42,34,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,362
+42,34,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,355
+42,34,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,355
+42,34,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,356
+42,34,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,101,712
+42,34,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,512
+42,34,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,57,408
+42,34,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,91,740
+42,34,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,402
+42,34,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,59,416
+42,34,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,65,444
+42,34,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,113,827
+42,34,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,101,702
+42,35,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,56,371
+42,35,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,64,451
+42,35,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,70,434
+42,35,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,56,393
+42,35,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,65,364
+42,35,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,52,382
+42,35,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,361
+42,35,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,97,719
+42,35,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,55,356
+42,35,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,350
+42,35,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,110,1177
+42,35,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,59,377
+42,35,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,54,366
+42,35,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,52,358
+42,35,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,96,719
+42,35,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,97,705
+42,36,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,376
+42,36,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,361
+42,36,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,380
+42,36,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,308,407
+42,36,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,375
+42,36,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,43,367
+42,36,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,360
+42,36,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,83,719
+42,36,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,42,376
+42,36,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,363
+42,36,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,80,698
+42,36,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,42,365
+42,36,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,360
+42,36,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,438
+42,36,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,95,760
+42,36,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,83,729
+42,37,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,367
+42,37,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,353
+42,37,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,380
+42,37,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,356
+42,37,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,351
+42,37,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,45,392
+42,37,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,373
+42,37,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,96,910
+42,37,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,492
+42,37,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,418
+42,37,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,93,746
+42,37,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,370
+42,37,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,360
+42,37,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,359
+42,37,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,95,819
+42,37,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,98,1173
+42,38,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,75,388
+42,38,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,374
+42,38,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,71,452
+42,38,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,78,482
+42,38,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,63,400
+42,38,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,373
+42,38,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,521
+42,38,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,93,1003
+42,38,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,54,419
+42,38,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,396
+42,38,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,92,746
+42,38,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,389
+42,38,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,365
+42,38,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,373
+42,38,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,88,728
+42,38,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,90,736
+42,39,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,443
+42,39,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,401
+42,39,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,388
+42,39,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,369
+42,39,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,55,364
+42,39,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,49,377
+42,39,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,365
+42,39,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,89,733
+42,39,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,408
+42,39,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,374
+42,39,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,122,752
+42,39,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,56,497
+42,39,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,369
+42,39,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,388
+42,39,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,87,739
+42,39,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,90,728
+42,40,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,372
+42,40,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,373
+42,40,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,352
+42,40,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,402
+42,40,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,383
+42,40,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,351
+42,40,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,354
+42,40,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,91,717
+42,40,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,348
+42,40,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,368
+42,40,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,90,709
+42,40,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,352
+42,40,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,354
+42,40,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,361
+42,40,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,97,739
+42,40,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,103,726
+42,41,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,366
+42,41,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,335
+42,41,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,338
+42,41,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,337
+42,41,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,337
+42,41,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,53,338
+42,41,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,329
+42,41,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,100,726
+42,41,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,52,342
+42,41,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,340
+42,41,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,93,676
+42,41,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,329
+42,41,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,347
+42,41,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,53,362
+42,41,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,99,676
+42,41,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,95,680
+42,42,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,345
+42,42,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,454
+42,42,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,56,458
+42,42,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,58,370
+42,42,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,356
+42,42,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,351
+42,42,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,354
+42,42,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,92,721
+42,42,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,338
+42,42,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,343
+42,42,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,87,751
+42,42,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,474
+42,42,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,374
+42,42,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,48,350
+42,42,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,85,695
+42,42,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,90,803
+42,43,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,371
+42,43,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,343
+42,43,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,43,349
+42,43,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,53,359
+42,43,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,367
+42,43,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,55,463
+42,43,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,403
+42,43,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,98,782
+42,43,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,47,380
+42,43,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,369
+42,43,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,78,702
+42,43,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,52,424
+42,43,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,361
+42,43,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,44,360
+42,43,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,92,719
+42,43,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,84,662
+42,44,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,52,392
+42,44,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,393
+42,44,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,381
+42,44,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,361
+42,44,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,376
+42,44,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,376
+42,44,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,47,356
+42,44,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,110,760
+42,44,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,367
+42,44,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,381
+42,44,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,92,729
+42,44,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,384
+42,44,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,50,366
+42,44,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,359
+42,44,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,91,727
+42,44,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,93,720
+42,45,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,383
+42,45,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,380
+42,45,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,390
+42,45,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,367
+42,45,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,43,362
+42,45,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,56,379
+42,45,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,362
+42,45,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,83,707
+42,45,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,44,371
+42,45,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,44,360
+42,45,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,80,723
+42,45,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,47,435
+42,45,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,69,428
+42,45,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,426
+42,45,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,83,736
+42,45,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,88,766
+42,46,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,355
+42,46,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,50,385
+42,46,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,51,363
+42,46,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,49,349
+42,46,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,397
+42,46,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,50,360
+42,46,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,46,346
+42,46,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,88,743
+42,46,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,49,348
+42,46,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,357
+42,46,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,86,687
+42,46,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,356
+42,46,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,346
+42,46,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,47,359
+42,46,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,86,740
+42,46,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,92,732
+42,47,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,53,506
+42,47,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,56,502
+42,47,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,57,411
+42,47,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,54,412
+42,47,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,54,393
+42,47,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,53,370
+42,47,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,50,378
+42,47,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,102,873
+42,47,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,75,488
+42,47,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,57,402
+42,47,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,94,736
+42,47,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,51,388
+42,47,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,55,370
+42,47,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,52,403
+42,47,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,101,756
+42,47,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,101,1070
+42,48,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,56,414
+42,48,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,48,371
+42,48,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,367
+42,48,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,365
+42,48,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,48,357
+42,48,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,363
+42,48,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,45,353
+42,48,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,86,730
+42,48,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,48,356
+42,48,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,584
+42,48,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,94,718
+42,48,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,374
+42,48,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,365
+42,48,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,361
+42,48,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,79,705
+42,48,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,83,715
+42,49,clean,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,330
+42,49,clean,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,337
+42,49,clean,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,49,366
+42,49,clean,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,61,403
+42,49,local,A,Vega,0,Vega,ok,ACCEPTED,1,0,1,61,477
+42,49,local,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,46,348
+42,49,local,C,Vega,0,Vega,ok,ACCEPTED,1,0,1,44,334
+42,49,local,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | ok,ACCEPTED,1,0,2,89,687
+42,49,distant,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,46,334
+42,49,distant,B,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,46,337
+42,49,distant,C,Vega,1,Vega | Atlas > Nova,drop | ok,ACCEPTED,1,0,2,84,702
+42,49,distant,D,Nova,0,Atlas > Nova,ok,ACCEPTED,1,0,1,45,348
+42,49,universal,A,Vega,1,Vega,drop,ABSTAINED,0,0,1,45,351
+42,49,universal,B,Nova,1,Atlas > Nova,drop,ABSTAINED,0,0,1,51,352
+42,49,universal,C,Vega,1,Vega | Atlas > Nova,drop | drop,ABSTAINED,0,0,2,96,658
+42,49,universal,D,Nova,1,Atlas > Nova | Atlas > Iris > Orion,drop | drop,ABSTAINED,0,0,2,87,676
