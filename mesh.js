@@ -118,6 +118,8 @@ function show(data){
   const same=data.run===r?.run;r=data;
   $('scenario').value=r.scenario;$('retry').checked=Boolean(r.retries);
   $('context').textContent=r.task.label.toUpperCase()+'   /   '+(r.segment.endsWith('refunds')?'WITH REFUNDS':'WITHOUT REFUNDS');
+  $('status').textContent=r.state;
+  if(r.events.length && !dirty)$('feedback').textContent='';
   const a=r.output;
   const amount=a?money(a.drop??a.amount):'';
   const change=r.task.kind==='decline'?' fell by ':r.task.kind==='growth'?' rose by ':' · ';

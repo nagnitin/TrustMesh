@@ -32,3 +32,4 @@ The UI shows an explicit interpretation before execution. Ambiguous examples lea
 
 ## 8. Stronger evaluation
 Codex added independent expected amounts from synthetic latent ledgers, shuffled split rows and four controlled conditions. All 1,200 runs had the expected outcome, including 600 safe abstentions. A separate paired simulation uses full sequences as the sampling unit. The benefit was largest with stable specialties and negligible at equal risk. We retained all three conditions and reported standard errors in percentage points, rather than extrapolating the original short stream.
+A screenshot review caught an empty status badge and a preview instruction left on the completed case. Codex restored the live state, cleared the hint once work starts and verified both conditions in Chrome. All 22 Python tests passed.
