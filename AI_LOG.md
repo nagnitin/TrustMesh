@@ -18,3 +18,9 @@ All ten unit tests passed with Python 3.12 and cryptography 51.0.1. The 40-task 
 ## 5. Learning from audited tasks
 Codex implemented the planner, calculation tool selection, independent diagnosis and context-specific Beta estimates. A global lifetime score would blend two different task types. Calibration supplies two prior observations and only adjudicated outcomes from the matching context update that estimate. The existing four-policy benchmark stays on its original lifetime policy. All 800 non-timing records matched when rerun.
 Fourteen tests passed. In the paired 14-task stream the adaptive planner made one first-choice error versus two for lifetime scoring. Both released 14 verified results. This is one constructed sequence with one refund-blind worker. It is not a general accuracy claim. The calculation remains deterministic and there is no hosted model.
+
+## 6. Interactive network and console validation
+Codex implemented the SVG network, keyboard and pointer selection, drag and zoom, decision replay, node removal comparisons and follow-up cases. The inspector separates current trust from the estimate recorded at selection. The new console uses port 8766 because the previous process still occupied 8765. No external visualization library or hosted service is required.
+
+The first mobile graph was too small to read, so the narrow layout now has its own portrait coordinates. A browser test initially inherited disabled retries from a previous test. The rerun explicitly enabled recovery and passed. Chrome checks covered the three attack fixtures, normal work, all-fail, stop, no retry, removing Iris, zoom, drag, context changes and a 390-pixel viewport. Fifteen unittest checks passed, including an HTTP regression test for carryover, cancellation and reset.
+The publication check caught a mixed-encoding separator in the inspector. Normalized the script to UTF-8 and repeated the syntax and encoding checks.

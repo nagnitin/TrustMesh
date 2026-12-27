@@ -2,7 +2,7 @@
 
 **Can a familiar collaborator be the wrong choice?** Atlas picks a sales analyst through prior verified collaborations. When that analyst ignores refunds, Sentinel catches the incorrect ₹300 decline. Atlas follows a two-hop connection through Iris to Orion, who reports the independently verified ₹500 decline at store C.
 
-This is a local, rule-based multi-agent prototype for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
+This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
 
 ## Start the console
 
@@ -15,13 +15,23 @@ python -m venv .venv
 .venv\Scripts\python.exe app.py
 ~~~
 
-Open [the local console](http://127.0.0.1:8765). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
+Open [the local console](http://127.0.0.1:8766). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
 
-1. Run **Normal workflow**. Compare the direct collaborator with the global candidate under “Why this agent?”.
+1. Run **Normal workflow**. Compare the direct collaborator with the global candidate in the Partner ranking panel.
 2. Select **Bad work + recovery**. Step through the rejection and the Atlas → Iris → Orion referral. The alternative route uses the same pre-decision scores.
 3. Clear **Allow retry** and run again. The system withholds the answer. Try Stop before verification to cancel without a penalty.
 4. Try the two identity and review scenarios. The invalid messages are refused. A legitimate task then continues. Save trace exports a JSON record without signing keys.
 5. Open **Evaluation lab** for the committed seed-42 experiment. Changing scenario, retry settings or resetting starts a fresh fixture.
+
+## Explore the network
+
+Click any node or use Tab and Enter. Drag nodes to rearrange them. Plus and minus zoom around the selected node. Fit restores the layout. Teal marks the proposed or selected path, gray shows current verified relationships, blue leads to the auditor and coral marks rejected work or messages. The graph shows current reputation even when replaying an older assignment. The ranking table and removal comparison are frozen at that decision.
+
+**Try the recovery story.** Run Bad work + recovery. Select Attempt 2 and inspect Iris. Removing Iris from that snapshot would send Atlas to Vega. The inspector recomputes eligibility and referral paths with that node unavailable, without changing a receipt. Then choose Next with refunds. Orion now has direct evidence and can win immediately. Finish that task and choose Next without refunds to see the separate context estimate. These buttons preserve the ledger across cases in memory. Save each trace before starting the next one.
+
+**Learning model.** In the closest eligible tier, Atlas estimates success separately for transactions with and without refunds. Synthetic calibration gives a smoothed prior p. With s verified successes in n matching tasks, the posterior mean is (2p + s) / (2 + n). The two pseudo-observations are a design choice. Tier eligibility, permissions and independent checks still apply. Sentinel can identify answers that exactly match a second SQL calculation with refunds removed. No unverified message trains the estimator.
+
+**Matched stream.** Run python -m trustmesh.learning or open the Evaluation lab. Both policies see eight standard tasks, four refund cases and two standard tasks with the same faulty analyst. Lifetime ranking made two first-choice errors and the context policy made one. Both completed all 14 tasks with recovery. This single synthetic stream illustrates behavior under a specific shift. It is separate from the original benchmark below. See [per-case decisions](evidence/learning.json).
 
 ## Reproduce from the terminal
 
@@ -42,7 +52,7 @@ The benchmark writes fresh trials.csv and summary.json to results/. The console 
 
 ## How the network decides
 
-- **Atlas** searches direct collaborators, two-hop referrals, vetted specialists and then other registered workers. Each edge points to successful calibration or task evidence. The scheduler filters eligibility before ranking by (successes + 1) / (verdicts + 2), then sample count and ID. The same selector with circles disabled supplies the alternative choice.
+- **Atlas** searches direct collaborators, two-hop referrals, vetted specialists and then other registered workers. Each edge points to successful calibration or task evidence. The scheduler filters eligibility before ranking by context estimate, then sample count and ID. Lifetime mode uses (successes + 1) / (verdicts + 2). The same selector with circles disabled supplies the alternative choice.
 - **Nova or Orion** computes net sales in Python using integer paise. **Sentinel**, selected under a separate owner, independently aggregates original rows in SQLite and compares totals, store, amount and row coverage. Global newcomers get an additional conservation check.
 - **Recovery** excludes the failed owner and widens the search once. No qualified replacement or a second rejection yields abstention. Stop takes effect between bounded steps. Invalid messages and cancellation do not lower the victim's score.
 - **Identity** uses per-run Ed25519 keys and pinned public keys. Signed results and verdicts bind a task digest, attempt, recipient roles, deadline and one-use nonce. Only a verified assignment can earn a receipt. A referral changes search order without adding reputation.

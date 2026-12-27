@@ -1,79 +1,43 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TrustMesh · Agent laboratory</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b121b;color:#eaf1f6;font:15px/1.5 system-ui,sans-serif}
-main{max-width:1250px;margin:auto;padding:28px 4%}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{justify-content:space-between}h1{font-size:26px;margin:0;letter-spacing:-1px}h2{font-size:20px;margin:0 0 12px}
-small,label,p{color:#a9b9cc}small{font:12px monospace;letter-spacing:1px}nav{margin:25px 0}
-button,select,a{background:#1b2b3b;color:#eaf1f6;border:1px solid #36495d;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;text-decoration:none}
-button:hover,a:hover,select:hover{border-color:#61eac6}button:disabled{opacity:.5;cursor:default}
-.on,#go{color:#071a17;background:#68e4bf;font-weight:650}#stop,.bad{color:#ff9687}
-.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin:16px 0}
-article{padding:21px;background:#111e2b;border:1px solid #243749;border-radius:15px;overflow:auto}
-#result{font-size:clamp(21px,3vw,32px);font-weight:600;letter-spacing:-.6px;margin:6px 0}
-.good,b{color:#75ebc7}.event{border-left:2px solid #57768f;padding:6px 12px;margin:9px 0;background:#172737}
-.event p{margin:3px 0;font-size:14px}table{border-collapse:collapse;width:100%;font-size:14px}
-td,th{text-align:left;padding:9px 8px;border-bottom:1px solid #2b3b4c;white-space:nowrap}
-th{color:#adbed1;font-weight:500}summary{cursor:pointer;color:#88caff;margin:12px 0}
-#path{font-size:22px;color:#75ebc7;margin:16px 0}#trace{max-height:600px;overflow:auto}
-@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:16px}article{padding:14px}}
-</style>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustMesh · Network console</title>
+<link rel="stylesheet" href="/mesh.css">
+<script defer src="/mesh.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6 34 15 30 31 10 31 6 15Z M20 6 30 31 6 15 34 15 10 31Z" stroke="currentColor" fill="none" stroke-width="2"/><g fill="currentColor"><circle cx="20" cy="6" r="4"/><circle cx="34" cy="15" r="4"/><circle cx="30" cy="31" r="4"/><circle cx="10" cy="31" r="4"/><circle cx="6" cy="15" r="4"/></g></svg>TrustMesh</div>
+<nav><button id="live" class="active">Network</button><button id="lab">Evaluation lab</button></nav>
+<small class="local">● &nbsp; LOCAL SIMULATION</small></div></header>
 <main>
-<header><h1><span class="good">◈</span> TrustMesh</h1><small>LOCAL LAB / SYNTHETIC DATA</small></header>
-<nav><button id="live" class="on">Live workflow</button><button id="lab">Evaluation lab</button></nav>
+<div id="error" role="alert"></div>
 <section id="desk">
-<article><small>INVESTIGATION / NET SALES</small><div id="result">Which store had the largest drop?</div>
-<p>Compare week 1 with week 2 after refunds. Only independently verified answers can be released.</p>
-<div class="row">
+<div class="row heading"><div><small id="context">SALES INVESTIGATION</small><h1 id="result" aria-live="polite">Which store had the largest drop in net sales?</h1></div>
+<div class="row"><button id="next" disabled>Next with refunds</button><button id="standard" disabled>Next without refunds</button></div></div>
+<div class="row controls">
 <select id="scenario" aria-label="Scenario"><option value="normal">Normal workflow</option><option value="impersonation">Impersonation</option><option value="fake-reviews">Fake reviews</option><option value="bad-work">Bad work + recovery</option><option value="all-fail">All analysts fail</option></select>
 <label><input id="retry" type="checkbox" checked> Allow retry</label>
-<button id="go">Run</button><button id="step">Step</button><button id="stop">Stop</button><button id="reset">Reset</button><a href="/trace" download="trace.json">Save trace</a>
-</div></article>
-<div class="grid"><article><small>DISCOVERY / <span id="status"></span></small><div id="path"></div><div id="choices"></div></article>
-<article><h2>Decision timeline</h2><div id="trace"></div></article></div>
-<article><h2>Agent registry</h2><div id="registry"></div><p>Scores include synthetic calibration receipts. A new skill starts at 50%. Owner names identify independent test accounts.</p></article>
+<button id="go">▶ &nbsp; Run</button><button id="step">Step →</button><button id="stop">■ &nbsp; Stop</button><button id="reset">Reset</button>
+<a href="/trace" download="trace.json">Save trace ↓</a></div>
+<div class="grid">
+<article class="map"><div class="row title"><h2>Social network</h2><span id="status"></span>
+<div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+<svg id="network" viewBox="0 0 800 400" aria-label="Interactive partner network"></svg>
+<div class="row legend"><span>Verified relationship</span><span>Selected path</span><span>Audit</span><span>Refused</span></div>
+<div id="path"></div></article>
+<article class="inspect"><div class="row title"><h2>Agent inspector</h2><select aria-label="View assignment" id="attempt"></select></div>
+<div id="detail"></div></article>
+</div>
+<div class="grid lower"><article><h2>Decision timeline</h2><div id="trace" aria-live="polite"></div></article>
+<article><h2>Partner ranking</h2><div id="choices"></div></article></div>
+<article><h2>Agent registry</h2><div id="registry"></div></article>
+<p>Click an agent to inspect it. Drag to move nodes. Next keeps verified history. Reset, scenario and retry changes clear it. All data is synthetic.</p>
 </section>
-<section id="bench" hidden><article><small>PAIRED EXPERIMENT / SEED 42</small><h2>What changes when a partner fails?</h2>
-<p>800 saved runs · 50 cases per condition and policy. Each condition has equal weight by design. These are controlled comparisons, not field estimates.</p>
-<p><b>Refund shift experiment</b> · After 20 refund-free tasks, the next 20 include refunds. Lifetime scoring made 6 first-choice errors. A five-verdict window made 1. Recovery resolved every error in this controlled example.</p><div id="comparison"></div><p>Both retry policies completed 150/200 tasks. Both single-attempt policies completed 100/200. The first choice determines where the extra work falls. The auditor blocked every injected error in these fixtures.</p></article></section>
-<p id="error" role="alert"></p></main>
-<script>
-const el=id=>document.getElementById(id), pct=n=>(100*n).toFixed(1)+'%', money=n=>'₹'+(n/100).toFixed(2)
-const table=(cols,rows)=>'<table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table>'
-let timer, playing=false, done=false, epoch=0
-function show(r){
- done=['ACCEPTED','ABSTAINED','STOPPED'].includes(r.state)
- el('status').textContent=r.state
- el('result').textContent=r.output?'Verified · Store '+r.output.store+' fell by '+money(r.output.drop):done?'No result released':'Which store had the largest drop?'
- let d=r.decisions.at(-1), w=d?.selected.winner
- el('path').textContent=w?'Tier '+w.tier+'  /  '+w.path.join(' → '):'Atlas · waiting for discovery'
- el('choices').innerHTML=r.decisions.map((v,i)=>'<details open><summary>Attempt '+(i+1)+' · why this agent?</summary>'+table(['Candidate','Circle','Trust','Jobs'],v.selected.candidates.map(c=>[c.name,c.tier,pct(c.score),c.n]))+'<p>Without circles → <b>'+(v.global_policy.winner?.name||'none')+'</b></p><details><summary>Exclusions</summary>'+Object.entries(v.selected.excluded).map(([n,s])=>n+' · '+s).join('<br>')+'</details></details>').join('')||'<p>Run automatically or step through one decision at a time. Changing scenario resets the fixture.</p>'
- el('trace').innerHTML=r.events.map(e=>{
- let note=e.path?e.path.join(' → ')+' · auditor '+e.auditor+' · '+e.discovery_us+' µs':
- e.mismatches?e.worker+' '+pct(e.before)+' → '+pct(e.after)+' · '+(e.mismatches.join(', ')||'all checks passed')+' · SQL '+money(e.expected_drop)+' · '+e.audit_us+' µs':
- e.target?e.test_actor+' → '+e.target+' · both scores unchanged':e.store?e.actor+' · '+e.store+' · '+money(e.drop):e.excluded?'Excluded '+e.excluded:''
- return '<div class="event"><strong class="'+(e.mismatches?.length||e.target?'bad':'good')+'">'+e.seq+' · '+e.kind+'</strong><p>'+note+'</p></div>'
- }).join('')||'<p>No assignments yet.</p>'
- el('trace').scrollTop=el('trace').scrollHeight
- el('registry').innerHTML=table(['Agent','Owner','Skill','Permission','Verified jobs','Trust'],r.profiles.map(p=>[p.name,p.owner,p.skill,p.permission,p.count,pct(p.score)]))
- el('step').disabled=done||playing;el('go').disabled=done||playing;el('stop').disabled=done
-}
-async function send(path){
- const mark=epoch
- try{let res=await fetch('/'+path,{method:'POST',headers:{'X-TrustMesh':'local'}})
- if(!res.ok)throw Error(res.status);let r=await res.json();if(mark===epoch)show(r)}
- catch(e){playing=false;el('error').textContent='Console disconnected. Reload after restarting app.py.'}
-}
-function halt(){clearTimeout(timer);playing=false;epoch++}
-function reset(){halt();send('reset/'+el('scenario').value+'/'+Number(el('retry').checked))}
-async function tick(){await send('step');if(!done&&playing)timer=setTimeout(tick,1200)}
-el('go').onclick=()=>{playing=true;tick()};el('step').onclick=()=>send('step')
-el('stop').onclick=()=>{halt();send('stop')};el('reset').onclick=el('retry').onchange=el('scenario').onchange=reset
-function tab(lab){el('bench').hidden=!lab;el('desk').hidden=lab;el('lab').className=lab?'on':'';el('live').className=lab?'':'on'}
-el('lab').onclick=()=>tab(true);el('live').onclick=()=>tab(false)
-fetch('/summary').then(r=>r.json()).then(rows=>el('comparison').innerHTML=table(['Condition','Policy','Correct','Wrong','Withheld','Avg attempts'],rows.map(r=>[r.condition,({A:'Global',B:'Social',C:'Global + retry',D:'Social + retry'})[r.policy],r.correct+'/'+r.n,r.wrong,r.abstained,r.attempts])))
-send('state')
-</script></html>
-
-
+<section id="bench" hidden>
+<small>PAIRED EXPERIMENTS</small><h1>When does learning change the first choice?</h1>
+<article><h2>Learning from verified feedback</h2><p>Eight standard cases, four with refunds, then two standard cases. Hover or focus a task to see who handled it.</p><div id="series"></div><p id="explain"></p></article>
+<article><h2>Recovery · 800 saved runs</h2><p>50 worlds per condition, seed 42. These original policies use lifetime scoring. Outcomes reflect the scripted failure mix.</p><div id="comparison"></div><p>Both retry policies completed 150/200 tasks. Both single-attempt policies completed 100/200. Each route saves work when the other route's first choice fails.</p></article>
+<article><h2>Separate refund shift experiment</h2><p>After 20 refund-free tasks, the next 20 include refunds. Lifetime scoring made six first-choice errors. A five-verdict window made one. Every error was recovered in this controlled example.</p></article>
+</section></main></body></html>
