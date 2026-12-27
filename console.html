@@ -19,8 +19,13 @@
 <div id="error" role="alert"></div>
 <section id="faultLab" hidden>
 <div class="kicker">FIELD TEST 01 &nbsp; / &nbsp; CORRELATED FAILURES</div>
-<div class="row"><h1>Two agents. One broken ledger.</h1><button id="example">Show a win</button><button id="loss">Show a loss</button></div>
+<div class="row"><h1>Two agents. One broken ledger.</h1><button id="challenge">New tests</button><button id="example">Show a win</button><button id="loss">Show a loss</button></div>
 <p>Which store lost the most net sales? Change who shares a feed. Atlas gets one retry. Sentinel checks the original six rows.</p>
+<div id="challengePanel" hidden>
+<div class="row"><h2>48 synthetic ledgers · 10 tasks · 8 conditions</h2><select id="split" aria-label="Group results by"><option value="fault">By failure</option><option value="profile">By ledger</option><option value="task">By task</option></select></div>
+<div id="challengeRows"></div>
+<p>Each column uses the same cases. Zero wrong answers released in 11,520 runs. The SQL verifier always has a clean copy. All three withheld every task when both feeds lost refunds.</p>
+</div>
 <div class="experiment"><aside>
 <h2>01 &nbsp; Wire the analysts</h2>
 <p>Click to switch feeds</p><div id="wire"></div>

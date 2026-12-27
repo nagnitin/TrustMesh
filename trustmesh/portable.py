@@ -33,6 +33,7 @@ def export():
 <main><div hidden><button id="stress"></button><div id="desk"></div><div id="live"></div>
 <div id="bench"></div><div id="lab"></div></div><section id="faultLab">{lab}</main>
 <script>const $=id=>document.getElementById(id);
+window.newTests={read("evidence/holdout.json")};
 window.recordedCases={json.dumps(cases, separators=(',', ':'))};
 window.recordedGrid={json.dumps(grid, separators=(',', ':'))};
 {read('outages.js')}</script></html>"""

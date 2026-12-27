@@ -92,6 +92,10 @@ python -m trustmesh.cli --scenario bad-work --no-retry
 
 Without reading the answer, predict the two scores after Nova-Test fails, name the independent truth source, trace the two-hop path, explain why a no-retry case withholds, and identify one result where the simpler policy tied. Then rehearse the edit under a four-minute timer.
 
+## What changed when you tested new failures?
+
+The diagnosis rule recognized a full missing-refund pattern. Partial omissions and swapped weeks did not match. Preferring another feed completed 3,084 of 3,840 cases, 648 more than diagnosis. Five of eight conditions target feed A, which the first analyst always uses. Different fault frequencies could reverse this ranking. There are 48 generated ledgers, not 11,520 independent datasets. If both feeds omit refunds, every policy abstains. If the verifier itself reads stale data, the experiment gives no assurance.
+
 ## A 45-second challenge for the interviewer
 
 Open Break a feed. Ask which analyst should retry if Nova reports ₹300. Orion has a verified referral through Iris. Reveal that both read A. Switch to Vega on B and recover ₹500. In Show a loss, Nova and Vega each omit refunds locally. Orion would have succeeded. Both failures look identical to Sentinel on the first attempt.

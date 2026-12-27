@@ -55,6 +55,26 @@
       $('proof').hidden=false;
     }catch{if(current===version)$('tracks').textContent='Replay unavailable. Check the local server.'}
   }
+  const captions={both:'Both feeds omit refunds',clean:'Clean reference',duplicate:'Extra transaction',full:'All refunds missing',local:'Only Nova omits refunds',partial:'Week 2 refunds missing',rounding:'Gross rounded down',week:'Weeks swapped'};
+  async function challenge(){
+    const panel=$('challengePanel');
+    panel.hidden=!panel.hidden;
+    $('faultLab').classList.toggle('reviewing',!panel.hidden);
+    $('challenge').textContent=panel.hidden?'New tests':'Back to replay';
+    if(panel.hidden)return;
+    try{
+      const study=offline?window.newTests:await read('/holdout');
+      function render(){
+        const rows=[...Object.entries(study[$('split').value]),['All cases',study.overall]];
+        $('challengeRows').innerHTML='<div><strong>Verified / cases</strong><strong>Owner only</strong><strong>Prefer new feed</strong><strong>Diagnosis rule</strong></div>'+
+          rows.map(([id,item])=>'<div><span>'+(captions[id]||id)+'</span>'+['owner','diverse','diagnosed'].map(k=>
+            '<span style="--fill:'+item[k]*100/item.cases+'%">'+item[k]+' / '+item.cases+'</span>').join('')+'</div>').join('');
+      }
+      $('split').onchange=render;
+      render();
+    }catch{$('challengeRows').textContent='Study unavailable.'}
+  }
+  $('challenge').onclick=challenge;
   function build(){
     names.forEach((name,i)=>{
       const button=document.createElement('button');

@@ -28,6 +28,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
         elif path in ("/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
+        elif path == "/holdout":
+            self.reply((ROOT/"evidence"/"holdout.json").read_bytes())
         elif path == "/outages":
             self.reply((ROOT/"evidence"/"outages.json").read_bytes())
         elif path.startswith("/replay/"):

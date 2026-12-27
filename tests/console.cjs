@@ -58,6 +58,15 @@ const assert = require("node:assert/strict");
     await page.waitForSelector(".ticket");
     assert.equal(await page.locator("#matrix button").count(),288);
     assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await page.click("#challenge");
+    await page.waitForSelector("#challengeRows span");
+    assert.match(await page.textContent("#challengeRows"), /3084/);
+    for (const [key,count] of [["fault",10],["profile",8],["task",12]]) {
+      await page.selectOption("#split",key);
+      assert.equal(await page.locator("#challengeRows>div").count(),count);
+      assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    }
+    await page.click("#challenge");
     await page.click("#loss");
     await page.waitForSelector("#tracks section:last-child .fail:nth-last-child(1)");
     await page.selectOption("#failure","NV");

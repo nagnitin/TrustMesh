@@ -1,0 +1,184 @@
+{
+  "base": "0cf7a016ced2f01efac56e6bd77f0c8311e30c8d",
+  "overall": {
+    "cases": 3840,
+    "owner": 2256,
+    "wrong": 0,
+    "diverse": 3084,
+    "diagnosed": 2436
+  },
+  "fault": {
+    "both": {
+      "cases": 480,
+      "owner": 0,
+      "wrong": 0,
+      "diverse": 0,
+      "diagnosed": 0
+    },
+    "clean": {
+      "cases": 480,
+      "owner": 480,
+      "wrong": 0,
+      "diverse": 480,
+      "diagnosed": 480
+    },
+    "duplicate": {
+      "cases": 480,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 420,
+      "diagnosed": 240
+    },
+    "full": {
+      "cases": 480,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 420,
+      "diagnosed": 420
+    },
+    "local": {
+      "cases": 480,
+      "owner": 480,
+      "wrong": 0,
+      "diverse": 480,
+      "diagnosed": 480
+    },
+    "partial": {
+      "cases": 480,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 420,
+      "diagnosed": 240
+    },
+    "rounding": {
+      "cases": 480,
+      "owner": 336,
+      "wrong": 0,
+      "diverse": 444,
+      "diagnosed": 336
+    },
+    "week": {
+      "cases": 480,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 420,
+      "diagnosed": 240
+    }
+  },
+  "profile": {
+    "chain": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    },
+    "kiosk": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    },
+    "returns": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    },
+    "seasonal": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    },
+    "ties": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    },
+    "wholesale": {
+      "cases": 640,
+      "owner": 376,
+      "wrong": 0,
+      "diverse": 514,
+      "diagnosed": 406
+    }
+  },
+  "task": {
+    "decline:0": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    },
+    "growth:0": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    },
+    "leader:1": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    },
+    "leader:2": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    },
+    "refund_total:1": {
+      "cases": 384,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 312,
+      "diagnosed": 258
+    },
+    "refund_total:2": {
+      "cases": 384,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 312,
+      "diagnosed": 258
+    },
+    "refunds:1": {
+      "cases": 384,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 312,
+      "diagnosed": 258
+    },
+    "refunds:2": {
+      "cases": 384,
+      "owner": 240,
+      "wrong": 0,
+      "diverse": 312,
+      "diagnosed": 258
+    },
+    "total:1": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    },
+    "total:2": {
+      "cases": 384,
+      "owner": 216,
+      "wrong": 0,
+      "diverse": 306,
+      "diagnosed": 234
+    }
+  }
+}

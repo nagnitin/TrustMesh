@@ -1,5 +1,14 @@
 # AI usage log
 
+Codex assisted with research, implementation, debugging, tests, recording and documentation. Two corrections matter most. A first fake-review test used the wrong owner relationship, and the diagnosis rule missed failures beyond full refund omissions. The revised test checks shared ownership. The final demo reports the stronger baseline and the diagnosis rule’s limits.
+
+## 13. Post-design tests and revised submission materials
+
+Codex built the synthetic challenge and browser comparison, replayed three unchanged policies, recorded the revised demo and updated the proposal. The comparisons use 48 new synthetic ledgers and include four new failure mechanisms. All 34 Python tests passed. Chrome checked the live console and offline results. The first recording attempt stopped at a title overlay. The completed 108-second edit uses readable stills from the live comparison and a continuous recording of the core workflow. FFmpeg decoded the complete file. No portal action was performed.
+
+<details>
+<summary>Earlier development log and corrections</summary>
+
 ## 1. Planning and discovery
 Codex helped turn the TrustNet escalation idea and CircuitScope ablations into a receipt graph, a global comparison and a synthetic sales task. Codex wrote the Python selector, independent SQLite calculation and unittest checks. The earlier plan included a web framework and a classifier. We deferred the classifier because a fixed sales question needs no intent classification. The demo uses transparent rules. The first checks compare hand calculations with Python and SQL and remove referral evidence to test routing.
 The first run incorrectly expected Luna after removing the Iris edge. Orion still qualified globally with a better score. Corrected the test and added a separate exclusion check.
@@ -52,4 +61,6 @@ Codex drafted the timed technical walkthrough and reviewed the submission fields
 ## 12. Shared dependency experiment
 The user requested a more distinctive project with measurable evidence. Codex proposed testing a shared missing-refund feed, implemented the retry preferences, interactive replay and offline export, and ran the experiments. After inspecting the unconditional switch losses, Codex added a diagnosis rule and an independent omission control. This is exploratory work on a fixed synthetic fixture. The diagnosis rule was developed on these examples. No held-out performance claim is intended.
 
-All 30 Python tests passed, including replay of the saved grid. Chrome exercised the main tour, mobile controls, a rescue and a counterexample. The offline recording loaded all 288 settings at desktop and mobile sizes. The original video predates this separate experiment.
+All 30 Python tests passed, including replay of the saved grid. Chrome exercised the main tour, mobile controls, a rescue and a counterexample. The offline recording loaded all 288 settings at desktop and mobile sizes. The original video predates this separate experiment. Phase 13 replaces that recording.
+
+</details>

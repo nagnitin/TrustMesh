@@ -37,3 +37,12 @@
 #rates strong{font-size:clamp(16px,1.35vw,22px)}
 @media(max-width:980px){.experiment,.sweep{grid-template-columns:1fr}#rates{display:flex;gap:14px;flex-wrap:wrap}}
 @media(max-width:620px){#tracks section{grid-template-columns:1fr 18px 1fr}#tracks section>div:first-child{grid-column:1/-1}.ticket{padding:8px 4px}#matrix div{gap:2px;grid-template-columns:23px repeat(16,1fr)}.bar{gap:8px;padding:10px}nav{gap:0}nav button{padding:7px}}
+.reviewing .experiment,.reviewing .sweep,.reviewing #example,.reviewing #loss,.reviewing>p{display:none}
+#challengePanel{margin-top:18px}
+#split{margin-left:auto}
+#challengeRows>div{display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:10px;margin:6px 0}
+#challengeRows span{padding:5px 8px;border-bottom:1px solid #bdbfb5}
+#challengeRows span:not(:first-child){background:linear-gradient(to right,#cee1dc var(--fill),transparent var(--fill))}
+#challengeRows span:nth-child(3){background:linear-gradient(to right,#8cd5be var(--fill),transparent var(--fill))}
+#challengeRows>div:last-child{font-weight:bold;border-top:2px solid var(--char)}
+@media(max-width:620px){#challengeRows>div{gap:2px;font-size:11px}#challengeRows span{padding:4px 1px;overflow-wrap:anywhere}}

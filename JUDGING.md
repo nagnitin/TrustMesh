@@ -4,6 +4,8 @@ The point values below are the published weights. This is an evidence checklist,
 
 ## Review in two minutes
 
+Open **Break a feed**. Compare **Show a win** and **Show a loss**, then **New tests**. The same symptom can have different causes. The new 3,840-case comparison holds the three policies fixed and includes failure types added after development. Inspect [routes](evidence/holdout.csv) and [generation code](trustmesh/holdout.py).
+
 Run `python app.py` after [setup](README.md). Open [the console](http://127.0.0.1:8768) and select **Play judge demo**. A fresh sales task runs in each scene. The tour replaces current in-memory history. Use Pause, Resume or Stop demo. Inspect a single scenario outside the tour to export its JSON trace. Use the [one-page report](TrustMesh.pdf) for the design, observed outcomes, scope and AI log.
 
 | Criterion | Points | How to verify | Remaining limitation |

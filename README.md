@@ -2,7 +2,33 @@
 
 **If two analysts use the same broken ledger, what does a second opinion buy you?**
 
-[Download the interactive offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) and open it in a browser, or start the server below and select **Break a feed** to execute fresh runs. Pick **Show a win**, then **Show a loss**. The earlier video covers the core network. This experiment is a separate tab.
+[Download the interactive offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) and open it in a browser, or start the server below and select **Break a feed** to execute fresh runs. Pick **Show a win**, then **Show a loss**. Select **New tests** to compare results by failure, task or ledger. [Watch the captioned demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4).
+
+## What happened on new cases?
+
+**Preferring a different feed verified 828 more tasks than changing owners alone** at the same one-retry limit. That is a 21.56 percentage point gain in this synthetic mix. The diagnosis rule only recognized a narrow symptom.
+
+| Condition | Owner only | Prefer a different feed | Switch on diagnosis |
+|---|---:|---:|---:|
+| Clean | 480 | 480 | 480 |
+| Only the first analyst ignores refunds | 480 | 480 | 480 |
+| Feed A loses all refunds | 240 | 420 | 420 |
+| Feed A loses week 2 refunds | 240 | 420 | 240 |
+| Feed A swaps weeks | 240 | 420 | 240 |
+| Feed A duplicates a transaction | 240 | 420 | 240 |
+| Feed A rounds gross down to whole rupees | 336 | 444 | 336 |
+| Both feeds lose all refunds | 0 | 0 | 0 |
+| **Verified / 3,840** | **2,256 (58.8%)** | **3,084 (80.3%)** | **2,436 (63.4%)** |
+
+Each row contains 480 matched cases. Of 11,520 executions, zero released a wrong store or amount against an oracle computed from pre-split totals. Other runs withheld results. Gross rounding leaves refund-only tasks intact. A duplicate can invalidate row coverage even when the winning store stays the same.
+
+We used the [unchanged routing and verifier](https://github.com/nagnitin/TrustMesh/tree/0cf7a016ced2f01efac56e6bd77f0c8311e30c8d/trustmesh) on 48 new synthetic ledgers. Six profiles cover two-store kiosks, 32-store chains, large wholesale values, heavy refunds, seasonal zeros and tied stores. Each profile has eight seeds, one per feed layout with Nova fixed on A. Each ledger supports ten task variants and eight conditions. The worker alone sees the altered view. The verifier has the original. The partial omission, week swap, duplicated row and rounding conditions were added after policy design. Clean and familiar cases serve as controls.
+
+Every ledger profile produced identical completion totals (376, 514 and 406 out of 640). The design tests routing and fault patterns more directly than sensitivity to transaction values. The experiment favors feed diversity because most injected errors are shared. It reuses ledgers across tasks, pairs layouts with seeds and uses known fault definitions. These are descriptive totals from a post-design challenge, not independent field observations or a blind external benchmark. Both feeds failing defeats all three strategies. The original grid below gives a counterexample where switching skips a healthy analyst.
+
+Run `python -m trustmesh.holdout` to regenerate the [case-level routes](evidence/holdout.csv) and [grouped results](evidence/holdout.json) under results/. The dashboard reads the checked-in summaries.
+
+## Original six-row experiment
 
 When the first analyst’s feed omitted refunds, changing owners recovered **8/16** cases. Preferring another feed after a matching diagnosis recovered **14/16**. The remaining two layouts have no alternate feed. Across all 32 feed tests, including 16 where the first analyst was unaffected, verified completions rose from 24 to 30.
 
@@ -27,11 +53,11 @@ Run `python -m trustmesh.outages` to regenerate results/outages.json and `python
 
 This is a local multi-agent prototype with an online Bayesian ranking policy and deterministic verification for Dumroo Problem 2. All identities, transactions and calibration histories are synthetic. No cloud account, API key or LLM is required.
 
-**[Watch or download the 86-second demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Technical walkthrough](INTERVIEW.md)**
+**[Watch or download the updated demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Technical walkthrough](INTERVIEW.md)**
 
 **[Judging audit](JUDGING.md) · [One-page design and AI summary](TrustMesh.pdf) · [Full AI log](AI_LOG.md)**
 
-The [captioned MP4](TrustMesh-Demo.mp4) records a live local run. It covers automatic discovery, impersonation, self-serving reviews, incorrect work, a two-hop recovery, the human stop control and paired experiments. It is silent and includes on-screen explanations. The recording uses a compact presentation layout.
+The [captioned MP4](TrustMesh-Demo.mp4) records a live local run. It covers automatic discovery, impersonation, self-serving reviews, incorrect work, a two-hop recovery, the human stop control and paired experiments. It is silent and includes on-screen explanations. The recording uses a compact presentation layout and includes held frames of the live feed comparison.
 
 ## Start the console
 
