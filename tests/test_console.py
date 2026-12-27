@@ -41,6 +41,30 @@ class Console(unittest.TestCase):
         self.assertEqual(start["edges"], fresh["edges"])
         self.assertEqual(start["preview"], fresh["preview"])
 
+    def test_edit_ledger(self):
+        start = self.post("/state")
+        values = [v for row in start["rows"] for v in row[3:]]
+        values[2] = 10025
+        for payload, status in [(values[:-1],400), ([-1]+values[1:],400),
+                                ([True]+values[1:],400), (values,200)]:
+            with self.subTest(payload=payload):
+                conn = HTTPConnection("127.0.0.1", self.http.server_port, timeout=3)
+                try:
+                    conn.request("POST", "/reset/normal/1", body=json.dumps(payload),
+                                 headers={"X-TrustMesh":"local","Content-Type":"application/json"})
+                    result = conn.getresponse()
+                    self.assertEqual(result.status, status)
+                    result.read()
+                finally:
+                    conn.close()
+                if status == 400:
+                    self.assertEqual(self.post("/state")["run"], start["run"])
+        for _ in range(3):
+            data = self.post("/step")
+        self.assertNotEqual(start["input_digest"], data["input_digest"])
+        self.assertEqual(data["output"]["store"], "A")
+        self.assertEqual(data["output"]["drop"], 99975)
+
     def test_ask(self):
         initial = self.post("/reset/normal/1", body="Total sales week 2?")
         self.assertEqual(initial["task"]["kind"], "total")

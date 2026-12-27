@@ -10,6 +10,26 @@ const assert = require("node:assert/strict");
     page.on("pageerror", e => errors.push(e.message));
     page.setDefaultTimeout(5000);
     await page.goto(process.env.CONSOLE_URL || "http://127.0.0.1:8768/");
+    await page.click("#calculate");
+    await page.waitForFunction(()=>document.querySelector("#outcome").textContent.includes("Store C lost ₹500"));
+    await page.fill('[aria-label="Store A week 2 sales"]',"100.25");
+    await page.click("#calculate");
+    await page.waitForFunction(()=>document.querySelector("#outcome").textContent.includes("Store A lost ₹999.75"));
+    if(process.env.CAPTURE)await page.screenshot({path:"../TrustMesh-Simple.png",fullPage:true});
+    await page.click("#calculate");
+    await page.waitForFunction(()=>document.querySelector("#status").textContent==="WORK");
+    await page.click("#cancelRun");
+    await page.waitForFunction(()=>document.querySelector("#outcome").textContent.includes("Stopped"));
+    for(const [key,note] of [["impersonation","signature failed"],["fake-reviews","Both lacked verified work"],["bad-work","83.3%"]]){
+      await page.click('[data-case="'+key+'"]');
+      await page.waitForFunction(()=>document.querySelector("#status").textContent==="ACCEPTED",null,{timeout:9000});
+      assert((await page.textContent("#verdict")).includes(note));
+      console.log(key,await page.textContent("#verdict"));
+    }
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1440,height:1050});
+    await page.click("#advanced");
     await page.waitForSelector(".node");
     await page.click("#reset");
     await page.click("#stop");

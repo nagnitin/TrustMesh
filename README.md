@@ -1,5 +1,14 @@
 # TrustMesh
 
+**First visit** — [Set up Python once](#start-the-console). On Windows, double-click **Open-TrustMesh.cmd** after setup. On other systems run `python start.py` with the environment active. This opens a new local session. Close the terminal to stop it.
+
+1. Select **Run analysis**. Store C drops from ₹800 to ₹300.
+2. Change A’s week 2 sales to 100.25. Run again. A now drops from ₹900 to −₹99.75, a ₹999.75 decline. Download the trace for the input rows, decisions and checks.
+3. Try **Impersonation**, **Fake reviews** or **Bad work**. Each replaces the ledger with the sample and starts fresh. Press **Stop** during a run to cancel between steps.
+4. Expand **Agent profiles, permissions and trust** or select **Explore network** for the graph, other questions, step controls and automated tour. To retain reputation between tasks in the detailed view, use **Next with refunds** or **Next without refunds** after completion. Those follow-ups use the sample ledger.
+
+The live Network executes Python policies, per-run signatures and SQLite verification locally. The data, ownership and adversaries are synthetic. The simple form accepts six fixed store/week rows with amounts from ₹0 to ₹999,999.99. Use fabricated values. Each browser window on the same port shares a single run. The downloadable HTML below only replays recorded experiments. The video shows the detailed view from before the simple page was added.
+
 **If two analysts use the same broken ledger, what does a second opinion buy you?**
 
 [Download the interactive offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) and open it in a browser, or start the server below and select **Break a feed** to execute fresh runs. Pick **Show a win**, then **Show a loss**. Select **New tests** to compare results by failure, task or ledger. [Watch the captioned demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4).

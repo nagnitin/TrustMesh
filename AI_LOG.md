@@ -2,6 +2,10 @@
 
 Codex assisted with research, implementation, debugging, tests, recording and documentation. Two corrections matter most. A first fake-review test used the wrong owner relationship, and the diagnosis rule missed failures beyond full refund omissions. The revised test checks shared ownership. The final demo reports the stronger baseline and the diagnosis rule’s limits.
 
+## 14. Direct, editable Network workflow
+
+Codex implemented a simplified ledger, one-click safety cases, Windows launcher and tests. The first pass left a running message visible after completion. The corrected view checks terminal state first. A browser test changed A’s second-week gross sales to ₹100.25 and verified that the winner changed from C to A. It also exercised Stop, all three attack outcomes, the advanced tour and the experiment tabs. All 35 Python tests passed. The previous video still shows the advanced view.
+
 ## 13. Post-design tests and revised submission materials
 
 Codex built the synthetic challenge and browser comparison, replayed three unchanged policies, recorded the revised demo and updated the proposal. The comparisons use 48 new synthetic ledgers and include four new failure mechanisms. All 34 Python tests passed. Chrome checked the live console and offline results. The first recording attempt stopped at a title overlay. The completed 108-second edit uses readable stills from the live comparison and a continuous recording of the core workflow. FFmpeg decoded the complete file. No portal action was performed.

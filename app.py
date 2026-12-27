@@ -5,8 +5,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from trustmesh.outages import compare_routes, FAULTS, LAYOUTS
+from trustmesh.sales import SALES
 from trustmesh.learning import next_case
-from trustmesh.intent import interpret, Clarify
+from trustmesh.intent import interpret, Clarify, Task
 from trustmesh.runtime import Run, SCENARIOS
 
 ROOT = Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
-        elif path in ("/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
+        elif path in ("/simple.js", "/simple.css", "/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
         elif path == "/holdout":
             self.reply((ROOT/"evidence"/"holdout.json").read_bytes())
@@ -46,7 +47,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/summary":
             self.reply((ROOT/"evidence"/"summary.json").read_bytes())
         elif path == "/trace":
-            self.reply(json.dumps(self.server.run.trace()).encode())
+            self.reply(json.dumps(dict(**self.server.run.trace(), rows=self.server.run.rows)).encode())
         else:
             self.send_error(404)
 
@@ -62,12 +63,24 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 <= size <= 1024:
                 return self.send_error(413)
             task = self.server.run.task
-            if size:
+            rows = SALES
+            if size and self.headers.get_content_type() == "application/json":
+                try:
+                    fields = json.loads(self.rfile.read(size))
+                    if not isinstance(fields, list) or len(fields) != 12 or any(
+                            type(v) is not int or not 0 <= v <= 99999999 for v in fields):
+                        raise ValueError
+                    rows = tuple((*row[:3], fields[2*i], fields[2*i+1])
+                                 for i, row in enumerate(SALES))
+                    task = Task()
+                except (ValueError, UnicodeDecodeError, RecursionError):
+                    return self.send_error(400)
+            elif size:
                 try:
                     task = interpret(self.rfile.read(size).decode("utf-8"))
                 except (Clarify, UnicodeDecodeError) as exc:
                     return self.reply(json.dumps({"clarify": str(exc)}).encode())
-            self.server.run = Run(parts[2], retries=int(parts[3] == "1"), task=task)
+            self.server.run = Run(parts[2], retries=int(parts[3] == "1"), task=task, rows=rows)
         if len(parts) == 3 and parts[1] == "next":
             try:
                 self.server.run = next_case(self.server.run, parts[2])
@@ -93,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
                 links[pair] = links.get(pair, 0) + 1
         edges = [dict(source=a, target=b, count=n) for (a,b), n in links.items()]
         preview = r.planner.snapshot(r.floor, r.blocked) if r.state == "DISCOVER" or not r.decisions else None
-        self.reply(json.dumps(dict(**r.trace(), profiles=profiles, edges=edges, preview=preview)).encode())
+        self.reply(json.dumps(dict(**r.trace(), rows=r.rows, profiles=profiles, edges=edges, preview=preview)).encode())
 
 
 def server(port=8768):

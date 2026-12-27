@@ -110,6 +110,7 @@ function timeline(e){
 }
 function terminal(){return ['ACCEPTED','ABSTAINED','STOPPED'].includes(r?.state)}
 function controls(){
+  simpleControls();
   $('tour').disabled=!r||playing||busy;
   $('stress').disabled=$('lab').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
   $('scenario').disabled=$('retry').disabled=playing||busy;
@@ -139,11 +140,12 @@ function show(data){
   $('registry').innerHTML=table(['Agent','Owner','Skill','Permission','Verdicts','Trust','Tools'],r.profiles.map(p=>[p.name,p.owner,p.skill,p.permission,p.count,pct(p.score),p.tools.join(', ')||'—']));
   const latest=r.decisions.length-(r.preview?0:1);
   selectAttempt(latest,same&&latest===index);
+  simpleReport();
 }
 async function send(path,body){
   const mark=generation;busy=true;controls();
   try{
-    const res=await fetch('/'+path,{method:'POST',body,headers:{'X-TrustMesh':'local'}});
+    const res=await fetch('/'+path,{method:'POST',body:Array.isArray(body)?JSON.stringify(body):body,headers:{'X-TrustMesh':'local',...(Array.isArray(body)?{'Content-Type':'application/json'}:{})}});
     if(!res.ok)throw Error(res.status);
     const data=await res.json();
     if(mark===generation){
@@ -152,9 +154,9 @@ async function send(path,body){
       if(path.startsWith('reset/')){
         dirty=false;
         if(!body)$('prompt').value='';
-        $('feedback').textContent=body?'Interpreted as '+data.task.label+'. Check the preview, then select Run.':'';
+        $('feedback').textContent=typeof body==='string'?'Interpreted as '+data.task.label+'. Check the preview, then select Run.':'';
       }
-      show(data)
+      show(data);return true;
     }
   }catch(e){playing=false;$('error').textContent='Request failed. Reload the console to sync with the local server.';console.error(e)}
   finally{if(mark===generation){busy=false;controls()}}

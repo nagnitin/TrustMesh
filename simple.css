@@ -1,0 +1,43 @@
+#desk.simple>:not(#easy),#desk:not(.simple) #easy,.touring #backSimple{display:none}
+#backSimple{margin-bottom:14px}
+body:has(#desk.simple:not([hidden])){background:#f4f3ec}
+#easy{color:#183932;max-width:1180px;margin:auto;--edge:#d3d9ce;--teal:#00634e;color-scheme:light}
+#easy .intro,#easy .head,#easy .try{display:flex;align-items:center;gap:12px}
+#easy .intro,#easy .head{justify-content:space-between}
+#easy h1,#easy #outcome{font:normal clamp(27px,3.1vw,44px)/1.1 Georgia,serif;letter-spacing:-1.2px}
+#easy h2{font-size:19px}
+#easy p{color:#506761;margin:6px 0 0}
+#easy small{color:var(--teal)}
+#easy button,#easy a{background:transparent;color:var(--teal);border:1px solid #98afa3;border-radius:6px;font-weight:600;white-space:nowrap}
+#easy button:enabled:hover,#easy a:hover{background:#d7ede2}
+#easy .paper{display:grid;grid-template-columns:1fr 1.05fr;background:#fffefa;border:1px solid var(--edge);margin:22px 0;border-radius:10px;overflow:hidden}
+#sheet,.report{padding:clamp(15px,2.2vw,32px);min-width:0}
+#easy .report{background:#e6efe8;border-left:1px solid var(--edge)}
+#easy table{font-size:14px;font-variant-numeric:tabular-nums}
+#easy th,#easy td{border-color:var(--edge);color:inherit;padding:5px;text-align:right;letter-spacing:0;text-transform:none}
+#easy th:first-child,#easy td:first-child{text-align:left}
+#sheet td:nth-child(2),#sheet th:nth-child(2){text-align:center}
+#sheet td:nth-child(3),#sheet td:nth-child(4){width:26%}
+#sheet tr:nth-child(2n) td,#sheet tr:nth-child(2n) th{border-color:#92ac9e}
+#easy input{width:100%;min-width:0;padding:6px;border:1px solid #ccd6ce;border-radius:4px;color:#132f28;background:white;text-align:right;font:inherit;appearance:textfield}
+#easy input::-webkit-inner-spin-button{appearance:none}
+#easy :focus-visible{outline:3px solid #c37b2c}
+#easy .actions{margin-top:18px}
+#easy #calculate{background:var(--teal);color:white;flex:1;border-color:var(--teal)}
+#easy #calculate:hover{background:#004535}
+#easy #cancelRun{color:#9c3625}
+#easy #restore{border:0;font-size:13px}
+#easy #editNote{font-size:13px}
+#easy #outcome{margin:12px 0 20px;font-size:clamp(26px,2.6vw,38px)}
+#agents>div{display:grid;grid-template-columns:90px 1fr;gap:6px;padding:12px 0;border-top:1px solid #c3d4c9}
+#agents strong{color:var(--teal)}
+#verdict:not(:empty){background:#fffefa;border-left:3px solid var(--teal);padding:10px 13px;margin-top:6px}
+#easy #download{display:inline-block;font-size:13px;padding:0;margin-top:12px;text-decoration:underline;border:0}
+#easy #download[hidden]{display:none}
+#easy .try{flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--edge)}
+.try>div{margin-right:auto}
+#owners{margin:16px 0;overflow:auto}
+#easy summary{color:var(--teal);cursor:pointer}
+#easy #people{overflow:auto}
+@media(max-width:900px){#easy:has(#calculate:disabled) .actions{position:fixed;bottom:0;left:0;right:0;padding:10px;z-index:4;background:white}#easy .paper{grid-template-columns:1fr}#easy .intro{align-items:start;flex-wrap:wrap}#easy .report{border-left:0}#easy .try{gap:6px}#easy .try button{font-size:12px;padding:8px}#easy .try>div{width:100%}.bar{gap:10px;padding-block:12px}}
+@media(max-width:550px){#easy table{font-size:12px}#easy th,#easy td{padding:5px 2px}#easy input{padding:7px 2px}#easy #sheet{padding:12px}#sheet td:nth-child(3),#sheet td:nth-child(4){width:24%}#easy{padding-bottom:42px}nav button{padding:7px}}
