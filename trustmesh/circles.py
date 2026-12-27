@@ -11,6 +11,7 @@ class Profile:
     permission: str = "analyze"
     active: bool = True
     vetted: bool = False
+    tools: tuple[str, ...] = ("net-ledger", "gross-ledger", "refund-ledger", "split-ledgers")
 
 
 @dataclass(frozen=True)

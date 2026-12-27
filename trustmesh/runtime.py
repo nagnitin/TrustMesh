@@ -1,6 +1,6 @@
 """One local task per Run. Each step performs one bounded transition."""
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from hashlib import sha256
 from secrets import token_hex
 from time import perf_counter_ns, monotonic
@@ -12,7 +12,7 @@ from .sales import SALES, validate
 from .intent import Task
 from .agents import Planner, Analyst, Auditor, estimate
 
-SCENARIOS = ("normal", "impersonation", "fake-reviews", "bad-work", "all-fail")
+SCENARIOS = ("normal", "impersonation", "fake-reviews", "bad-work", "all-fail", "tool-gap")
 TERMINAL = {"ACCEPTED", "STOPPED", "ABSTAINED"}
 
 
@@ -35,7 +35,12 @@ class Run:
         if scenario in ("fake-reviews", "impersonation"):
             for name in ("Echo", "Echo2"):
                 self.reg.profiles[name] = Profile("Test", "review", "review")
+        if scenario == "tool-gap":
+            self.reg.profiles["Nova"] = replace(self.reg.profiles["Nova"], tools=("gross-ledger",))
+        if scenario == "fake-reviews":
+            self.reg.profiles["Luna"] = replace(self.reg.profiles["Luna"], owner="Test")
         self.planner = Planner(self.reg, self.rows, social, adaptive)
+        self.plan = self.planner.decompose(task, self.rows)
         if task.kind != "decline":
             self.planner.segment = task.kind + ":" + self.planner.segment
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
@@ -61,6 +66,7 @@ class Run:
     def discover(self):
         start = perf_counter_ns()
         decision = self.planner.snapshot(self.floor, self.blocked)
+        decision["plan"] = asdict(self.plan)
         self.decisions.append(decision)
         choices = decision["selected"]
         pick = choices["winner"]
@@ -76,10 +82,14 @@ class Run:
             self.log("No independent verifier")
             return
         self.auditor = verifier["name"]
+        decision["auditor"] = self.auditor
+        if pick["tier"] == 4 and "weekly reconciliation" not in self.plan.checks:
+            self.plan = replace(self.plan, checks=(*self.plan.checks, "weekly reconciliation"))
+            decision["plan"] = asdict(self.plan)
         self.attempt += 1
         self.assignment = dict(run=self.id, attempt=self.attempt, worker=self.worker,
                                auditor=self.auditor, nonce=token_hex(12), digest=self.digest,
-                               skill=SKILL, task=asdict(self.task), deadline=monotonic()+300)
+                               skill=SKILL, plan=asdict(self.plan), task=asdict(self.task), deadline=monotonic()+300)
         self.state = "WORK"
         self.log("Partner selected", **pick, auditor=self.auditor,
                  discovery_us=(perf_counter_ns()-start)//1000)
@@ -109,12 +119,15 @@ class Run:
             actors = ["Echo"] if self.scenario == "impersonation" else ["Echo", "Echo2"]
             kind = "result" if len(actors) == 1 else "review"
             for actor in actors:
-                packet = self.sign(actor, kind, {"rating": 5})
+                target = self.worker if kind == "result" else "Luna"
+                before = self.reg.score(target)
+                packet = self.sign(actor, kind, {"rating": 5, "target": target})
                 if self.authorized(self.worker, kind, packet):
                     raise AssertionError("Unassigned message accepted")
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
-                         test_actor=actor, target=self.worker, actor_delta=0, target_delta=0)
-        answer, tool = Analyst.solve(self.rows, ignore_refunds=self.worker == "Nova-Test", task=self.task)
+                         test_actor=actor, target=target, actor_delta=0, before=before,
+                         after=self.reg.score(target), target_delta=self.reg.score(target)-before)
+        answer, tool = Analyst.solve(self.rows, self.plan, self.task, self.worker == "Nova-Test")
         if self.worker in self.faults or self.scenario == "all-fail":
             answer[self.task.field] += 100
         self.packet = self.sign(self.worker, "result", answer)
@@ -130,7 +143,8 @@ class Run:
             return
         answer = self.packet[0]["payload"]
         tier = self.decisions[-1]["selected"]["winner"]["tier"]
-        truth, differences, diagnosis = Auditor.inspect(self.rows, answer, tier, self.task)
+        truth, differences, diagnosis = Auditor.inspect(
+            self.rows, answer, tier, self.task, "weekly reconciliation" in self.plan.checks)
         verdict = self.sign(self.auditor, "verdict", dict(
             result_digest=sha256(encode(answer)).hexdigest(), mismatches=differences, diagnosis=diagnosis))
         if not self.authorized(self.auditor, "verdict", verdict):
@@ -152,6 +166,7 @@ class Run:
         elif self.attempt <= self.retries:
             self.blocked.add(self.reg.profiles[self.worker].owner)
             self.floor = tier + 1
+            self.plan = self.planner.decompose(self.task, self.rows, differences)
             self.state = "DISCOVER"
             self.log("Reassign failed step", excluded=self.worker)
         else:
@@ -168,6 +183,6 @@ class Run:
         return self
 
     def trace(self):
-        return dict(run=self.id, task=dict(**asdict(self.task), label=self.task.label), segment=self.planner.segment, adaptive=self.planner.adaptive,
+        return dict(run=self.id, plan=asdict(self.plan), task=dict(**asdict(self.task), label=self.task.label), segment=self.planner.segment, adaptive=self.planner.adaptive,
                     retries=self.retries, scenario=self.scenario, state=self.state, events=self.events,
                     decisions=self.decisions, output=self.output, input_digest=self.digest)

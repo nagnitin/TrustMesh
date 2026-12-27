@@ -33,3 +33,8 @@ The UI shows an explicit interpretation before execution. Ambiguous examples lea
 ## 8. Stronger evaluation
 Codex added independent expected amounts from synthetic latent ledgers, shuffled split rows and four controlled conditions. All 1,200 runs had the expected outcome, including 600 safe abstentions. A separate paired simulation uses full sequences as the sampling unit. The benefit was largest with stable specialties and negligible at equal risk. We retained all three conditions and reported standard errors in percentage points, rather than extrapolating the original short stream.
 A screenshot review caught an empty status badge and a preview instruction left on the completed case. Codex restored the live state, cleared the hint once work starts and verified both conditions in Chrome. All 22 Python tests passed.
+
+## 9. Agent planning and safety audit
+Codex compared the three attacks against the brief. The old review fixture tried to reward an unrelated analyst. Echo and Echo2 now try to boost Luna, an account with the same test owner. The ledger still credits verified work only. The audit also found an empty decision list on Stop before assignment.
+
+Atlas now builds a typed calculation plan from the metric, input and prior verdict, checks worker tool access and binds the plan to signed work. A mismatch triggers a new two-book calculation and weekly reconciliation. Codex added tests for unavailable tools, no eligible replacement, signature binding, shared ownership and six retry paths. All 27 Python tests passed. The local demo uses a trusted process and synthetic profiles.

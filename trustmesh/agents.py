@@ -2,7 +2,8 @@
 from copy import copy
 from dataclasses import replace
 from .circles import SKILL
-from .sales import analyze, audit
+from .sales import audit
+from .plan import build
 from .intent import Task
 
 
@@ -23,8 +24,25 @@ def estimate(registry, name, segment):
 
 class Planner:
     def __init__(self, reg, rows, social=True, adaptive=True):
+        self.plan = build(Task(), rows)
         self.reg, self.segment = reg, context(rows)
         self.social, self.adaptive = social, adaptive
+
+    def decompose(self, task, rows, errors=()):
+        self.plan = build(task, rows, errors)
+        return self.plan
+
+    def eligible(self, reg, social, floor, blocked):
+        decision = reg.discover(social, floor, blocked)
+        allowed = []
+        for candidate in decision["candidates"]:
+            name = candidate["name"]
+            if self.plan.source in reg.profiles[name].tools:
+                allowed.append(candidate)
+            else:
+                decision["excluded"][name] = "missing " + self.plan.source
+        decision.update(candidates=allowed, winner=allowed[0] if allowed else None)
+        return decision
 
     def rank(self, floor, blocked, removed=None):
         reg = self.reg
@@ -33,7 +51,7 @@ class Planner:
             profiles = dict(reg.profiles)
             profiles[removed] = replace(profiles[removed], active=False)
             reg = replace(reg, profiles=profiles)
-        decision = reg.discover(self.social, floor, blocked)
+        decision = self.eligible(reg, self.social, floor, blocked)
         candidates = decision["candidates"]
         for item in candidates:
             item.update(estimate(reg, item["name"], self.segment))
@@ -53,21 +71,19 @@ class Planner:
                 alternatives[name] = self.rank(floor, blocked, name)["winner"]
         return dict(selected=selected, global_policy=global_choice.rank(1, blocked),
                     without=alternatives, segment=self.segment, adaptive=self.adaptive,
-                    lifetime=self.reg.discover(self.social, floor, blocked)["winner"])
+                    lifetime=self.eligible(self.reg, self.social, floor, blocked)["winner"])
 
 
 class Analyst:
     @staticmethod
-    def solve(rows, ignore_refunds=False, task=Task()):
-        tool = "net after refunds" if context(rows) == "refunds" and not ignore_refunds else "gross totals"
-        if task.refund_metric:
-            tool = "refunds omitted" if ignore_refunds else "refund ledger"
-        return analyze(rows, ignore_refunds, task), tool
+    def solve(rows, plan, task, omit_refunds=False):
+        answer = plan.execute(rows, task, omit_refunds)
+        return answer, ("refunds omitted" if omit_refunds else plan.source)
 
 
 class Auditor:
     @staticmethod
-    def inspect(rows, answer, tier, task=Task()):
+    def inspect(rows, answer, tier, task=Task(), reconcile=False):
         truth = audit(rows, task)
         differences = [key for key in truth if truth[key] != answer.get(key)]
         diagnosis = "SQL agrees with the submitted calculation"
@@ -76,7 +92,7 @@ class Auditor:
             if context(rows) == "refunds" and answer == audit([(*row[:4], 0) for row in rows], task):
                 diagnosis = ("Refunds omitted. Use the refund ledger." if task.refund_metric else
                              "Matches gross sales exactly. Recalculate after refunds.")
-        if tier == 4 and not differences:
+        if (tier == 4 or reconcile) and not differences:
             for week in (1, 2):
                 actual = sum(pair[week-1] for pair in answer["totals"].values())
                 if actual != sum((r if task.refund_metric else g-r) for _, _, w, g, r in rows if w == week):

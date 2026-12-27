@@ -29,6 +29,10 @@ def analyze(rows, ignore_refunds=False, task=Task()):
         pair = totals.setdefault(store, [0, 0])
         paid_back = 0 if ignore_refunds else refund
         pair[week-1] += paid_back if task.refund_metric else gross-paid_back
+    return summarize(rows, totals, task)
+
+
+def summarize(rows, totals, task):
     if task.week:
         values = {name: pair[task.week-1] for name, pair in totals.items()}
     else:
