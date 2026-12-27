@@ -1,0 +1,20 @@
+Window lifetime
+{'task': 20, 'refunds': False, 'chosen': 'Nova-Test', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 21, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 22, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 23, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 24, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 25, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 26, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 27, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+First-pass errors: 6
+Window 5
+{'task': 20, 'refunds': False, 'chosen': 'Nova-Test', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 21, 'refunds': True, 'chosen': 'Nova-Test', 'first_ok': False, 'final': 'ACCEPTED'}
+{'task': 22, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 23, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 24, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 25, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 26, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+{'task': 27, 'refunds': True, 'chosen': 'Peer', 'first_ok': True, 'final': 'ACCEPTED'}
+First-pass errors: 1

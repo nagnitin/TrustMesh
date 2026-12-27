@@ -9,3 +9,8 @@ Codex implemented the local rule-based workflow, per-run Ed25519 key pairs, sing
 
 ## 3. Paired evaluation
 Codex generated the seed-42 synthetic worlds, test harness and summary. The four policies share the same fault maps, audit and input. Nine tests passed including an 80-trial smoke check. The 800-run experiment produced 150/200 correct completions for each retry policy and 100/200 for each single-attempt policy. Both routing strategies tied overall. The full factorial comparison replaced an earlier three-policy idea that mixed recovery and ranking effects. The four scripted conditions are balanced by design and do not estimate production reliability.
+
+## 4. Operator console and distribution shift
+Codex wrote the loopback Python HTTP server, HTML console, browser checks, drift experiment and README. Streamlit was unavailable in the initial environment. The console uses the standard library and plain browser JavaScript to reduce install requirements. Chrome exercised normal work, three attack fixtures, universal failure, cancellation, retries disabled and the 16-row benchmark view. The first layout clipped the first timeline entry after recovery. Increased the visible timeline height and checked it again.
+
+All ten unit tests passed with Python 3.12 and cryptography 51.0.1. The 40-task refund shift produced six first-choice errors with lifetime scoring versus one with the rolling window. This experiment changes the input mix under controlled conditions. The result does not establish a universal trust policy.
