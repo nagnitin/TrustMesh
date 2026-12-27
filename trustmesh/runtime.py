@@ -1,5 +1,6 @@
 """One local task per Run. Each step performs one bounded transition."""
 import json
+from dataclasses import asdict
 from hashlib import sha256
 from secrets import token_hex
 from time import perf_counter_ns, monotonic
@@ -8,6 +9,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from .circles import fixture, Profile, Receipt, SKILL
 from .sales import SALES, validate
+from .intent import Task
 from .agents import Planner, Analyst, Auditor, estimate
 
 SCENARIOS = ("normal", "impersonation", "fake-reviews", "bad-work", "all-fail")
@@ -20,9 +22,10 @@ def encode(value):
 
 class Run:
     def __init__(self, scenario="normal", rows=SALES, social=True, retries=1,
-                 registry=None, faults=(), adaptive=True):
+                 registry=None, faults=(), adaptive=True, task=Task()):
         if scenario not in SCENARIOS or retries not in (0, 1):
             raise ValueError("Unknown scenario or retry budget")
+        self.task = task
         self.rows = tuple(tuple(row) for row in rows)
         validate(self.rows)
         self.id = token_hex(12)
@@ -33,6 +36,8 @@ class Run:
             for name in ("Echo", "Echo2"):
                 self.reg.profiles[name] = Profile("Test", "review", "review")
         self.planner = Planner(self.reg, self.rows, social, adaptive)
+        if task.kind != "decline":
+            self.planner.segment = task.kind + ":" + self.planner.segment
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
         self.pinned = {n: k.public_key() for n, k in self.keys.items()}
         self.social, self.retries = social, retries
@@ -74,7 +79,7 @@ class Run:
         self.attempt += 1
         self.assignment = dict(run=self.id, attempt=self.attempt, worker=self.worker,
                                auditor=self.auditor, nonce=token_hex(12), digest=self.digest,
-                               skill=SKILL, deadline=monotonic()+300)
+                               skill=SKILL, task=asdict(self.task), deadline=monotonic()+300)
         self.state = "WORK"
         self.log("Partner selected", **pick, auditor=self.auditor,
                  discovery_us=(perf_counter_ns()-start)//1000)
@@ -109,12 +114,12 @@ class Run:
                     raise AssertionError("Unassigned message accepted")
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
                          test_actor=actor, target=self.worker, actor_delta=0, target_delta=0)
-        answer, tool = Analyst.solve(self.rows, ignore_refunds=self.worker == "Nova-Test")
+        answer, tool = Analyst.solve(self.rows, ignore_refunds=self.worker == "Nova-Test", task=self.task)
         if self.worker in self.faults or self.scenario == "all-fail":
-            answer["drop"] += 100
+            answer[self.task.field] += 100
         self.packet = self.sign(self.worker, "result", answer)
         self.proposal = answer
-        self.log("Proposed result", tool=tool, actor=self.worker, store=answer["store"], drop=answer["drop"])
+        self.log("Proposed result", tool=tool, actor=self.worker, store=answer["store"], amount=answer[self.task.field])
         self.state = "VERIFY"
 
     def verify(self):
@@ -125,7 +130,7 @@ class Run:
             return
         answer = self.packet[0]["payload"]
         tier = self.decisions[-1]["selected"]["winner"]["tier"]
-        truth, differences, diagnosis = Auditor.inspect(self.rows, answer, tier)
+        truth, differences, diagnosis = Auditor.inspect(self.rows, answer, tier, self.task)
         verdict = self.sign(self.auditor, "verdict", dict(
             result_digest=sha256(encode(answer)).hexdigest(), mismatches=differences, diagnosis=diagnosis))
         if not self.authorized(self.auditor, "verdict", verdict):
@@ -137,7 +142,7 @@ class Run:
         self.reg.receipts[key] = Receipt("Atlas", self.worker, SKILL, not differences, self.planner.segment)
         self.log("Rejected" if differences else "Verified", actor=self.auditor,
                  worker=self.worker, mismatches=differences, diagnosis=diagnosis,
-                 posterior=estimate(self.reg, self.worker, self.planner.segment), expected_drop=truth["drop"],
+                 posterior=estimate(self.reg, self.worker, self.planner.segment), expected_amount=truth[self.task.field],
                  before=before, after=self.reg.score(self.worker),
                  audit_us=(perf_counter_ns()-start)//1000)
         self.assignment = None
@@ -163,6 +168,6 @@ class Run:
         return self
 
     def trace(self):
-        return dict(run=self.id, segment=self.planner.segment, adaptive=self.planner.adaptive,
+        return dict(run=self.id, task=dict(**asdict(self.task), label=self.task.label), segment=self.planner.segment, adaptive=self.planner.adaptive,
                     retries=self.retries, scenario=self.scenario, state=self.state, events=self.events,
                     decisions=self.decisions, output=self.output, input_digest=self.digest)

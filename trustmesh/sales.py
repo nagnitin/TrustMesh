@@ -1,5 +1,6 @@
 """Synthetic sales in integer paise. The two solvers share only the input."""
 import sqlite3
+from .intent import Task
 from contextlib import closing
 
 SALES = (
@@ -22,27 +23,53 @@ def validate(rows):
         raise ValueError("Need both weeks for every store")
 
 
-def analyze(rows, ignore_refunds=False):
+def analyze(rows, ignore_refunds=False, task=Task()):
     totals = {}
     for _, store, week, gross, refund in rows:
         pair = totals.setdefault(store, [0, 0])
-        pair[week - 1] += gross - (0 if ignore_refunds else refund)
-    drop, winner = min((b - a, store) for store, (a, b) in totals.items())
-    return dict(store=winner if drop < 0 else "NO_DECLINE",
-                drop=max(-drop, 0), totals=totals, ids=sorted(r[0] for r in rows))
+        paid_back = 0 if ignore_refunds else refund
+        pair[week-1] += paid_back if task.refund_metric else gross-paid_back
+    if task.week:
+        values = {name: pair[task.week-1] for name, pair in totals.items()}
+    else:
+        values = {name: (a-b if task.kind == "decline" else b-a)
+                  for name, (a,b) in totals.items()}
+    if task.kind in ("total", "refund_total"):
+        winner, amount = "ALL", sum(values.values())
+    else:
+        winner = min(values, key=lambda name: (-values[name], name))
+        amount = values[winner]
+        if not task.week and amount <= 0:
+            winner, amount = ("NO_DECLINE" if task.kind == "decline" else "NO_GROWTH"), 0
+    return {"store": winner, task.field: amount, "totals": totals, "ids": sorted(r[0] for r in rows)}
 
 
-def audit(rows):
+def audit(rows, task=Task()):
+    """Only typed task parameters reach SQL. The question never does."""
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute("CREATE TABLE sales(id, store, week, gross, refund)")
         db.executemany("INSERT INTO sales VALUES(?,?,?,?,?)", rows)
-        records = db.execute("""
+        db.execute("""CREATE TEMP TABLE totals AS
+            WITH amounts AS (
+                SELECT store, week, CASE WHEN ? THEN refund ELSE gross-refund END AS value
+                FROM sales
+            )
             SELECT store,
-              SUM(CASE WHEN week=1 THEN gross-refund ELSE 0 END) AS first,
-              SUM(CASE WHEN week=2 THEN gross-refund ELSE 0 END) AS second
-            FROM sales GROUP BY store ORDER BY first-second DESC, store
-        """).fetchall()
-        winner, a, b = records[0]
-        return dict(store=winner if a > b else "NO_DECLINE", drop=max(0, a-b),
-                    totals={k: [x, y] for k, x, y in records},
-                    ids=[r[0] for r in db.execute("SELECT id FROM sales ORDER BY id")])
+              SUM(CASE WHEN week=1 THEN value ELSE 0 END) AS first,
+              SUM(CASE WHEN week=2 THEN value ELSE 0 END) AS second
+            FROM amounts GROUP BY store""", (task.refund_metric,))
+        if task.kind in ("total", "refund_total"):
+            winner, amount = db.execute("""
+                SELECT 'ALL', SUM(CASE WHEN ?=1 THEN first ELSE second END) FROM totals
+            """, (task.week,)).fetchone()
+        else:
+            winner, amount = db.execute("""
+                SELECT store, CASE WHEN ?=1 THEN first WHEN ?=2 THEN second
+                  WHEN ?='growth' THEN second-first ELSE first-second END AS value
+                FROM totals ORDER BY value DESC, store LIMIT 1
+            """, (task.week, task.week, task.kind)).fetchone()
+            if task.week == 0 and amount <= 0:
+                winner, amount = "NO_" + task.kind.upper(), 0
+        return {"store": winner, task.field: amount,
+                "totals": {k: [x,y] for k,x,y in db.execute("SELECT * FROM totals")},
+                "ids": [r[0] for r in db.execute("SELECT id FROM sales ORDER BY id")]}

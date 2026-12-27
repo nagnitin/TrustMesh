@@ -24,3 +24,11 @@ Codex implemented the SVG network, keyboard and pointer selection, drag and zoom
 
 The first mobile graph was too small to read, so the narrow layout now has its own portrait coordinates. A browser test initially inherited disabled retries from a previous test. The rerun explicitly enabled recovery and passed. Chrome checks covered the three attack fixtures, normal work, all-fail, stop, no retry, removing Iris, zoom, drag, context changes and a 390-pixel viewport. Fifteen unittest checks passed, including an HTTP regression test for carryover, cancellation and reset.
 The publication check caught a mixed-encoding separator in the inspector. Normalized the script to UTF-8 and repeated the syntax and encoding checks.
+
+## 7. English task planning and broader verification
+Codex wrote the local English grammar, typed week and operation contract, CLI and console previews, the Python and SQLite task implementations and their tests. Six task families produce ten operation and period combinations. The first run matched 47 of 48 authored examples. "How much did we sell in week 1?" was unnecessarily refused because the grammar recognized "sold" but missed "sell". The synonym was added. These examples are now regression cases and cannot support an independent generalization claim.
+
+The UI shows an explicit interpretation before execution. Ambiguous examples leave the previous case intact. Browser checks covered the six example questions, missing-week clarification, mobile width and bad-work recovery on the ₹400 refund total. The local console moved to port 8767 because earlier versions were running. No external language model or credentials are used.
+
+## 8. Stronger evaluation
+Codex added independent expected amounts from synthetic latent ledgers, shuffled split rows and four controlled conditions. All 1,200 runs had the expected outcome, including 600 safe abstentions. A separate paired simulation uses full sequences as the sampling unit. The benefit was largest with stable specialties and negligible at equal risk. We retained all three conditions and reported standard errors in percentage points, rather than extrapolating the original short stream.

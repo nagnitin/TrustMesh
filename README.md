@@ -15,13 +15,30 @@ python -m venv .venv
 .venv\Scripts\python.exe app.py
 ~~~
 
-Open [the local console](http://127.0.0.1:8766). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
+Open [the local console](http://127.0.0.1:8767). On macOS or Linux use .venv/bin/python instead. The commands below assume your virtual environment is active.
 
 1. Run **Normal workflow**. Compare the direct collaborator with the global candidate in the Partner ranking panel.
 2. Select **Bad work + recovery**. Step through the rejection and the Atlas → Iris → Orion referral. The alternative route uses the same pre-decision scores.
 3. Clear **Allow retry** and run again. The system withholds the answer. Try Stop before verification to cancel without a penalty.
 4. Try the two identity and review scenarios. The invalid messages are refused. A legitimate task then continues. Save trace exports a JSON record without signing keys.
 5. Open **Evaluation lab** for the committed seed-42 experiment. Changing scenario, retry settings or resetting starts a fresh fixture.
+
+## Ask Atlas
+
+Enter a short English question and select **Preview task**. Check the interpreted metric and period before pressing **Run**. The example buttons populate the editor. A valid preview starts a fresh case. If clarification is needed, the old case stays intact. Next keeps the interpreted task and history while changing the refund context. Reset clears history and keeps the last valid task.
+
+| Example question | Expected answer on the initial fixture |
+|---|---|
+| Which store had the largest decline in net sales? | C, ₹500 |
+| Which store grew the most? | No store grew |
+| Who led in net sales in week 2? | B, ₹950 |
+| Which store refunded the most in week 2? | A, ₹200, tied with C |
+| What were total net sales in week 1? | ₹2,900 |
+| How much was refunded in week 2? | ₹400 |
+
+Net means gross less refunds. Change is an absolute rupee difference from week 1 to week 2. Leaders and totals need a single week. Ties use alphabetical store order. The offline parser recognizes phrases, synonyms and week names. It is a bounded English grammar and can misread unfamiliar wording. Avoid percentages, filters, forecasts and mixed requests. The displayed task is the contract. Only a typed operation and week enter the signed assignment. The raw question never enters SQL or the exported trace.
+
+The planner uses separate context estimates by operation and refund presence. The shared net-sales capability still supplies collaboration edges and calibration. Each analyst returns supporting rows and both weekly totals. Sentinel independently recomputes results in SQLite. The default decline output retains the original drop field. Other tasks use amount. Both are integer paise.
 
 ## Explore the network
 
@@ -36,11 +53,17 @@ Click any node or use Tab and Enter. Drag nodes to rearrange them. Plus and minu
 ## Reproduce from the terminal
 
 ~~~sh
+python -m trustmesh.cli --ask "How much was refunded in week 2?" --scenario bad-work
+python -m trustmesh.validation
+python -m trustmesh.streams
 python -m trustmesh.cli --scenario normal
 python -m trustmesh.cli --scenario impersonation
 python -m trustmesh.cli --scenario fake-reviews
 python -m trustmesh.cli --scenario bad-work
 python -m trustmesh.cli --scenario bad-work --no-retry
+python -m trustmesh.cli --ask "How much was refunded in week 2?" --scenario bad-work
+python -m trustmesh.validation
+python -m trustmesh.streams
 python -m trustmesh.cli --scenario normal --global-only
 python -m trustmesh.cli --scenario all-fail
 python -m trustmesh.cli --stop-after 2
@@ -78,6 +101,31 @@ The social search draws on prior work on multi-tier emergency escalation in Trus
 Each policy saw identical worlds. Both retry strategies completed 150 of 200 tasks, averaging 1.5 attempts per task. Both single-attempt strategies completed 100 of 200. No incorrect answer was released. Social routing saved one attempt when the distant specialist failed and cost one when the local worker failed. The scenarios have equal weight by construction. The audit is deterministic and the fault locations are scripted.
 
 In a separate 40-task stream, refunds first appear at task 21. The analyst that ignores them loses first place after six wrong first attempts with lifetime scoring and one with a five-verdict window. This experiment freezes the referral topology and carries the primary workers' histories forward. It does not establish that a short window always wins.
+
+## Extended evaluation
+
+**Interpretation and execution.** The [validation report](evidence/validation.json) contains 24 valid requests and 24 clarification cases. All 48 matched after development. These are regression tests, not an unseen-language accuracy estimate. A separate calculation check uses seeds 11, 42 and 97, each with ten synthetic ledgers. Every ledger is split into shuffled transactions with expected answers derived from latent values before aggregation. Ten task and period combinations run across four matched conditions.
+
+| Condition | Correct releases | Incorrect releases | Withheld |
+|---|---:|---:|---:|
+| Clean | 300 | 0 | 0 |
+| First worker wrong, retry enabled | 300 | 0 | 0 |
+| First worker wrong, retry disabled | 0 | 0 | 300 |
+| All workers wrong | 0 | 0 | 300 |
+
+The controlled fault adds ₹1 to the reported amount. This tests verification and recovery, not arbitrary deception. In the interactive bad-work example the analyst instead omits refunds. It can be correct on a ledger without refunds.
+
+**Paired routing experiment.** [Per-seed records](evidence/streams.json) compare lifetime and adaptive ranking for the original decline task. Seeds 100–129 each produce a 20-job sequence, with refund presence sampled at 50%. Each policy starts with its own identical registry and sees the same latent values and precomputed worker errors. A verified task can change future discovery. The equal-risk condition assigns every worker 20% error probability. With specialties, Nova and Orion have opposite 5% and 65% risks depending on context. Vega and Luna have 25% risk. The reversal condition swaps specialties after job 10.
+
+| Condition | First errors, lifetime → adaptive | Correct releases, lifetime → adaptive | First-error reduction ± paired standard error |
+|---|---:|---:|---:|
+| Equal risk | 113 → 112 | 558 → 560 | 0.17 ± 1.30 pp |
+| Stable specialties | 167 → 68 | 516 → 581 | 16.50 ± 2.12 pp |
+| Specialties reversed | 174 → 152 | 512 → 530 | 3.67 ± 1.61 pp |
+
+Each cell compares 600 tasks per policy. Standard errors use the 30 paired sequence differences in percentage points. No wrong releases occurred. Withheld tasks can result from missing wider-tier candidates as well as repeat failure. Equal risk showed little difference. The stable case deliberately favors a model that separates contexts. Neither population performance nor a general advantage follows from these simulations.
+
+Fresh validation.json and streams.json go into results/. The Evaluation lab shows saved results. The original 800-run benchmark, the paired routing experiment and the task checks answer different questions and should be reported separately.
 
 ## Boundaries
 

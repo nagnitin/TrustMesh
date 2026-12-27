@@ -1,0 +1,1595 @@
+{
+  "uniform": {
+    "tasks": 600,
+    "lifetime": {
+      "first_errors": 113,
+      "attempts": 692,
+      "correct": 558,
+      "withheld": 42,
+      "wrong": 0
+    },
+    "adaptive": {
+      "first_errors": 112,
+      "attempts": 695,
+      "correct": 560,
+      "withheld": 40,
+      "wrong": 0
+    },
+    "improvement_pp": 0.17,
+    "paired_se_pp": 1.3,
+    "pairs": [
+      {
+        "seed": 100,
+        "lifetime": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 101,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 25,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 102,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 103,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 104,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 105,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 106,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 107,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 108,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 23,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 109,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 110,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 111,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 112,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 113,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 114,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 24,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 25,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 115,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 116,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 117,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 118,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 7,
+          "attempts": 24,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 119,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 120,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 121,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 122,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 123,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 124,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 26,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 26,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 125,
+        "lifetime": {
+          "first_errors": 0,
+          "attempts": 20,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 0,
+          "attempts": 20,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 126,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 127,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 128,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 129,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      }
+    ]
+  },
+  "specialists": {
+    "tasks": 600,
+    "lifetime": {
+      "first_errors": 167,
+      "attempts": 701,
+      "correct": 516,
+      "withheld": 84,
+      "wrong": 0
+    },
+    "adaptive": {
+      "first_errors": 68,
+      "attempts": 656,
+      "correct": 581,
+      "withheld": 19,
+      "wrong": 0
+    },
+    "improvement_pp": 16.5,
+    "paired_se_pp": 2.12,
+    "pairs": [
+      {
+        "seed": 100,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 26,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 101,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 102,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 103,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 25,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 104,
+        "lifetime": {
+          "first_errors": 9,
+          "attempts": 24,
+          "correct": 14,
+          "withheld": 6,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 105,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 106,
+        "lifetime": {
+          "first_errors": 10,
+          "attempts": 23,
+          "correct": 13,
+          "withheld": 7,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 107,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 108,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 23,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 109,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 110,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 111,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 112,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 113,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 114,
+        "lifetime": {
+          "first_errors": 9,
+          "attempts": 25,
+          "correct": 14,
+          "withheld": 6,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 115,
+        "lifetime": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 116,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 117,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 118,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 119,
+        "lifetime": {
+          "first_errors": 8,
+          "attempts": 23,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 7,
+          "attempts": 23,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 120,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 121,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 122,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 123,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 124,
+        "lifetime": {
+          "first_errors": 8,
+          "attempts": 24,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 25,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 125,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 24,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 1,
+          "attempts": 21,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 126,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 127,
+        "lifetime": {
+          "first_errors": 9,
+          "attempts": 23,
+          "correct": 14,
+          "withheld": 6,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 7,
+          "attempts": 24,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 128,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 129,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 25,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      }
+    ]
+  },
+  "reversal": {
+    "tasks": 600,
+    "lifetime": {
+      "first_errors": 174,
+      "attempts": 701,
+      "correct": 512,
+      "withheld": 88,
+      "wrong": 0
+    },
+    "adaptive": {
+      "first_errors": 152,
+      "attempts": 709,
+      "correct": 530,
+      "withheld": 70,
+      "wrong": 0
+    },
+    "improvement_pp": 3.67,
+    "paired_se_pp": 1.61,
+    "pairs": [
+      {
+        "seed": 100,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 26,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 25,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 101,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 23,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 102,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 103,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 25,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 104,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 24,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 8,
+          "attempts": 24,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 105,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 106,
+        "lifetime": {
+          "first_errors": 10,
+          "attempts": 23,
+          "correct": 13,
+          "withheld": 7,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 107,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 108,
+        "lifetime": {
+          "first_errors": 9,
+          "attempts": 23,
+          "correct": 14,
+          "withheld": 6,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 26,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 109,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 110,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 111,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 112,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 113,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 23,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 114,
+        "lifetime": {
+          "first_errors": 10,
+          "attempts": 25,
+          "correct": 13,
+          "withheld": 7,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 7,
+          "attempts": 26,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 115,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 25,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 116,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 117,
+        "lifetime": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 118,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 119,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 8,
+          "attempts": 23,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 120,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 4,
+          "attempts": 24,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 121,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 3,
+          "attempts": 23,
+          "correct": 19,
+          "withheld": 1,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 122,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 123,
+        "lifetime": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 8,
+          "attempts": 23,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 124,
+        "lifetime": {
+          "first_errors": 8,
+          "attempts": 24,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 7,
+          "attempts": 27,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 125,
+        "lifetime": {
+          "first_errors": 8,
+          "attempts": 24,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 23,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 126,
+        "lifetime": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 2,
+          "attempts": 22,
+          "correct": 20,
+          "withheld": 0,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 127,
+        "lifetime": {
+          "first_errors": 8,
+          "attempts": 23,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 6,
+          "attempts": 24,
+          "correct": 17,
+          "withheld": 3,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 128,
+        "lifetime": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 5,
+          "attempts": 23,
+          "correct": 18,
+          "withheld": 2,
+          "wrong": 0
+        }
+      },
+      {
+        "seed": 129,
+        "lifetime": {
+          "first_errors": 7,
+          "attempts": 25,
+          "correct": 16,
+          "withheld": 4,
+          "wrong": 0
+        },
+        "adaptive": {
+          "first_errors": 8,
+          "attempts": 23,
+          "correct": 15,
+          "withheld": 5,
+          "wrong": 0
+        }
+      }
+    ]
+  }
+}

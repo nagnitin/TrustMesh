@@ -11,6 +11,7 @@ const layout = () => narrow.matches ? {
  Vega:[80,518],Luna:[62,65],Sentinel:[355,221],Echo:[388,49],Echo2:[273,524]
 } : ({Atlas:[135,190],Nova:[360,76],'Nova-Test':[360,76],Iris:[327,303],
   Orion:[555,296],Vega:[125,325],Luna:[115,63],Sentinel:[680,128],Echo:[520,52],Echo2:[725,300]});
+let dirty=false;
 let r, decision, focus, index, positions=layout(), zoom=1, drag, busy=false, timer, playing=false, generation=0;
 const graph=$('network');
 function draw(){
@@ -101,35 +102,52 @@ $('fit').onclick=()=>{positions=layout();zoom=1;draw()};
 $('attempt').onchange=()=>selectAttempt(Number($('attempt').value));
 function timeline(e){
   const note=e.path?e.path.join(' → ')+' · auditor '+e.auditor+' · '+e.discovery_us+' µs':
-    e.mismatches?e.worker+' '+pct(e.before)+' → '+pct(e.after)+' · '+e.diagnosis+' SQL '+money(e.expected_drop)+' · '+e.audit_us+' µs':
-    e.target?e.test_actor+' → '+e.target+' · both scores unchanged':e.store?e.actor+' · '+e.tool+' · '+e.store+' · '+money(e.drop):e.excluded?'Excluded '+e.excluded:'';
+    e.mismatches?e.worker+' '+pct(e.before)+' → '+pct(e.after)+' · '+e.diagnosis+' SQL '+money(e.expected_amount)+' · '+e.audit_us+' µs':
+    e.target?e.test_actor+' → '+e.target+' · both scores unchanged':e.store?e.actor+' · '+e.tool+' · '+e.store+' · '+money(e.amount):e.excluded?'Excluded '+e.excluded:'';
   return '<div class="event"><small>'+String(e.seq).padStart(2,'0')+'</small><div><strong class="'+(e.mismatches?.length||e.target?'bad':'good')+'">'+e.kind+'</strong><p>'+note+'</p></div></div>';
 }
 function terminal(){return ['ACCEPTED','ABSTAINED','STOPPED'].includes(r?.state)}
 function controls(){
-  $('step').disabled=$('go').disabled=terminal()||playing||busy;
+  $('step').disabled=$('go').disabled=terminal()||playing||busy||dirty;
+  $('plan').disabled=$('prompt').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
+  for(const b of $('samples').children)b.disabled=$('plan').disabled;
   $('stop').disabled=terminal()||!r;
-  $('next').disabled=$('standard').disabled=busy||!['ACCEPTED','ABSTAINED'].includes(r?.state);
+  $('next').disabled=$('standard').disabled=busy||dirty||!['ACCEPTED','ABSTAINED'].includes(r?.state);
 }
 function show(data){
   const same=data.run===r?.run;r=data;
   $('scenario').value=r.scenario;$('retry').checked=Boolean(r.retries);
-  $('context').textContent='NET SALES   /   '+(r.segment==='refunds'?'WITH REFUNDS':'WITHOUT REFUNDS');
-  $('status').textContent=r.state;
-  $('result').textContent=r.output?'Verified · Store '+r.output.store+' fell by '+money(r.output.drop):terminal()?'No result released':'Which store had the largest drop in net sales?';
+  $('context').textContent=r.task.label.toUpperCase()+'   /   '+(r.segment.endsWith('refunds')?'WITH REFUNDS':'WITHOUT REFUNDS');
+  const a=r.output;
+  const amount=a?money(a.drop??a.amount):'';
+  const change=r.task.kind==='decline'?' fell by ':r.task.kind==='growth'?' rose by ':' · ';
+  const message=a?.store==='ALL'?'All stores · '+amount:
+    a?.store==='NO_GROWTH'?'No store increased net sales':
+    a?.store==='NO_DECLINE'?'No store declined in net sales':
+    'Store '+a?.store+change+amount;
+  $('result').textContent=a?'Verified · '+message:terminal()?'No result released':r.task.label;
   $('trace').innerHTML=r.events.map(timeline).join('')||'<p>Run the workflow or step through one decision at a time.</p>';
   $('trace').scrollTop=$('trace').scrollHeight;
   $('registry').innerHTML=table(['Agent','Owner','Skill','Permission','Verdicts','Trust'],r.profiles.map(p=>[p.name,p.owner,p.skill,p.permission,p.count,pct(p.score)]));
   const latest=r.decisions.length-(r.preview?0:1);
   selectAttempt(latest,same&&latest===index);
 }
-async function send(path){
+async function send(path,body){
   const mark=generation;busy=true;controls();
   try{
-    const res=await fetch('/'+path,{method:'POST',headers:{'X-TrustMesh':'local'}});
+    const res=await fetch('/'+path,{method:'POST',body,headers:{'X-TrustMesh':'local'}});
     if(!res.ok)throw Error(res.status);
     const data=await res.json();
-    if(mark===generation){$('error').textContent='';show(data)}
+    if(mark===generation){
+      $('error').textContent='';
+      if(data.clarify){dirty=true;$('feedback').textContent='Please clarify · '+data.clarify+' Previous task unchanged.';return}
+      if(path.startsWith('reset/')){
+        dirty=false;
+        if(!body)$('prompt').value='';
+        $('feedback').textContent=body?'Interpreted as '+data.task.label+'. Check the preview, then select Run.':'';
+      }
+      show(data)
+    }
   }catch(e){playing=false;$('error').textContent='Request failed. Reload the console to sync with the local server.';console.error(e)}
   finally{if(mark===generation){busy=false;controls()}}
 }
@@ -156,5 +174,35 @@ fetch('/learning').then(r=>r.json()).then(data=>{
     $('series').append(label,strip);
   }
   $('explain').textContent='Coral marks a failed first choice. Both policies completed all 14 tasks after recovery.';
+});
+const examples=[
+  ['Decline','Which store had the largest drop in net sales?'],
+  ['Growth','Where did net sales rise the most?'],
+  ['Sales leader','Which store led in week 2 sales?'],
+  ['Refund leader','Who refunded the most in week 1?'],
+  ['Total sales','What were total net sales for week 2?'],
+  ['Total refunds','How much was refunded in week 2?']
+];
+function edit(){
+  dirty=true;
+  $('feedback').textContent='Preview to start a fresh case. This clears the current history.';
+  controls();
+}
+for(const [name,text] of examples){
+  const b=document.createElement('button');b.type='button';b.textContent=name;
+  b.onclick=()=>{$('prompt').value=text;edit();$('prompt').focus()};
+  $('samples').append(b);
+}
+$('prompt').oninput=edit;
+$('ask').onsubmit=e=>{
+  e.preventDefault();
+  if($('plan').disabled)return;
+  halt();
+  send('reset/'+$('scenario').value+'/'+Number($('retry').checked),$('prompt').value);
+};
+fetch('/validation').then(v=>v.json()).then(v=>{
+  $('validation').innerHTML='<strong>'+v.exact+' / '+v.prompts.length+' matching interpretations · '+v.false_accept+' false acceptances</strong>'+
+    table(['Condition','Runs','Correct','Wrong','Withheld','Attempts'],Object.entries(v.cases).map(([name,x])=>[name,x.runs,x.correct||0,x.wrong||0,x.withheld||0,x.attempts]));
+  $('language').innerHTML=table(['Question','Expected','Observed'],v.prompts.map(x=>[x.question||'(blank)',x.expected,x.actual]));
 });
 send('state');

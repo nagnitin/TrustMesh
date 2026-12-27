@@ -10,7 +10,7 @@ def next_case(previous, segment, adaptive=None):
     if segment not in ("refunds", "standard"):
         raise ValueError("Unknown sales context")
     rows = tuple((*r[:4], r[4] if segment == "refunds" else 0) for r in SALES)
-    return Run(previous.scenario, rows=rows, registry=deepcopy(previous.reg),
+    return Run(previous.scenario, task=previous.task, rows=rows, registry=deepcopy(previous.reg),
                retries=previous.retries, social=previous.social,
                adaptive=previous.planner.adaptive if adaptive is None else adaptive)
 

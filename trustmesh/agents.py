@@ -3,6 +3,7 @@ from copy import copy
 from dataclasses import replace
 from .circles import SKILL
 from .sales import analyze, audit
+from .intent import Task
 
 
 def context(rows):
@@ -57,25 +58,28 @@ class Planner:
 
 class Analyst:
     @staticmethod
-    def solve(rows, ignore_refunds=False):
+    def solve(rows, ignore_refunds=False, task=Task()):
         tool = "net after refunds" if context(rows) == "refunds" and not ignore_refunds else "gross totals"
-        return analyze(rows, ignore_refunds=tool == "gross totals"), tool
+        if task.refund_metric:
+            tool = "refunds omitted" if ignore_refunds else "refund ledger"
+        return analyze(rows, ignore_refunds, task), tool
 
 
 class Auditor:
     @staticmethod
-    def inspect(rows, answer, tier):
-        truth = audit(rows)
+    def inspect(rows, answer, tier, task=Task()):
+        truth = audit(rows, task)
         differences = [key for key in truth if truth[key] != answer.get(key)]
         diagnosis = "SQL agrees with the submitted calculation"
         if differences:
             diagnosis = "Independent SQL totals or row evidence disagree"
-            if context(rows) == "refunds" and answer == audit([(*row[:4], 0) for row in rows]):
-                diagnosis = "Matches gross sales exactly. Recalculate after refunds."
+            if context(rows) == "refunds" and answer == audit([(*row[:4], 0) for row in rows], task):
+                diagnosis = ("Refunds omitted. Use the refund ledger." if task.refund_metric else
+                             "Matches gross sales exactly. Recalculate after refunds.")
         if tier == 4 and not differences:
             for week in (1, 2):
                 actual = sum(pair[week-1] for pair in answer["totals"].values())
-                if actual != sum(g-r for _, _, w, g, r in rows if w == week):
+                if actual != sum((r if task.refund_metric else g-r) for _, _, w, g, r in rows if w == week):
                     differences.append("conservation")
                     diagnosis = "Week totals failed reconciliation"
         return truth, differences, diagnosis

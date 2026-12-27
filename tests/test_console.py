@@ -14,10 +14,10 @@ class Console(unittest.TestCase):
         self.addCleanup(thread.join)
         self.addCleanup(self.http.shutdown)
 
-    def post(self, path, expected=200):
+    def post(self, path, expected=200, body=None):
         conn = HTTPConnection("127.0.0.1", self.http.server_port, timeout=3)
         try:
-            conn.request("POST", path, headers={"X-TrustMesh": "local"})
+            conn.request("POST", path, body=body, headers={"X-TrustMesh": "local"})
             response = conn.getresponse()
             self.assertEqual(response.status, expected)
             if expected == 200:
@@ -40,3 +40,13 @@ class Console(unittest.TestCase):
         fresh = self.post("/reset/bad-work/1")
         self.assertEqual(start["edges"], fresh["edges"])
         self.assertEqual(start["preview"], fresh["preview"])
+
+    def test_ask(self):
+        initial = self.post("/reset/normal/1", body="Total sales week 2?")
+        self.assertEqual(initial["task"]["kind"], "total")
+        self.assertIn("clarify", self.post("/reset/normal/1", body="Total sales?"))
+        self.assertEqual(self.post("/state")["run"], initial["run"])
+        for _ in range(3):
+            final = self.post("/step")
+        self.assertEqual(final["output"]["amount"], 195000)
+        self.assertEqual(self.post("/next/standard")["task"], initial["task"])

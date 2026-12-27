@@ -1,0 +1,275 @@
+{
+  "seeds": [
+    11,
+    42,
+    97
+  ],
+  "worlds_per_seed": 10,
+  "prompts": [
+    {
+      "question": "Where did net sales fall the most?",
+      "expected": "decline:0",
+      "actual": "decline:0"
+    },
+    {
+      "question": "Largest revenue dip?",
+      "expected": "decline:0",
+      "actual": "decline:0"
+    },
+    {
+      "question": "Which store lost the most sales from week 1 to week 2?",
+      "expected": "decline:0",
+      "actual": "decline:0"
+    },
+    {
+      "question": "Which branch saw the biggest decrease in sales after refunds?",
+      "expected": "decline:0",
+      "actual": "decline:0"
+    },
+    {
+      "question": "Which store grew fastest?",
+      "expected": "growth:0",
+      "actual": "growth:0"
+    },
+    {
+      "question": "Where did net sales rise the most?",
+      "expected": "growth:0",
+      "actual": "growth:0"
+    },
+    {
+      "question": "Largest increase in turnover?",
+      "expected": "growth:0",
+      "actual": "growth:0"
+    },
+    {
+      "question": "Which outlet gained the most sales?",
+      "expected": "growth:0",
+      "actual": "growth:0"
+    },
+    {
+      "question": "Who led in sales in the first week?",
+      "expected": "leader:1",
+      "actual": "leader:1"
+    },
+    {
+      "question": "Top store by week one revenue",
+      "expected": "leader:1",
+      "actual": "leader:1"
+    },
+    {
+      "question": "Who sold the most in W2?",
+      "expected": "leader:2",
+      "actual": "leader:2"
+    },
+    {
+      "question": "Highest net sales in week 2?",
+      "expected": "leader:2",
+      "actual": "leader:2"
+    },
+    {
+      "question": "Which store refunded the most in wk 1?",
+      "expected": "refunds:1",
+      "actual": "refunds:1"
+    },
+    {
+      "question": "Top branch by first week refunds",
+      "expected": "refunds:1",
+      "actual": "refunds:1"
+    },
+    {
+      "question": "Largest refund total by store in week two?",
+      "expected": "refunds:2",
+      "actual": "refunds:2"
+    },
+    {
+      "question": "Which outlet led on refunds in W2?",
+      "expected": "refunds:2",
+      "actual": "refunds:2"
+    },
+    {
+      "question": "How much did we sell in week 1?",
+      "expected": "total:1",
+      "actual": "total:1"
+    },
+    {
+      "question": "Week one net sales across all stores",
+      "expected": "total:1",
+      "actual": "total:1"
+    },
+    {
+      "question": "Sum sales for the second week",
+      "expected": "total:2",
+      "actual": "total:2"
+    },
+    {
+      "question": "Combined revenue W2",
+      "expected": "total:2",
+      "actual": "total:2"
+    },
+    {
+      "question": "How much did we refund in W1?",
+      "expected": "refund_total:1",
+      "actual": "refund_total:1"
+    },
+    {
+      "question": "Total reimbursements in week one",
+      "expected": "refund_total:1",
+      "actual": "refund_total:1"
+    },
+    {
+      "question": "Sum refunds in the second week",
+      "expected": "refund_total:2",
+      "actual": "refund_total:2"
+    },
+    {
+      "question": "How much was refunded across stores in wk2?",
+      "expected": "refund_total:2",
+      "actual": "refund_total:2"
+    },
+    {
+      "question": "What about refunds?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Highest revenue?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Compare sales",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Who won week 2?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Top revenue in week 3",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Predict next week's sales",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Revenue per store week 2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Lowest refunds in week 1",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Total sales in week 1 and week 2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Sales drop and growth",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Which store grew by the highest percentage?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Top store for profit W2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Total net sales and refunds W2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Revenue drop in week 1",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Top store by gross sales week 2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Send the refund report to my boss",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Total sales for store C in week 2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Largest increase in refunds?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "How many stores had sales in week 2?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Average sales in week 1",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Total sales from week 2 to week 1",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Find sales in week 2",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "Which store sold the least in week two?",
+      "expected": "clarify",
+      "actual": "clarify"
+    },
+    {
+      "question": "",
+      "expected": "clarify",
+      "actual": "clarify"
+    }
+  ],
+  "exact": 48,
+  "false_accept": 0,
+  "cases": {
+    "clean": {
+      "runs": 300,
+      "attempts": 300,
+      "correct": 300
+    },
+    "first fault": {
+      "runs": 300,
+      "attempts": 600,
+      "correct": 300
+    },
+    "retry off": {
+      "runs": 300,
+      "attempts": 300,
+      "withheld": 300
+    },
+    "all fail": {
+      "runs": 300,
+      "attempts": 600,
+      "withheld": 300
+    }
+  },
+  "unexpected": []
+}

@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from trustmesh.learning import next_case
+from trustmesh.intent import interpret, Clarify
 from trustmesh.runtime import Run, SCENARIOS
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
         elif path in ("/mesh.js", "/mesh.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
+        elif path == "/validation":
+            self.reply((ROOT/"evidence"/"validation.json").read_bytes())
         elif path == "/learning":
             self.reply((ROOT/"evidence"/"learning.json").read_bytes())
         elif path == "/summary":
@@ -40,7 +43,19 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         parts = self.path.split("/")
         if len(parts) == 4 and parts[1] == "reset" and parts[2] in SCENARIOS:
-            self.server.run = Run(parts[2], retries=int(parts[3] == "1"))
+            try:
+                size = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                return self.send_error(400)
+            if not 0 <= size <= 1024:
+                return self.send_error(413)
+            task = self.server.run.task
+            if size:
+                try:
+                    task = interpret(self.rfile.read(size).decode("utf-8"))
+                except (Clarify, UnicodeDecodeError) as exc:
+                    return self.reply(json.dumps({"clarify": str(exc)}).encode())
+            self.server.run = Run(parts[2], retries=int(parts[3] == "1"), task=task)
         if len(parts) == 3 and parts[1] == "next":
             try:
                 self.server.run = next_case(self.server.run, parts[2])
@@ -66,7 +81,7 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(json.dumps(dict(**r.trace(), profiles=profiles, edges=edges, preview=preview)).encode())
 
 
-def server(port=8766):
+def server(port=8767):
     httpd = HTTPServer(("127.0.0.1", port), Handler)
     httpd.run = Run()
     return httpd
@@ -74,5 +89,5 @@ def server(port=8766):
 
 if __name__ == "__main__":
     with server() as httpd:
-        print("TrustMesh at http://127.0.0.1:8766", flush=True)
+        print("TrustMesh at http://127.0.0.1:8767", flush=True)
         httpd.serve_forever()
