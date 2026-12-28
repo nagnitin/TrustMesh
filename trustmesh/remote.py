@@ -1,6 +1,7 @@
 """Single-user loopback analyst. Only a public key crosses the startup pipe."""
 import json
 import subprocess
+from pathlib import Path
 import sys
 import time
 from http.client import HTTPConnection, HTTPException
@@ -43,6 +44,7 @@ def serve(mode):
 
 def request(run, mode):
     p = subprocess.Popen([sys.executable,"-m","trustmesh.remote",mode],
+                         cwd=Path(__file__).resolve().parents[1],
                          stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
     try:
         from concurrent.futures import ThreadPoolExecutor
