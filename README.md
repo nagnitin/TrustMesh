@@ -4,6 +4,10 @@ Would you catch a one-gram error in 344 penguin records? In the bad-work test an
 
 [Demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [One-page overview](TrustMesh.pdf) · [Detailed guide](docs/guide.md) · [AI log](AI_LOG.md)
 
+**Demo chapters** · 00:00 One-gram error · 00:18 SQL and recovery · 00:39 Reviews · 01:00 Impersonation · 01:09 Cold start · 01:18 HTTP analyst · 01:28 Crash and retry · 01:39 Signed ledgers · 02:00 False total · 02:11 Shared feed · 02:21 Saved comparison · 02:34 Owner limitation
+
+The [captions](docs/demo.vtt) accompany a synthetic voiceover and edited browser captures. Attack inputs are controlled. The recorded run starts with bad work on a fresh upload.
+
 ## Run locally
 
 Use Python 3.12 from the repository root. Activate a virtual environment first.

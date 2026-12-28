@@ -24,6 +24,10 @@ Codex assisted with the upload interface, question parsing, Python and SQLite ch
 
 The optional Qwen model in the application is separate from the development assistance above. Its two decisions and limits are described in the [README](README.md).
 
+## Revised walkthrough
+
+Codex captured the running app and assembled the captioned walkthrough. Sound generated the voiceover. Editing removed stray words and corrected inconsistent readings. The captures show the new protocol checks and the saved shared-feed comparison.
+
 ## Protocol revision
 
 Codex helped implement reviews, child-process checks, owner certificates, separate ledger contributors and tests. Moving faults initially attached the omission to whichever analyst ran first. Three existing learning tests exposed that mistake. The corrected fixture attaches it to a persistent contributor. Blanket review rejection was replaced with a signed positive and negative path.
