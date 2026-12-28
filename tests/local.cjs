@@ -22,6 +22,8 @@ const assert=require('node:assert/strict');
    console.log(question,await p.textContent('#outcome'),trace.inference);
    assert.equal(trace.task.kind,kind);
    assert.equal(trace.output.drop??trace.output.amount,amount);
+   assert.deepEqual(trace.inference.calls.map(c=>c.role),['Atlas','Analyst']);
+   assert.match(await p.innerText('#callReport'),/Atlas .* ms.*Analyst .* ms/);
    assert(trace.inference.model.includes('Qwen'));
    if(process.env.CAPTURE)await p.screenshot({path:'../TrustMesh-Qwen.png',fullPage:true});
   }
@@ -33,6 +35,10 @@ const assert=require('node:assert/strict');
   await p.uncheck('#useModel');
   await p.click('#calculate');
   await p.waitForFunction(()=>document.querySelector('#outcome').textContent.includes('Store C lost'));
+  await p.click('#lab');
+  await p.click('#doTrial');
+  await p.waitForSelector('#trialResult table');
+  assert.match(await p.innerText('#trialResult'),/19 \/ 20[\s\S]*20 \/ 20/);
   assert.deepEqual(errors,[]);
   console.log('Local model UI passed');
  }finally{await browser.close()}

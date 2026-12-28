@@ -27,6 +27,7 @@ function simpleReport(){
   $('askLocal').hidden=!r.model;
   $('easy').querySelector('h1').textContent=r.model&&$('useModel').checked?'Ask about your sales ledger':'Which store lost the most sales?';
   $('localName').textContent=r.model||'';
+  $('basicNotice').hidden=Boolean(r.model);
   if(!r.inference&&r.task.kind!=='decline'){
     $('desk').classList.remove('simple');
     return;
@@ -43,12 +44,17 @@ function simpleReport(){
   const state=edited?'DISCOVER':r.state;
   const active=r.decisions.at(-1)?.selected.winner;
   const name=edited?'Analyst':active?.name||r.preview?.selected.winner?.name||'Analyst';
-  $('caseTitle').textContent=(!edited&&attackNames[r.scenario]||'Sales analysis').toUpperCase();
+  const mode=thinking?'Asking Qwen':!edited&&r.inference?'Local model':
+    !edited&&attackNames[r.scenario]?'Scripted test':!edited&&r.events.length?'Rules only':
+    r.model&&$('useModel').checked?'Qwen enabled':'Rules only';
+  $('caseTitle').textContent=(!edited&&attackNames[r.scenario]||'Sales analysis')+'  ·  '+mode;
   $('outcome').textContent=output?displayAnswer(output):
     ({DISCOVER:rejected?'Finding a replacement…':playing?'Choosing an analyst…':'Ready to check the numbers',WORK:name+' is calculating…',VERIFY:'Checking the answer…',STOPPED:'Stopped · no result released',ABSTAINED:'No verified answer'})[state];
   $('decisionText').textContent=!edited&&r.inference?
       r.task.label+' · '+(r.inference.method==='split'?'Separate books + reconciliation':'Direct calculation')+
       ' · '+r.inference.model+' · '+(r.inference.elapsed_ms/1000).toFixed(1)+'s':'';
+  $('callReport').textContent=!edited&&r.inference?.calls?
+    r.inference.calls.map(c=>c.role+' → '+c.output.replaceAll('_',' ')+' ('+c.elapsed_ms+' ms)').join('   ·   '):'';
   const lines=[
     ['Atlas',first?'Chose '+first.name+' from '+['','previous partners','referrals','vetted analysts','the wider network'][first.tier]+'.':'Finds a qualified analyst using verified history.'],
     [name,proposed&&proposed.actor===name?'Reported ₹'+rupees(proposed.amount)+'.':(!edited&&r.inference?'Computes the selected metric.':'Subtracts refunds and compares both weeks.')],

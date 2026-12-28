@@ -52,3 +52,25 @@ async function loadLab(){
   }
 }
 loadLab().catch(()=>{$('labError').textContent='Could not load the evidence files. Check the local server and reload.'});
+$('runTrial').onsubmit=async e=>{
+  e.preventDefault();
+  const button=$('doTrial'), result=$('trialResult');
+  const regime=$('trialMode').value, seed=Number($('seed').value);
+  button.disabled=true;
+  result.textContent='Running both policies on the same ledgers…';
+  try{
+    const response=await fetch('/trial/'+regime+'/'+seed,{method:'POST',headers:{'X-TrustMesh':'local'}});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    result.innerHTML=table([names[data.condition]+' · Seed '+data.seed,'First errors','Verified','Withheld','Wrong','Attempts'],
+      [['Lifetime',data.lifetime],['Adaptive',data.adaptive]].map(([name,row])=>
+      [name,row.first_errors,row.correct+' / '+data.tasks,row.withheld,row.wrong,row.attempts]));
+    const link=document.createElement('a');
+    link.download='trial-'+data.seed+'.json';
+    link.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data,null,2));
+    link.textContent='Save this comparison ↓';
+    result.append(link);
+  }catch{
+    result.textContent='Could not run the comparison. Check the local server and try again.';
+  }finally{button.disabled=false}
+};

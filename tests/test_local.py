@@ -15,6 +15,8 @@ class LocalTests(unittest.TestCase):
             code = ("top_store" if task.kind in ("leader","refunds") else "combined_sum" if task.week else key)
             model.choose.side_effect = [code, "split"]
             result = decide(model, task.label.replace(" · Week 1 to 2",""), SALES)
+            self.assertEqual([(c["role"], c["output"]) for c in result["calls"]],
+                             [("Atlas", code), ("Analyst", "split")])
             run = Run(task=task, inference=result)
             run.step()
             self.assertEqual(run.assignment["plan"]["source"], "split-ledgers")

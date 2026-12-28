@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from trustmesh.outages import compare_routes, FAULTS, LAYOUTS
 from trustmesh.sales import SALES
+from trustmesh.streams import schedule, stream
 from trustmesh.learning import next_case
 from trustmesh.intent import interpret, Clarify, Task
 from trustmesh.runtime import Run, SCENARIOS
@@ -90,6 +91,15 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("X-TrustMesh") != "local":
             return self.send_error(403)
         parts = self.path.split("/")
+        if len(parts) == 4 and parts[1] == "trial":
+            _, _, regime, seed = parts
+            if (regime not in ("uniform", "specialists", "reversal") or
+                    not seed.isascii() or not seed.isdigit() or len(seed) > 6):
+                return self.send_error(400)
+            world = list(schedule(int(seed), regime, 20))
+            result = dict(seed=int(seed), condition=regime, tasks=len(world),
+                          lifetime=stream(world, False), adaptive=stream(world, True))
+            return self.reply(json.dumps(result).encode())
         if self.path == "/think":
             if self.server.model is None:
                 return self.send_error(409)

@@ -10,9 +10,24 @@ TrustMesh grew out of this question for **Dumroo Hackathon · Problem 2, Build a
 
 **Does a second source help?** Across 3,840 matched synthetic cases, choosing another owner produced 2,256 verified answers. Giving preference to another data feed as well produced **3,084**, with the same one-retry limit. In a separate experiment, the same preference sometimes led Atlas away from an analyst who would have answered correctly.
 
-[Captioned demo · 1 min 50 s](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) · [One-page overview](TrustMesh.pdf) · [Run the project](#run-the-project)
+[Captioned demo · 1 min 52 s](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) · [One-page overview](TrustMesh.pdf) · [Run the project](#run-the-project)
 
-## Start here · A three-minute visit
+## Try a live run
+
+[Launch the Python app](#run-the-project) to change the numbers and see a new decision. For natural language, follow the optional model setup on Windows. **Local inference** means a copy of Qwen runs on your computer. **Synthetic data** means the six transactions were made up for this example. The calculations use the numbers currently in the editor.
+
+| Demo time | Try it in the app | What to look for |
+|---|---|---|
+| 00:04 | **Network** → Run analysis | Store C lost ₹500. With Ask Atlas checked, the answer shows two model decisions and their elapsed times. |
+| 00:17 | Change A’s week 2 sales from ₹900 to ₹100.25 and run again | A now keeps −₹99.75 after refunds. Its decline is ₹900 − (−₹99.75) = **₹999.75**. |
+| 00:27 | Restore sample and ask *Audit the total refunds for week 2* | The recorded run used separate books. Sentinel confirmed ₹200 + ₹0 + ₹200 = **₹400**. |
+| 00:33 | Try Impersonation, Fake reviews and Bad work | Each uses a fixed scenario. Check the trust change, then open **Explore network** to see the replacement path. |
+| 01:10 | **Break a feed** → Show a win, then Show a loss | The server recomputes the routes on each selection. **New tests** opens the saved study. |
+| 01:33 | **Evaluation lab** → Run 40 checks | The app generates 20 ledgers and runs two policies on each. Download the result as JSON. |
+
+The captioned recording condenses waiting time. The times beside Atlas and Analyst come from the running model adapter.
+
+## Explore the offline experiment
 
 1. Download [TrustMesh.html](TrustMesh.html) and open it in a browser. It contains a recording of the experiment and works offline. You can explore all 288 cases without installing Python.
 2. Choose **Show a win**. Nova and Orion read feed A. Vega and Luna read B. Follow the first row from Nova to Orion, then compare it with the route through Vega. Which part of the calculation changed?
@@ -182,7 +197,22 @@ In the simple view with **Ask Atlas** enabled, one local Qwen2.5 1.5B Instruct m
 
 The detailed view has a separate rule-based question editor. Choose **Preview task**, read the metric and period, then press **Run**. A valid preview starts a fresh case. The attack fixtures, CLI and routing experiments also work without Qwen.
 
+### Check the model connection
+
+After a successful model run, choose **Download this run**. Look under `inference.calls` for an Atlas operation and an Analyst tool choice. In the refund audit, Atlas chose `combined_sum`. The request's metric and week narrowed this to `refund_total_2`. The analyst chose `split`. A single model serves both roles. Python executes the tools, and Sentinel checks the rows independently in SQLite.
+
+With the weights installed, run `python -m tests.check_inference` from the project environment. The [integration check](tests/check_inference.py) asks the same question twice. It shuts down its own llama.cpp process between requests. The second request must report that the model is unavailable. To continue without it, switch to basic analysis.
+
 ## Does a history of good work predict the next result?
+
+**Try a fresh comparison.** In Evaluation lab, select **Stable specialties**, enter seed **2026** and press **Run 40 checks**. Each policy starts with a separate history and faces the same generated faults. An initial error can still end in a verified answer after a retry.
+
+| Policy | First attempts rejected | Verified | Withheld | Wrong answers released | Worker attempts |
+|---|---:|---:|---:|---:|---:|
+| Lifetime | 4 | 19/20 | 1 | 0 | 23 |
+| Adaptive | 1 | 20/20 | 0 | 0 | 21 |
+
+Change the seed or choose **Specialties switch** to change worker reliability halfway through. This small run exercises routing without Qwen. It leaves the Network session and the larger saved study below unchanged.
 
 Open **Evaluation lab**. Start with *First-choice errors*, then switch to *Verified completions*. The first measure tells us how often Atlas chose an analyst whose work failed. The second also gives the team credit for a successful retry.
 
@@ -336,4 +366,4 @@ Keep the console on loopback and use fabricated data. It is designed for one ope
 
 ## Design credits
 
-The three live views adapt [Glassy Dashboard by automateflows](https://21st.dev/r/automateflows/glassy-dashboard) to the existing Python server and browser scripts. The [background photograph](https://unsplash.com/photos/e0oJLc5FYsg) is by GoodLifeConstruction. The app bundles [Manrope](assets/Manrope-LICENSE.txt) and selected [Lucide icons](assets/Lucide-LICENSE.txt) locally. The captioned demo shows the earlier layout of the same workflow.
+The three live views adapt [Glassy Dashboard by automateflows](https://21st.dev/r/automateflows/glassy-dashboard) to the existing Python server and browser scripts. The [background photograph](https://unsplash.com/photos/e0oJLc5FYsg) is by GoodLifeConstruction. The app bundles [Manrope](assets/Manrope-LICENSE.txt) and selected [Lucide icons](assets/Lucide-LICENSE.txt) locally. The captioned demo shows the three live views in light and dark themes.

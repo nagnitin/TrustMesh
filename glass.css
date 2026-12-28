@@ -205,3 +205,12 @@ dialog button svg{width:16px;height:16px;vertical-align:middle}
   #easy th,#easy td{padding-block:3px}
   .gd-app footer{margin:9px 0}
 }
+#callReport:not(:empty){font-size:12px;font-weight:700;margin:-4px 0 10px;color:var(--ink);font-variant-numeric:tabular-nums}
+#basicNotice{padding-bottom:12px}
+#runTrial>div{margin-right:auto}
+#runTrial p{margin:4px 0}
+#seed{width:88px;padding:8px}
+#workspace #doTrial{background:var(--gd-primary);color:var(--gd-primary-ink)}
+#trialResult{overflow:auto}
+#workspace #trialResult a{display:inline-block;margin:10px 0 3px}
+#trialResult:not(:empty){margin-top:6px}

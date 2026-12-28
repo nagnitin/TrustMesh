@@ -25,6 +25,16 @@ class Console(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_trial_is_repeatable_and_isolated(self):
+        before = self.post("/reset/bad-work/1")
+        trial = self.post("/trial/specialists/2026")
+        self.assertEqual(trial, self.post("/trial/specialists/2026"))
+        self.assertEqual(trial["tasks"], 20)
+        self.assertEqual([trial[k]["correct"] for k in ("lifetime", "adaptive")], [19, 20])
+        self.assertEqual(self.post("/state")["state"], before["state"])
+        for invalid in ["unknown/1", "uniform/-1", "reversal/1000000"]:
+            self.post("/trial/" + invalid, 400)
+
     def test_history_and_reset(self):
         start = self.post("/reset/bad-work/1")
         self.post("/next/standard", 409)

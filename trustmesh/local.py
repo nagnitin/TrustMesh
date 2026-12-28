@@ -32,7 +32,7 @@ class LocalModel:
             "--no-webui", "--no-warmup"], stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         atexit.register(self.close)
-        for _ in range(100):
+        for _ in range(240):
             if self.child.poll() is not None:
                 raise RuntimeError("Local inference failed to start")
             try:
@@ -119,7 +119,14 @@ def decide(model, question, rows, cancelled=lambda: False):
     codes = {("top_store" if t.kind in ("leader","refunds") else "combined_sum" if t.week else k):k
              for k,t in choices.items()}
     menu = "\n".join(f"{code}: {hints[choices[k].kind]}" for code,k in codes.items())
-    code = model.choose("You are Atlas. Map one retail question to its exact operation code. "
+    calls = []
+    def infer(role, instruction, request, labels):
+        began = time.monotonic()
+        label = model.choose(instruction, request, labels)
+        calls.append(dict(role=role, output=label, elapsed_ms=round((time.monotonic()-began)*1000)))
+        return label
+
+    code = infer("Atlas", "You are Atlas. Map one retail question to its exact operation code. "
                        "Pick the closest operation. Use clarify only for unsupported requests.\n" + menu,
                        question, [*codes, "clarify"])
     key = codes.get(code)
@@ -131,12 +138,12 @@ def decide(model, question, rows, cancelled=lambda: False):
     if cancelled():
         raise InterruptedError
     count = sum(r[4] > 0 for r in rows)
-    method = model.choose("Pick the computation tool for the user's request. "
+    method = infer("Analyst", "Pick the computation tool for the user's request. "
                           "direct = regular sales and refund questions. split = requests for auditing, checking or reconciliation. "
                           "Examples: Who sold most? direct. Audit our sales. split. Show totals. direct. "
                           f"Current dataset has {count} refunds in {len(rows)} transactions.",
                           question, ["direct","split"])
     if method not in ("direct","split"):
         raise ValueError("Invalid tool")
-    return dict(model=NAME, task=key, method=method,
+    return dict(model=NAME, task=key, method=method, calls=calls,
                 elapsed_ms=round(1000*(time.monotonic()-start)))
