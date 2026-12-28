@@ -43,3 +43,18 @@ async function fileRequest(path,id,extra={},body){
   }
   return response;
 }
+
+async function hostedDownload(path){
+  const a=document.createElement('a');
+  if(path==='trace'){
+    if(!traceLink)return;
+    a.href=traceLink;
+  }else{
+    const result=await fetch('/'+path);
+    if(!result.ok)throw Error(result.status);
+    a.href=URL.createObjectURL(await result.blob());
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  a.download='trustmesh-'+path+'.json';
+  a.click();
+}

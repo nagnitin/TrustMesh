@@ -29,6 +29,9 @@ for file in [root/'console.html',*root.glob('*.js')]:
         s=s.replace('Processed on this computer. Use a file you have permission to analyze. Closing clears the workspace.', 'Uploads go to Vercel for analysis. Use fictional data only. <a href="/fictional-penguins.csv" download>Download sample CSV</a>')
         s=s.replace('5 MB and 50,000 rows','1 MB and 50,000 rows · 10 questions per file')
         s=s.replace('Basic analysis · Qwen is offline. Calculations and SQL checks still run here.','Hosted demo · Rule-based questions and SQL checks. Run locally for Qwen.')
+    if file.name=='glass.js':
+        s=s.replace("a.href='/'+path;a.download='trustmesh-'+path+'.json';a.click();",
+                    "hostedDownload(path).catch(()=>alert('Download unavailable. Please retry.'));")
     if file.name=='mesh.js':
         start=s.index("    const res=await fetch('/'+path")
         s=s[:start]+'    const data=await salesRequest(path,body,mark);\n'+s[s.index('    if(mark===generation)',start):]

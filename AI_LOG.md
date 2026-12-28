@@ -39,3 +39,5 @@ Codex initially chose a public dataset despite the made-up-data requirement. The
 ## Vercel adapter
 
 Codex helped package a stateless hosted demo and test independent browser histories. Testing from the static directory exposed a failed child-process import. The analyst now starts from the application root. Hosted mode uses rules for questions and warns that files are sent to the server.
+
+Codex tested the deployed demo in Chrome. A hosted download used the wrong filename and the main trace export still referenced a local route. The corrected export uses the browser copy of the completed run. The live workspace checks and trace download passed.
