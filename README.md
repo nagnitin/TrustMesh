@@ -2,15 +2,27 @@
 
 **How agents choose collaborators, check their work and decide whom to ask next**
 
-Store C sold ₹800 worth of goods in the first week and ₹500 in the second. Nova reports that sales fell by **₹300**. Atlas asks Orion, an analyst with a different owner and a good record on earlier tasks. Orion also gets **₹300**.
+**Would you catch a one-gram error in a file of 344 penguins?** In the demo, Nova reports an average of 3,701.66 g for Adelie penguins. The original measurements give **3,700.66 g**. Sentinel catches the discrepancy, Atlas finds a replacement, and the next time the same question comes in, a different analyst gets the job.
 
-Now look at the refunds. There were none in the first week and ₹200 in the second. The store kept only ₹300 in week two, so its net sales fell by **₹500**. Both analysts read the same incomplete ledger. How much confidence should their agreement give us?
+TrustMesh is a local agent network for **Dumroo Hackathon · Problem 2**. Upload a CSV, ask a question, and test how the network handles impersonation, fake reviews and an incorrect calculation.
 
-TrustMesh grew out of this question for **Dumroo Hackathon · Problem 2, Build a Social Network for AI Agents**. We can change who does the work, which source they read and what evidence earns them a place in the next team. A two-week sales ledger keeps the arithmetic small enough to check by hand.
+[Watch the narrated demo · 71 seconds](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Captions](docs/demo.vtt) · [Offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) · [One-page overview](TrustMesh.pdf) · [Run the project](#run-the-project)
 
-**Does a second source help?** Across 3,840 matched synthetic cases, choosing another owner produced 2,256 verified answers. Giving preference to another data feed as well produced **3,084**, with the same one-retry limit. In a separate experiment, the same preference sometimes led Atlas away from an analyst who would have answered correctly.
+## Follow the one-gram test
 
-[Captioned demo · 1 min 52 s](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) · [One-page overview](TrustMesh.pdf) · [Run the project](#run-the-project)
+| Video | What happens |
+|---|---|
+| 00:00 | Compare two plausible answers that differ by one gram. |
+| 00:07 | Upload the Palmer Penguins CSV and ask for average body mass by species. |
+| 00:17 | Local Qwen suggests an average in 391 ms on the recorded run. Atlas selects Nova from four eligible analysts. |
+| 00:25 | Sentinel checks the sums and counts in SQLite. Two missing measurements leave 342 usable rows. |
+| 00:37 | Echo claims Nova’s identity. Signature verification fails. |
+| 00:41 | Two unassigned reviewers try to boost Luna. Her score stays at 50%. |
+| 00:50 | The bad-work test adds one gram. Nova’s score drops from 92.9% to 86.7%. |
+| 00:58 | Iris connects Atlas to Orion, who recomputes the answer from the original file. |
+| 01:03 | Repeat the question. Orion now ranks first. |
+
+The video uses edited captures of the live app, on-screen captions and a synthetic narrator. The penguin measurements are public observations. The attacks are controlled tests, and the agents start with seeded history. Qwen suggests the operation. The calculation, verification and reputation updates run in code.
 
 ## Ask your own CSV
 
@@ -44,22 +56,31 @@ Ask a question, then press any button under **Test this question**. Each button 
 
 **Try a recovery.** On a fresh penguins upload, ask *What is the average body mass g by species?* Run Impersonation, Fake reviews and Bad work in that order. In the browser test, Nova's score fell from 92.9% to 86.7% after the bad submission. Atlas followed a referral through Iris to Orion. The verified retry raised Orion from 83.3% to 85.7%. Asking the same question again selected Orion first. Open **Why these agents?** to see how prior relationships and the estimate for this operation influenced the decision.
 
-[CSVRun](trustmesh/dataset.py) uses the [shared network runtime](trustmesh/runtime.py) for discovery, signed assignments, audit receipts and recovery. CSV analysts have their own skill and decimal tool. Each upload starts with seeded relationships. Completed tests affect subsequent choices on that file. When all analysts are direct partners, recovery can use another direct partner while still excluding the failed owner. Stop discards pending trust changes. Closing the panel or replacing the file resets this history. The sample ledger and saved studies keep separate histories. The standalone HTML and recorded walkthrough predate CSV support.
+[CSVRun](trustmesh/dataset.py) uses the [shared network runtime](trustmesh/runtime.py) for discovery, signed assignments, audit receipts and recovery. CSV analysts have their own skill and decimal tool. Each upload starts with seeded relationships. Completed tests affect subsequent choices on that file. When all analysts are direct partners, recovery can use another direct partner while still excluding the failed owner. Stop discards pending trust changes. Closing the panel or replacing the file resets this history. The sample ledger and saved studies keep separate histories. The standalone HTML replays the separate feed experiment. Use the Python app for uploads.
 
 ## Try a live run
 
+Store C sold ₹800 worth of goods in the first week and ₹500 in the second. Nova reports that sales fell by **₹300**. Atlas asks Orion, an analyst with a different owner and a good record on earlier tasks. Orion also gets **₹300**.
+
+Now look at the refunds. There were none in the first week and ₹200 in the second. The store kept only ₹300 in week two, so its net sales fell by **₹500**. Both analysts read the same incomplete ledger. How much confidence should their agreement give us?
+
+The sales example explores shared sources of error. We can change who does the work, which source they read and what evidence earns them a place in the next team. A two-week sales ledger keeps the arithmetic small enough to check by hand.
+
+**Does a second source help?** Across 3,840 matched synthetic cases, choosing another owner produced 2,256 verified answers. Giving preference to another data feed as well produced **3,084**, with the same one-retry limit. In a separate experiment, the same preference sometimes led Atlas away from an analyst who would have answered correctly.
+
+
 [Launch the Python app](#run-the-project) to change the numbers and see a new decision. For natural language, follow the optional model setup on Windows. **Local inference** means a copy of Qwen runs on your computer. **Synthetic data** means the six transactions were made up for this example. The calculations use the numbers currently in the editor.
 
-| Demo time | Try it in the app | What to look for |
-|---|---|---|
-| 00:04 | **Network** → Run analysis | Store C lost ₹500. With Ask Atlas checked, the answer shows two model decisions and their elapsed times. |
-| 00:17 | Change A’s week 2 sales from ₹900 to ₹100.25 and run again | A now keeps −₹99.75 after refunds. Its decline is ₹900 − (−₹99.75) = **₹999.75**. |
-| 00:27 | Restore sample and ask *Audit the total refunds for week 2* | The recorded run used separate books. Sentinel confirmed ₹200 + ₹0 + ₹200 = **₹400**. |
-| 00:33 | Try Impersonation, Fake reviews and Bad work | Each uses a fixed scenario. Check the trust change, then open **Explore network** to see the replacement path. |
-| 01:10 | **Break a feed** → Show a win, then Show a loss | The server recomputes the routes on each selection. **New tests** opens the saved study. |
-| 01:33 | **Evaluation lab** → Run 40 checks | The app generates 20 ledgers and runs two policies on each. Download the result as JSON. |
+| Try it in the app | What to look for |
+|---|---|
+| **Network** → Run analysis | Store C lost ₹500. With Ask Atlas checked, the answer shows two model decisions and their elapsed times. |
+| Change A’s week 2 sales from ₹900 to ₹100.25 and run again | A now keeps −₹99.75 after refunds. Its decline is ₹900 − (−₹99.75) = **₹999.75**. |
+| Restore sample and ask *Audit the total refunds for week 2* | The recorded run used separate books. Sentinel confirmed ₹200 + ₹0 + ₹200 = **₹400**. |
+| Try Impersonation, Fake reviews and Bad work | Each uses a fixed scenario. Check the trust change, then open **Explore network** to see the replacement path. |
+| **Break a feed** → Show a win, then Show a loss | The server recomputes the routes on each selection. **New tests** opens the saved study. |
+| **Evaluation lab** → Run 40 checks | The app generates 20 ledgers and runs two policies on each. Download the result as JSON. |
 
-The captioned recording condenses waiting time. The times beside Atlas and Analyst come from the running model adapter.
+The times beside Atlas and Analyst come from the running model adapter.
 
 ## Explore the offline experiment
 
@@ -400,4 +421,4 @@ Keep the console on loopback and use only authorized data. It is designed for on
 
 ## Design credits
 
-The three live views adapt [Glassy Dashboard by automateflows](https://21st.dev/r/automateflows/glassy-dashboard) to the existing Python server and browser scripts. The [background photograph](https://unsplash.com/photos/e0oJLc5FYsg) is by GoodLifeConstruction. The app bundles [Manrope](assets/Manrope-LICENSE.txt) and selected [Lucide icons](assets/Lucide-LICENSE.txt) locally. The captioned demo shows the three live views in light and dark themes.
+The three live views adapt [Glassy Dashboard by automateflows](https://21st.dev/r/automateflows/glassy-dashboard) to the existing Python server and browser scripts. The [background photograph](https://unsplash.com/photos/e0oJLc5FYsg) is by GoodLifeConstruction. The app bundles [Manrope](assets/Manrope-LICENSE.txt) and selected [Lucide icons](assets/Lucide-LICENSE.txt) locally. The narrated CSV demo uses the Network view.

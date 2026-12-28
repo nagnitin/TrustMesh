@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.800
+Would you catch a one-gram error
+
+00:00:01.800 --> 00:00:04.950
+in a spreadsheet of 344 penguins?
+
+00:00:04.950 --> 00:00:06.700
+TrustMesh did.
+
+00:00:06.700 --> 00:00:08.950
+Watch who gets the next job.
+
+00:00:08.950 --> 00:00:12.500
+Drop the Palmer Penguins CSV into the network
+
+00:00:12.500 --> 00:00:13.650
+and ask…
+
+00:00:13.650 --> 00:00:16.700
+What’s the average body mass of each species?
+
+00:00:16.700 --> 00:00:19.880
+Running locally, the language model suggests an average.
+
+00:00:19.880 --> 00:00:22.250
+Atlas checks past work and picks Nova
+
+00:00:22.250 --> 00:00:24.550
+from four eligible analysts.
+
+00:00:24.550 --> 00:00:26.100
+Nova calculates.
+
+00:00:26.100 --> 00:00:29.500
+Sentinel checks the original rows using SQL.
+
+00:00:29.500 --> 00:00:31.250
+Two measurements are missing.
+
+00:00:31.250 --> 00:00:33.350
+That leaves 342.
+
+00:00:33.350 --> 00:00:36.800
+Now try three attacks on that very same file.
+
+00:00:36.800 --> 00:00:39.460
+First, Echo pretends to be Nova.
+
+00:00:39.460 --> 00:00:41.350
+The signature doesn’t match.
+
+00:00:41.350 --> 00:00:44.540
+Next, two accounts post fake reviews for Luna.
+
+00:00:44.540 --> 00:00:46.000
+Neither did the work.
+
+00:00:46.000 --> 00:00:47.550
+Both reviews get blocked.
+
+00:00:47.550 --> 00:00:49.650
+Luna stays at 50%.
+
+00:00:49.650 --> 00:00:50.900
+Here’s the tricky one.
+
+00:00:50.900 --> 00:00:53.950
+Nova adds just one gram to the first average.
+
+00:00:53.950 --> 00:00:55.450
+Sentinel rejects it,
+
+00:00:55.450 --> 00:00:58.200
+and Nova’s trust score drops six points.
+
+00:00:58.200 --> 00:01:01.910
+Atlas follows a referral through Iris to Orion,
+
+00:01:01.910 --> 00:01:03.400
+who gets the right answer.
+
+00:01:03.400 --> 00:01:04.250
+Ask again.
+
+00:01:04.250 --> 00:01:05.780
+Same file, same question.
+
+00:01:05.780 --> 00:01:07.720
+This time, Orion goes first.
+
+00:01:07.720 --> 00:01:11.000
+That’s how TrustMesh learns who to trust.

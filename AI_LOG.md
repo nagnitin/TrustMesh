@@ -2,6 +2,10 @@
 
 I used OpenAI Codex for research, assistance with the app UI and debugging code. It also helped implement the agent workflows, write and run tests, prepare documentation and record the demo.
 
+## Narrated CSV demo
+
+Codex recorded the live CSV workflow, edited the walkthrough and updated its captions and README. OpenAI Sound generated the narration. Editing corrected speaker changes and repeated words. The app supplied the displayed inference timing, trust changes and referral decisions.
+
 ## CSV network integration
 
 Codex helped connect uploads to the existing discovery, signature, trust and retry code. Browser tests used the public penguins file for all three attacks. Repeated failures revealed that every analyst could become a direct partner. Recovery now keeps the owner exclusion and allows another direct partner when no outer circle remains. Tests also checked cancellation and file changes.
