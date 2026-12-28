@@ -111,6 +111,7 @@
     $('loss').onclick=()=>show('AABB','~NV');
   }
   $('stress').onclick=async()=>{
+    if(!offline)workspaceView('stress');
     $('desk').hidden=$('bench').hidden=true;
     $('live').className=$('lab').className='';
     $('stress').className='active';

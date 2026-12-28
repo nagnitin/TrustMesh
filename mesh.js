@@ -4,7 +4,7 @@ const money = n => '₹'+(n/100).toFixed(2);
 const table = (head, rows) => '<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+
   '</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
 const roles = {'net-sales':'Sales analyst',refer:'Referral partner',audit:'Independent auditor',plan:'Planner',review:'Test account'};
-const colors = {active:'#62e4be',audit:'#92b5ff',bad:'#ff9486',edge:'#617795',other:'#a7b7d0'};
+const colors = {active:'var(--mint)',audit:'var(--blue)',bad:'var(--red)',edge:'var(--gd-muted)',other:'var(--gd-ink)'};
 const narrow=matchMedia('(max-width:580px)');
 const layout = () => narrow.matches ? {
  Atlas:[80,227],Nova:[237,75],'Nova-Test':[237,75],Iris:[106,386],Orion:[302,391],
@@ -41,10 +41,10 @@ function draw(){
     const color=colors[failed.includes(n)||p.skill==='review'?'bad':n==='Sentinel'?'audit':active.includes(n)?'active':'other'];
     const label=p.skill==='net-sales'?pct(p.score):({plan:'Planner',refer:'Bridge',audit:'Audit',review:'Test'})[p.skill];
     nodes.push('<g class="node" tabindex="0" role="button" aria-label="Inspect '+n+'" data-name="'+n+'" transform="translate('+x+' '+y+')">'+
-      '<circle class="halo" r="31" fill="#0b1422" stroke="'+color+'" stroke-opacity="'+(focus===n?1:.25)+'" stroke-width="'+(focus===n?3:1.5)+'"/>'+
+      '<circle class="halo" r="31" fill="var(--gd-surface)" stroke="'+color+'" stroke-opacity="'+(focus===n?1:.25)+'" stroke-width="'+(focus===n?3:1.5)+'"/>'+
       '<circle r="24" fill="'+color+'" fill-opacity=".16" stroke="'+color+'"/>'+
       '<text y="6" font-size="18" font-weight="700" fill="'+color+'">'+n.slice(0,2).toUpperCase()+'</text>'+
-      '<text y="51" font-size="16" fill="#eef4ff" font-weight="600">'+n+'</text>'+
+      '<text y="51" font-size="16" fill="var(--gd-ink)" font-weight="600">'+n+'</text>'+
       '<text y="69" font-size="14" fill="'+color+'">'+label+'</text></g>');
   }
   graph.innerHTML='<defs>'+Object.entries(colors).map(([id,c])=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="'+c+'"/></marker>').join('')+'</defs>'+lines.join('')+nodes.join('');
@@ -113,6 +113,7 @@ function controls(){
   simpleControls();
   $('tour').disabled=!r||playing||busy;
   $('stress').disabled=$('lab').disabled=playing||busy||Boolean(r && ['WORK','VERIFY'].includes(r.state));
+  syncNavigation();
   $('scenario').disabled=$('retry').disabled=playing||busy;
 
   $('step').disabled=$('go').disabled=terminal()||playing||busy||dirty;
@@ -168,7 +169,7 @@ async function tick(){const current=generation;await send('step');if(current!==g
 $('go').onclick=()=>{playing=true;tick()};$('step').onclick=()=>send('step');
 $('stop').onclick=()=>{halt();send('stop')};$('reset').onclick=$('retry').onchange=$('scenario').onchange=reset;
 $('next').onclick=()=>send('next/refunds');$('standard').onclick=()=>send('next/standard');
-function tab(lab){$('faultLab').hidden=true;$('stress').className='';$('bench').hidden=!lab;$('desk').hidden=lab;$('lab').className=lab?'active':'';$('live').className=lab?'':'active'}
+function tab(lab){workspaceView(lab?"lab":"live");$('faultLab').hidden=true;$('stress').className='';$('bench').hidden=!lab;$('desk').hidden=lab;$('lab').className=lab?'active':'';$('live').className=lab?'':'active'}
 $('lab').onclick=()=>tab(true);$('live').onclick=()=>tab(false);
 const examples=[
   ['Decline','Which store had the largest drop in net sales?'],

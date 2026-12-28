@@ -74,7 +74,7 @@ $('tour').onclick=()=>{
   tour={scene:0,start:true,paused:false};
   $('desk').classList.add('touring');
   $('tourMessage').textContent='';
-  window.scrollTo(0,0);
+  workspaceView("live");
   advanceTour();
 };
 $('pause').onclick=()=>{

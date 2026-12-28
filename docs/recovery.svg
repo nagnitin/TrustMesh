@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
+<title id="title">How often did a second opinion help?</title>
+<desc id="desc">Across 3840 cases per strategy, changing owners verified 2256, preferring another feed verified 3084 and switching on diagnosis verified 2436. Each condition has 480 cases.</desc>
+<rect width="1000" height="550" fill="#f9f9f3"/>
+<g font-family="Arial, sans-serif" fill="#163c36">
+<text x="32" y="43" font-size="30" font-weight="700">How often did a second opinion help?</text>
+<text x="32" y="76" font-size="19" font-weight="400">Verified answers out of 480 matched cases per condition. Each team can retry once.</text>
+<text x="302" y="122" font-size="18" font-weight="700">Change owner</text>
+<text x="526" y="122" font-size="18" font-weight="700">Prefer another feed</text>
+<text x="750" y="122" font-size="18" font-weight="700">Switch on diagnosis</text>
+<text x="32" y="162" font-size="18" font-weight="400">No error</text>
+<rect x="302" y="148" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="148" width="152.00" height="15" fill="#526780"/>
+<text x="462" y="162" font-size="18" font-weight="400">480</text>
+<rect x="526" y="148" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="148" width="152.00" height="15" fill="#00806a"/>
+<text x="686" y="162" font-size="18" font-weight="400">480</text>
+<rect x="750" y="148" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="148" width="152.00" height="15" fill="#a95633"/>
+<text x="910" y="162" font-size="18" font-weight="400">480</text>
+<text x="32" y="203" font-size="18" font-weight="400">Only Nova omits refunds</text>
+<rect x="302" y="189" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="189" width="152.00" height="15" fill="#526780"/>
+<text x="462" y="203" font-size="18" font-weight="400">480</text>
+<rect x="526" y="189" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="189" width="152.00" height="15" fill="#00806a"/>
+<text x="686" y="203" font-size="18" font-weight="400">480</text>
+<rect x="750" y="189" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="189" width="152.00" height="15" fill="#a95633"/>
+<text x="910" y="203" font-size="18" font-weight="400">480</text>
+<text x="32" y="244" font-size="18" font-weight="400">All refunds missing on A</text>
+<rect x="302" y="230" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="230" width="76.00" height="15" fill="#526780"/>
+<text x="462" y="244" font-size="18" font-weight="400">240</text>
+<rect x="526" y="230" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="230" width="133.00" height="15" fill="#00806a"/>
+<text x="686" y="244" font-size="18" font-weight="400">420</text>
+<rect x="750" y="230" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="230" width="133.00" height="15" fill="#a95633"/>
+<text x="910" y="244" font-size="18" font-weight="400">420</text>
+<text x="32" y="285" font-size="18" font-weight="400">Week 2 refunds missing on A</text>
+<rect x="302" y="271" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="271" width="76.00" height="15" fill="#526780"/>
+<text x="462" y="285" font-size="18" font-weight="400">240</text>
+<rect x="526" y="271" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="271" width="133.00" height="15" fill="#00806a"/>
+<text x="686" y="285" font-size="18" font-weight="400">420</text>
+<rect x="750" y="271" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="271" width="76.00" height="15" fill="#a95633"/>
+<text x="910" y="285" font-size="18" font-weight="400">240</text>
+<text x="32" y="326" font-size="18" font-weight="400">Weeks swapped on A</text>
+<rect x="302" y="312" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="312" width="76.00" height="15" fill="#526780"/>
+<text x="462" y="326" font-size="18" font-weight="400">240</text>
+<rect x="526" y="312" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="312" width="133.00" height="15" fill="#00806a"/>
+<text x="686" y="326" font-size="18" font-weight="400">420</text>
+<rect x="750" y="312" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="312" width="76.00" height="15" fill="#a95633"/>
+<text x="910" y="326" font-size="18" font-weight="400">240</text>
+<text x="32" y="367" font-size="18" font-weight="400">Extra transaction on A</text>
+<rect x="302" y="353" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="353" width="76.00" height="15" fill="#526780"/>
+<text x="462" y="367" font-size="18" font-weight="400">240</text>
+<rect x="526" y="353" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="353" width="133.00" height="15" fill="#00806a"/>
+<text x="686" y="367" font-size="18" font-weight="400">420</text>
+<rect x="750" y="353" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="353" width="76.00" height="15" fill="#a95633"/>
+<text x="910" y="367" font-size="18" font-weight="400">240</text>
+<text x="32" y="408" font-size="18" font-weight="400">Gross rounded down on A</text>
+<rect x="302" y="394" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="394" width="106.40" height="15" fill="#526780"/>
+<text x="462" y="408" font-size="18" font-weight="400">336</text>
+<rect x="526" y="394" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="394" width="140.60" height="15" fill="#00806a"/>
+<text x="686" y="408" font-size="18" font-weight="400">444</text>
+<rect x="750" y="394" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="394" width="106.40" height="15" fill="#a95633"/>
+<text x="910" y="408" font-size="18" font-weight="400">336</text>
+<text x="32" y="449" font-size="18" font-weight="400">Both feeds omit refunds</text>
+<rect x="302" y="435" width="152" height="15" fill="#dfe7e1"/><rect x="302" y="435" width="0.00" height="15" fill="#526780"/>
+<text x="462" y="449" font-size="18" font-weight="400">0</text>
+<rect x="526" y="435" width="152" height="15" fill="#dfe7e1"/><rect x="526" y="435" width="0.00" height="15" fill="#00806a"/>
+<text x="686" y="449" font-size="18" font-weight="400">0</text>
+<rect x="750" y="435" width="152" height="15" fill="#dfe7e1"/><rect x="750" y="435" width="0.00" height="15" fill="#a95633"/>
+<text x="910" y="449" font-size="18" font-weight="400">0</text>
+<path d="M32 478H968" stroke="#9daea6"/>
+<text x="32" y="517" font-size="20" font-weight="700">Verified out of 3,840</text>
+<text x="302" y="517" font-size="21" font-weight="700">2,256  (58.8%)</text>
+<text x="526" y="517" font-size="21" font-weight="700">3,084  (80.3%)</text>
+<text x="750" y="517" font-size="21" font-weight="700">2,436  (63.4%)</text>
+</g></svg>

@@ -1,6 +1,12 @@
 # AI usage log
 
 Codex assisted with research, implementation, debugging, tests, recording and documentation. 
+## 16. Dashboard and documentation
+
+Codex adapted the supplied Glassy Dashboard component for the three live views and styled the offline experiment. The first version copied the disabled state to the side navigation too early. A browser test caught the issue after reload. Navigation now synchronizes after the controls update. Checks covered the ledger preview, quick actions, downloads, mobile cancellation, both themes and local inference.
+
+Codex reorganized the README around a worked example and a short visit, drew the comparison from the saved counts and checked the links to the project files. The existing video shows the previous interface.
+
 ## 15. Local language planning and new demo
 
 Codex helped integrate and debug Qwen, run evaluations and record the new UI. The first model prompt matched 8/14 checks and sometimes invented a week. Restricting available operations by period and metric improved the combined system to 13/14 development checks and 7/8 follow-ups. Both remaining misses requested clarification. The model chooses a task and calculation method. Deterministic checks still control release and trust.

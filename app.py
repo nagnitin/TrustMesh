@@ -55,7 +55,14 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if path == "/":
             self.reply((ROOT/"console.html").read_bytes(), "text/html")
-        elif path in ("/simple.js", "/simple.css", "/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
+        elif path in ("/studio.jpg", "/manrope.woff2"):
+            payload = (ROOT / "assets" / path[1:]).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg" if path.endswith(".jpg") else "font/woff2")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        elif path in ("/glass.js", "/glass.css", "/foundation.css", "/simple.js", "/simple.css", "/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
         elif path == "/holdout":
             self.reply((ROOT/"evidence"/"holdout.json").read_bytes())

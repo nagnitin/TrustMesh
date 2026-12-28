@@ -39,6 +39,7 @@ function simpleReport(){
   const rejected=events.find(e=>e.kind==='Rejected');
   const blocked=events.filter(e=>e.target);
   const output=edited?null:r.output;
+  renderLedgerPreview(output);
   const state=edited?'DISCOVER':r.state;
   const active=r.decisions.at(-1)?.selected.winner;
   const name=edited?'Analyst':active?.name||r.preview?.selected.winner?.name||'Analyst';
@@ -100,12 +101,14 @@ $('cancelRun').onclick=()=>{
 for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>launchCase(b.dataset.case,true);
 $('advanced').onclick=()=>{
   $('desk').classList.remove('simple');
+  workspaceView('live');
   $('prompt').value='';
   if(edited)$('feedback').textContent='This view shows the last run. Your edits are waiting in Simple view.';
   draw();
 };
 $('backSimple').onclick=()=>{
   $('desk').classList.add('simple');
+  workspaceView('live');
   if((!r.inference&&r.task.kind!=='decline')||dirty||!['normal',...Object.keys(attackNames)].includes(r.scenario))launchCase('normal',false);
   else simpleReport();
 };

@@ -1,0 +1,207 @@
+@font-face{font-family:"Manrope Variable";font-style:normal;font-weight:200 800;font-display:swap;src:url('/manrope.woff2') format('woff2')}
+.gd-app{
+  --ink:var(--gd-ink);--soft:var(--gd-muted);--line:var(--gd-line);
+  --mint:var(--gd-teal);--red:var(--gd-coral);--blue:var(--gd-ochre);
+  --panel:linear-gradient(144deg,var(--gd-card-light),transparent 66%),var(--gd-card);
+  --shadow:inset 0 1px 1px var(--gd-edge-light),inset 0 -1px 1px var(--gd-edge-shade),0 6px 18px rgb(var(--gd-dark-shadow)/9%);
+  line-height:1.5;--gd-panel-frost:16px;
+}
+body.gd-app:has(#desk.simple:not([hidden])){background:#ab8e76}
+[hidden]{display:none!important}
+.gd-app .gd-background{z-index:-2}
+.gd-top{background-color:var(--gd-rail);border-bottom:1px solid var(--gd-rim)}
+.gd-app .gd-logo{color:var(--gd-teal)}
+.gd-app small,.gd-app .kicker{font:750 11px/1.45 "Manrope Variable",sans-serif;letter-spacing:.04em;color:var(--soft)}
+.gd-app button:disabled{cursor:default;opacity:.44}
+.gd-app :is(button,a,select):focus-visible{outline:3px solid var(--gd-focus);outline-offset:2px}
+.gd-app button,.gd-app select,.gd-app a{transition:background-color .17s,box-shadow .17s,transform .17s}
+.gd-app button:active:enabled{transform:translateY(1px)}
+.gd-top button{color:inherit}
+.gd-ask kbd{margin-left:auto;font:650 11px inherit;border-radius:6px;border:1px solid var(--line);padding:2px 5px}
+.gd-ask svg{width:16px;height:16px}
+[data-theme=dark] .lucide-moon,[data-theme=light] .lucide-sun{display:none}
+main.gd-stage{max-width:none;margin:0;padding:0}
+#workspace{height:clamp(590px,calc(100svh - 162px),1050px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-radius:inherit;padding:24px clamp(30px,3.1vw,48px) 44px}
+.gd-app footer{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:white;text-shadow:0 1px 4px #261c17;margin:14px 0}
+.gd-app footer a{background:none;border:0;padding:0;font-size:inherit}
+.gd-app footer a:hover{text-decoration:underline}
+.gd-dock{flex-wrap:nowrap}
+.gd-dock button{display:flex;gap:7px;align-items:center;justify-content:center;padding:0 16px;min-width:43px;height:43px;background:none;border:none;border-radius:99px;color:var(--ink);font-size:12px;font-weight:780;white-space:nowrap}
+.gd-dock-side button{padding:0}
+.gd-dock svg{height:17px;width:17px;stroke-width:1.9}
+.gd-dock button:hover{background:var(--gd-inner)}
+.gd-dock button[aria-current]{color:var(--gd-pick-ink);background:var(--gd-pick);box-shadow:0 2px 8px rgb(var(--gd-dark-shadow)/15%)}
+.gd-dock-side{top:130px}
+.gd-dock-bottom{bottom:-25px}
+#easy,#faultLab,#bench,#desk{--teal:var(--gd-teal);--edge:var(--line);--ocean:var(--mint);--rust:var(--red);--char:var(--ink);--paper:var(--gd-surface);max-width:none;color:var(--ink);background:transparent;padding:0;color-scheme:inherit}
+#easy p,#faultLab p,#faultLab small,#easy small,.gd-app label,.gd-app p{color:var(--soft)}
+#easy h1,#faultLab h1,#bench h1{font:780 clamp(30px,3vw,47px)/1.1 "Manrope Variable",sans-serif;letter-spacing:-.055em;margin:3px auto 0 0}
+#easy .intro small,.kicker,#bench>small{display:none}
+#easy .intro p,#faultLab>p{font-size:13px;margin:6px 0 0}
+#easy .intro{gap:10px;flex-wrap:wrap}
+.gd-app h2,#easy h2,#faultLab label{font-size:16px;font-weight:800;letter-spacing:-.025em}
+#easy h2 svg,#easy button svg{width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+#easy .paper{display:grid;grid-template-columns:1fr 1.05fr;overflow:visible;gap:13px;background:none;border:0;margin:13px 0}
+#easy #sheet,#easy .report,#easy .try,#owners,.gd-app article,#challengePanel,.experiment>aside,.race,.sweep,#cards>div,.gd-app .question,.gd-app .touring #stage{
+  color:var(--ink);min-width:0;background:var(--panel);border:1px solid var(--gd-rim);border-radius:20px;
+  box-shadow:var(--shadow);padding:18px 20px
+}
+#easy #sheet,#easy .report{padding:16px 19px}
+#snapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+#snapshot .gd-metric{padding:12px 16px;min-block-size:103px}
+#snapshot .gd-metric-value{font-size:clamp(23px,2.1vw,33px);overflow-wrap:anywhere}
+#snapshot .gd-metric-head{font-size:12px}
+#snapshot .gd-metric:first-child,#cards>div:first-child{background:radial-gradient(ellipse at 5% -20%,#3a9381,transparent 68%),linear-gradient(145deg,#1e7461,#08443a);color:white;--soft:#d7f3e9;--mint:#fff}
+#easy .gd-metric:first-child .gd-metric-caption{color:#ddf3e7}
+#workspace :is(button,select,a),#finder button,#guidePanel button{font-family:inherit;background:var(--gd-inner);color:var(--ink);font-size:12px;font-weight:750;border:1px solid var(--gd-rim);box-shadow:inset 0 1px 0 var(--gd-gloss);border-radius:30px;min-height:35px;padding:7px 13px;text-decoration:none}
+#workspace :is(button:enabled,a,select):hover,#matches button:enabled:hover{background:var(--gd-raised)}
+#workspace :is(#advanced,#calculate,#tour,#go,#example,#proof,#endTour){background:var(--gd-primary);color:var(--gd-primary-ink);border-color:transparent}
+#workspace :is(#advanced,#calculate,#tour,#go,#example,#proof,#endTour):hover{box-shadow:0 3px 12px rgb(var(--gd-dark-shadow)/27%)}
+#workspace #calculate svg{margin:0 0 0 6px}
+#workspace :is(#cancelRun,#stop){color:var(--red)}
+#easy #restore{padding:4px 11px;min-height:29px;font-size:11px}
+#workspace :is(input:not([type=checkbox]),#request),#finder input{background:var(--gd-inner);border:1px solid var(--line);border-radius:9px;font-family:inherit;color:var(--ink)}
+#workspace input::placeholder{color:var(--soft)}
+#workspace select{color-scheme:inherit;max-width:100%}
+#workspace option{background:var(--gd-surface);color:var(--ink)}
+#easy input:not([type=checkbox]){padding:4px 7px;font-weight:650}
+#askLocal{padding-bottom:10px}
+#askLocal label,#decisionText:not(:empty){color:var(--mint);font-size:12px}
+#easy #request{padding:8px 10px}
+#easy #outcome{font:760 clamp(22px,2.05vw,32px)/1.15 "Manrope Variable",sans-serif;letter-spacing:-.045em;margin:6px 0 15px}
+#easy table,.gd-app table{margin-top:9px;font-size:13px}
+#easy th,#easy td{padding:4px 5px}
+#easy .actions{margin-top:12px}
+#easy #editNote{font-size:11px}
+#easy #people table th,#easy #people table td{text-align:left}
+#agents>div{padding:9px 0;gap:8px;border-color:var(--line);grid-template-columns:100px 1fr}
+#agents strong{display:flex;align-items:center;gap:7px}
+#agents strong:before{content:'';display:inline-block;border-radius:50%;width:8px;height:8px;background:currentColor}
+#agents>div:nth-child(2) strong{color:var(--gd-ochre)}
+#agents>div:nth-child(3) strong{color:var(--ink)}
+#verdict:not(:empty),.gd-app .note,#workPlan,#path,#status,.stats div{border-radius:12px;background:var(--gd-inner);color:var(--ink)}
+#easy #verdict{font-size:12px}
+#easy #download{font-size:12px}
+#storeChart{padding-top:10px;border-top:1px solid var(--line);margin-top:6px}
+.chartKey,.chartRow>span{font-size:11px;color:var(--soft)}
+.chartKey:before,.chartKey i{display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:var(--gd-graph-ink);margin:0 4px}
+.chartKey i{background:var(--mint)}
+.chartRow{display:grid;grid-template-columns:61px 1fr minmax(67px,auto);gap:8px;align-items:center;margin-top:7px}
+.chartRow b{color:inherit;font-size:12px}
+.chartRow span{text-align:right}
+.track{position:relative;height:9px;background:var(--gd-track);border-radius:4px;margin:4px 0}
+.track i{position:absolute;height:100%;background:var(--gd-graph-ink);border-radius:inherit}
+.track+.track i{background:var(--mint)}
+#easy .try{padding:14px 19px}
+#easy .try p{margin:2px 0 0;font-size:12px}
+#owners{margin:13px 0 0;padding:10px 19px}
+#easy summary,summary{color:var(--ink);font-weight:740;margin:4px 0}
+#workspace .map{padding:0}
+#network{background:radial-gradient(var(--line) 1px,transparent 1px);background-size:20px 20px}
+.node text{stroke:var(--gd-surface)}
+#workspace .grid article{margin-bottom:0}
+#workspace .grid{margin-bottom:14px}
+#workspace .launch{color:var(--ink)}
+#workspace .heading h1{font-size:clamp(22px,2vw,33px)}
+#faultLab .experiment,.sweep{gap:14px;border:0;padding:0;margin:18px 0;align-items:stretch}
+#faultLab .sweep{padding:18px;align-items:center}
+.experiment{grid-template-columns:minmax(215px,.8fr) 2.3fr}
+#workspace #wire button{border-radius:11px;margin-bottom:6px}
+#workspace .ticket{border-radius:13px;border:1px solid var(--gd-rim);font-size:12px}
+#workspace #wire .broken,.ticket.fail,#workspace .strip .miss{background:color-mix(in srgb,var(--red) 13%,var(--gd-card));color:var(--red)}
+.ticket.pass,#workspace .strip button{background:color-mix(in srgb,var(--mint) 13%,var(--gd-card));color:var(--mint)}
+#tracks h2,#rates strong{font:770 clamp(20px,1.9vw,30px)/1.18 "Manrope Variable",sans-serif;letter-spacing:-.045em}
+#rates strong{font-size:18px}
+#tracks section,#rates div,#challengeRows span,#challengeRows>div:last-child{border-color:var(--line)}
+#workspace #matrix button{min-height:0;padding:0;border:0;border-radius:5px;color:var(--ink);background:var(--gd-inner);font-size:12px}
+#workspace #matrix button.gain{background:#09644f;color:#fff}
+#workspace #matrix button.loss{background:#a43c27;color:white}
+#workspace #matrix button.neither{background:var(--gd-track)}
+#workspace #matrix button[aria-pressed=true],#workspace #matrix button:hover{outline:2px solid var(--ink);outline-offset:0}
+#challengeRows span:not(:first-child){border-radius:7px;background:linear-gradient(to right,var(--gd-inner) var(--fill),transparent var(--fill))}
+#challengeRows span:nth-child(3){background:linear-gradient(to right,color-mix(in srgb,var(--mint) 25%,transparent) var(--fill),transparent var(--fill))}
+#cards>div{padding:15px 20px}
+#cards strong{letter-spacing:-.04em;font-weight:790}
+.study,.gd-app .grid,#cards{gap:13px}
+#bench .pair small{letter-spacing:0}
+.barrow div{height:11px;background:var(--gd-track)}
+.barrow i{background:var(--gd-graph-ink)}
+#workspace .strip button{padding:6px 0;min-width:0;border-radius:8px}
+#workspace .study>article{margin-bottom:14px}
+#workspace #labError:empty{display:none}
+.gd-app dialog{background:var(--gd-surface);color:var(--ink);border-radius:22px;border:1px solid var(--gd-rim);width:min(450px,93vw);padding:22px;box-shadow:var(--shadow)}
+dialog::backdrop{background:#24160960;backdrop-filter:blur(5px)}
+dialog .row{justify-content:space-between}
+#workspace p,#guidePanel p{line-height:1.55}
+#guidePanel p{margin-top:15px}
+dialog button svg{width:16px;height:16px;vertical-align:middle}
+#finder input{width:100%;padding:11px;margin:14px 0}
+#matches{display:grid;gap:5px}
+#matches button{text-align:left}
+@media(max-width:1060px){
+  .gd-surround{inline-size:calc(100% - 74px)}
+  #workspace{padding:20px 30px 42px}
+  .gd-top{grid-template-columns:1fr 1.2fr 1fr}
+  .gd-ask kbd{display:none}
+  #easy .paper,.experiment,.sweep{grid-template-columns:minmax(0,1fr)}
+  #snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #workspace .study{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .gd-surround{inline-size:calc(100% - 22px);padding:11px 0 calc(80px + env(safe-area-inset-bottom))}
+  .gd-top{grid-template-columns:1fr auto auto;gap:5px;padding:6px 8px;min-block-size:52px}
+  .gd-top-actions{gap:3px}
+  .gd-top button{padding:0;min-inline-size:34px;min-block-size:34px}
+  .gd-top .gd-ask{justify-content:center}
+  .gd-prompt,.gd-ask svg,.gd-brand small,.gd-dock-side{display:none}
+  .gd-brand{gap:6px}
+  .gd-brand strong{font-size:10px}
+  .gd-logo{inline-size:26px;block-size:26px}
+  .gd-dock-bottom{position:fixed;inset:auto 10px calc(9px + env(safe-area-inset-bottom));translate:none;justify-content:space-around}
+  .gd-dock-bottom button{flex:1;flex-direction:column;font-size:10px;gap:2px;padding:2px 4px}
+  main.gd-stage{border-radius:24px}
+  #workspace{height:auto;overflow:visible;padding:16px 11px}
+  #workspace #sheet,#workspace .report,#workspace article,#workspace #challengePanel,.experiment>aside,.race,#faultLab .sweep{padding:12px}
+  #easy h1,#bench h1,#faultLab h1{font-size:29px}
+  #snapshot,#cards{gap:7px}
+  #snapshot .gd-metric,#cards>div{padding:10px;min-block-size:91px}
+  #snapshot .gd-metric-head{font-size:11px}
+  .gd-metric-icon{height:21px;width:21px}
+  #easy th,#easy td{padding:5px 2px}
+  #easy table{font-size:12px}
+  #easy input:not([type=checkbox]){padding:5px 2px}
+  #easy:has(#calculate:disabled) .actions{background:var(--gd-surface);border-radius:14px;position:sticky;bottom:76px}
+  #agents>div{grid-template-columns:83px 1fr}
+  #easy .try{padding:12px;gap:5px}
+  #workspace .try button{font-size:11px;padding:6px 7px}
+  #cards{grid-template-columns:minmax(0,1fr)}
+  #tracks h2{font-size:21px}
+  #workspace #matrix button{font-size:10px;min-width:0}
+  .gd-app footer{font-size:9px;flex-wrap:wrap}
+  #workspace .title a{margin-left:0}
+  #workspace .controls{align-items:stretch}
+  #workspace .zoom button{padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){.gd-app *{transition:none!important;animation:none!important}}
+#mobileStop{display:none}
+@media(max-width:1060px){
+  #mobileStop:not([hidden]){display:block;position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:18px;z-index:6;background:#982c21;color:white;border:1px solid #ffeade;border-radius:30px;box-shadow:0 4px 18px #30120837;font-weight:800;padding:10px 18px}
+  #easy:has(#calculate:disabled) .actions{position:static;background:none;padding:0}
+}
+@media(max-width:760px){
+  .gd-app .gd-brand small{display:none}
+  .gd-app .gd-stage{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .gd-app .gd-background{filter:blur(14px) sepia(.22) saturate(.78) brightness(.86);transform:scale(1.12)}
+  .gd-app[data-theme=dark] .gd-background{filter:blur(14px) sepia(.15) saturate(.75) brightness(.61)}
+}
+@media(min-width:761px) and (max-height:830px){
+  .gd-surround{padding-top:10px}
+  #workspace{height:calc(100svh - 133px);padding-top:16px}
+  #snapshot{margin-top:10px}
+  #snapshot .gd-metric{min-height:0;min-block-size:0;padding-block:7px}
+  #snapshot .gd-metric-value{font-size:25px}
+  #easy h1,#faultLab h1,#bench h1{font-size:32px}
+  #easy #sheet,#easy .report{padding-block:10px}
+  #easy th,#easy td{padding-block:3px}
+  .gd-app footer{margin:9px 0}
+}
