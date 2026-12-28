@@ -169,9 +169,14 @@
 <label for="csvQuestion">Your question</label>
 <div class="csvEntry"><input id="csvQuestion" autocomplete="off" maxlength="300" required placeholder="Ask about a column…"><button id="csvSubmit">Ask &amp; verify</button></div>
 <div id="csvIdeas"></div>
+<div class="csvTests"><strong>Test this question</strong>
+<button type="button" data-csv-case="impersonation">Impersonation</button>
+<button type="button" data-csv-case="fake-reviews">Fake reviews</button>
+<button type="button" data-csv-case="bad-work">Bad work</button></div>
 <div class="row"><small>Use column names. Filter with “where Column = value”.</small><label id="csvToggle"><input type="checkbox" id="csvModel"> Use local Qwen</label></div>
 </form>
 <div class="row"><div id="csvStatus" role="status"></div><button id="csvStop" hidden>Stop</button></div>
+<div id="csvRoute" aria-live="polite"></div>
 <div id="csvAnswer"></div>
 <details id="csvPreview" hidden><summary>Preview first five rows</summary><div class="csvScroll"></div></details>
 </dialog>

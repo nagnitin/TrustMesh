@@ -28,16 +28,19 @@ class Registry:
     profiles: dict[str, Profile]
     receipts: dict[str, Receipt] = field(default_factory=dict)
 
+    analysis_skill: str = SKILL
+
     def history(self, name, skill):
         return [r.passed for r in self.receipts.values()
                 if r.worker == name and r.skill == skill]
 
-    def score(self, name, skill=SKILL):
-        h = self.history(name, skill)
+    def score(self, name, skill=None):
+        h = self.history(name, skill or self.analysis_skill)
         return (sum(h) + 1) / (len(h) + 2)
 
-    def discover(self, social=True, floor=1, blocked=(), skill=SKILL):
-        permission = "analyze" if skill == SKILL else "verify"
+    def discover(self, social=True, floor=1, blocked=(), skill=None):
+        skill = skill or self.analysis_skill
+        permission = "analyze" if skill == self.analysis_skill else "verify"
         edges = {}
         for key, r in self.receipts.items():
             if r.passed and (r.skill == skill or r.issuer == "Atlas" and r.skill == "refer"):

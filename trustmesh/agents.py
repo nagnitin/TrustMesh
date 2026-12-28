@@ -1,7 +1,6 @@
 """Transparent agent policies. Learning consumes audited outcomes only."""
 from copy import copy
 from dataclasses import replace
-from .circles import SKILL
 from .sales import audit
 from .plan import build
 from .intent import Task
@@ -14,7 +13,7 @@ def context(rows):
 def estimate(registry, name, segment):
     """Beta posterior mean with two pseudo-observations from calibration."""
     receipts = [r for r in registry.receipts.values()
-                if r.worker == name and r.skill == SKILL]
+                if r.worker == name and r.skill == registry.analysis_skill]
     baseline = [r.passed for r in receipts if not r.segment]
     history = [r.passed for r in receipts if r.segment == segment]
     prior = (sum(baseline) + 1) / (len(baseline) + 2)
@@ -72,7 +71,7 @@ class Planner:
         global_choice.social = False
         alternatives = {}
         for name, profile in self.reg.profiles.items():
-            if profile.skill in (SKILL, "refer"):
+            if profile.skill in (self.reg.analysis_skill, "refer"):
                 alternatives[name] = self.rank(floor, blocked, name)["winner"]
         return dict(selected=selected, global_policy=global_choice.rank(1, blocked),
                     without=alternatives, segment=self.segment, adaptive=self.adaptive,

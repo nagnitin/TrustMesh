@@ -6,6 +6,7 @@ from trustmesh.local import startup, decide, NAME, TASKS
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from hashlib import sha256
 from urllib.parse import urlsplit, unquote
 from trustmesh.dataset import CSVJob, LIMIT
 from trustmesh.outages import compare_routes, FAULTS, LAYOUTS
@@ -93,6 +94,14 @@ class Handler(BaseHTTPRequestHandler):
         if len(token) != 32 or any(c not in "0123456789abcdef" for c in token):
             return self.send_error(400)
         current, job = self.server.csv_job
+        session, digest, registry = self.server.csv_session
+        if self.path == "/csv/close":
+            if session == token:
+                self.server.csv_session = (None, None, None)
+                if job:
+                    job.stop()
+                    self.server.csv_job = (None, None)
+            return self.reply(b'{"closed":true}')
         if self.path == "/csv":
             try:
                 size = int(self.headers.get("Content-Length", 0))
@@ -107,25 +116,36 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get("X-Model") == "yes" and not model:
                 return self.send_error(409)
             payload = self.rfile.read(size)
+            scenario = self.headers.get("X-Scenario", "normal")
+            fingerprint = sha256(payload).digest()
+            if question is None:
+                registry = None
+                self.server.csv_session = (token, fingerprint, None)
+            elif (not registry or session != self.headers.get("X-CSV-Session")
+                  or digest != fingerprint):
+                return self.reply(b'{"error":"This file session changed. Please reopen the CSV."}')
             if job:
-                job.cancel.set()
-            self.server.csv_job = (token, CSVJob(payload, question, model))
+                job.stop()
+            self.server.csv_job = (token, CSVJob(payload, question, model, scenario, registry))
             return self.reply(b'{"pending":true}')
         if not job or token != current:
             return self.send_error(409)
         if self.path == "/csv/cancel":
-            job.cancel.set()
+            job.stop()
             self.server.csv_job = (None, None)
             return self.reply(b'{"cancelled":true}')
         if job.result is None:
-            return self.reply(b'{"pending":true}')
+            job.advance.set()
+            return self.reply(json.dumps(dict(pending=True, progress=job.progress)).encode())
+        if job.registry:
+            self.server.csv_session = (session, digest, job.registry)
         self.server.csv_job = (None, None)
         return self.reply(json.dumps(job.result).encode())
 
     def do_POST(self):
         if self.headers.get("X-TrustMesh") != "local":
             return self.send_error(403)
-        if self.path in ("/csv", "/csv/status", "/csv/cancel"):
+        if self.path in ("/csv", "/csv/status", "/csv/cancel", "/csv/close"):
             return self.csv_request()
         parts = self.path.split("/")
         if len(parts) == 4 and parts[1] == "trial":
@@ -220,6 +240,7 @@ class Handler(BaseHTTPRequestHandler):
 def server(port=8768, model=None):
     httpd = HTTPServer(("127.0.0.1", port), Handler)
     httpd.model, httpd.job = model, None
+    httpd.csv_session = (None, None, None)
     httpd.csv_job = (None, None)
     httpd.run = Run()
     return httpd

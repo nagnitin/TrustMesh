@@ -26,13 +26,28 @@ const assert=require('node:assert/strict');
    assert.match(result,/Gentoo\s+≈ 5076\.016/);
    assert.match(result,/344 rows matched · 2 missing/);
    assert.match(result,/Qwen suggested average/);
+   const checkAttack=async (scenario,expected)=>{
+     await p.click('[data-csv-case="'+scenario+'"]');
+     await p.waitForSelector('#csvAnswer button');
+     const text=await p.innerText('#csvRoute');
+     console.log(scenario,text);
+     assert.match(text,expected);
+     assert.match(await p.innerText('#csvAnswer'),/Gentoo\s+≈ 5076\.016/);
+   };
+   await checkAttack('impersonation',/Signature rejected/);
+   await checkAttack('fake-reviews',/2 reviews blocked/);
+   await checkAttack('bad-work',/Atlas → Iris → Orion → Sentinel/);
+   assert.match(await p.innerText('#csvRoute'),/Recovered on retry/);
    if(process.env.CAPTURE_CSV)await p.screenshot({path:process.env.CAPTURE_CSV});
+   await ask('What is the average body mass g by species?');
+   assert.match(await p.innerText('#csvRoute'),/Atlas → Orion → Sentinel/);
    await p.click('#csvModel');
   }
   await load('Region,Revenue\nA,1.50\nB,2.75\nA,4.50\n<img src=x>,0\n');
   await p.waitForFunction(()=>document.querySelector('#csvInfo').textContent.includes('4 rows'));
   assert.equal(await p.locator('#csvPreview img').count(),0);
   assert.match(await ask('Sum Revenue where Region = A'),/6\n/);
+  assert.match(await p.innerText('#csvRoute'),/Nova 90\.9%/);
   const download=p.waitForEvent('download');
   await p.click('#csvAnswer button');
   assert.equal((await download).suggestedFilename(),'trustmesh-answer.json');

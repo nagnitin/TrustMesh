@@ -14,7 +14,7 @@ TrustMesh grew out of this question for **Dumroo Hackathon · Problem 2, Build a
 
 ## Ask your own CSV
 
-[Run TrustMesh locally](#run-the-project), open **Network → Upload CSV** and drop in a table. No column mapping is required. Check the first five rows, then click a suggested question or type your own. **Ask & verify** shows the interpreted calculation, how many values it used and any missing values it skipped. **Save answer** downloads JSON. Closing the panel clears the file selection and results.
+[Run TrustMesh locally](#run-the-project), open **Network → Upload CSV** and drop in a table. No column mapping is required. Check the first five rows, then click a suggested question or type your own. **Ask & verify** shows the interpreted calculation, how many values it used and any missing values it skipped. **Save answer & agent trace** downloads the verified result and the network decisions as JSON. Closing the panel clears the file selection and results.
 
 Try [the Palmer Penguins CSV from seaborn-data](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv). It has 344 observations. Ask *Which species has the highest average body mass?* TrustMesh matches `body_mass_g`, skips two missing measurements and compares three groups.
 
@@ -32,7 +32,19 @@ Try [the Palmer Penguins CSV from seaborn-data](https://raw.githubusercontent.co
 - **Files.** UTF-8 with comma, semicolon or tab separators, unique headers, up to 5 MiB, 50,000 rows, 100 columns and one million cells. Grouped answers allow up to 1,000 categories. Blank fields, NA, N/A, NULL and NaN are missing. Use a decimal point and one unit per column. Currency symbols are stripped without conversion. Values exceeding exact arithmetic limits are rejected.
 - **Privacy.** The browser sends the file to the loopback Python process for each question. The app uses an in-memory database and does not save the file to the repo or add it to the ledger trace. Keep exported answers private when they contain sensitive labels. Stop discards a pending answer. An in-flight model call can still finish locally.
 
-The CSV workspace is separate from the six-row agent experiment. It checks new data without modifying reputation, replaying attacks or changing evaluation scores. The standalone HTML and the recorded walkthrough predate CSV support.
+### Test the agent network on your file
+
+Ask a question, then press any button under **Test this question**. Each button runs the current question on the same uploaded rows. The attacks are controlled fault injections. The agent choices, signatures, calculations and verdicts are computed during the run.
+
+| Test | What to look for |
+|---|---|
+| Impersonation | Echo signs with its own key while claiming the selected analyst's assignment. The signature fails. Only the legitimate analyst can earn trust. |
+| Fake reviews | Two accounts praise Luna without an assignment. Both messages are refused and create no receipts. |
+| Bad work | The selected analyst inflates the first group’s answer by one. Sentinel checks the original rows in SQLite. Atlas excludes the failed owner and gives another analyst one retry. If neither passes, the answer is withheld. |
+
+**Try a recovery.** On a fresh penguins upload, ask *What is the average body mass g by species?* Run Impersonation, Fake reviews and Bad work in that order. In the browser test, Nova's score fell from 92.9% to 86.7% after the bad submission. Atlas followed a referral through Iris to Orion. The verified retry raised Orion from 83.3% to 85.7%. Asking the same question again selected Orion first. Open **Why these agents?** to see how prior relationships and the estimate for this operation influenced the decision.
+
+[CSVRun](trustmesh/dataset.py) uses the [shared network runtime](trustmesh/runtime.py) for discovery, signed assignments, audit receipts and recovery. CSV analysts have their own skill and decimal tool. Each upload starts with seeded relationships. Completed tests affect subsequent choices on that file. When all analysts are direct partners, recovery can use another direct partner while still excluding the failed owner. Stop discards pending trust changes. Closing the panel or replacing the file resets this history. The sample ledger and saved studies keep separate histories. The standalone HTML and recorded walkthrough predate CSV support.
 
 ## Try a live run
 

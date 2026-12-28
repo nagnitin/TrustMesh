@@ -4,6 +4,14 @@ import io
 import re
 import sqlite3
 import threading
+from dataclasses import dataclass, replace
+from hashlib import sha256
+from secrets import token_hex
+
+from .agents import Planner
+from .circles import fixture, SKILL
+from .plan import Plan
+from .runtime import Run, TERMINAL, encode
 import time
 from collections import defaultdict
 from decimal import Decimal
@@ -176,10 +184,7 @@ def verify(rows, op, scale, metric, group, condition):
         db.close()
 
 
-def analyze(names, rows, question, model=None, cancelled=lambda: False):
-    op, metric, group, condition, inference, descending = plan(names, question, model)
-    if cancelled():
-        raise InterruptedError
+def aggregate(rows, op, metric, group, condition):
     buckets = defaultdict(list)
     magnitude = Decimal(0)
     skipped = selected = 0
@@ -207,10 +212,12 @@ def analyze(names, rows, question, model=None, cancelled=lambda: False):
         raise ValueError("Values are too large for exact verification. Reduce the scale or precision.")
     reduce = {"count": len, "average": sum, "sum": sum, "maximum": max, "minimum": min}[op]
     result = {k:(Decimal(reduce(v)),len(v)) for k,v in buckets.items()}
-    if cancelled():
-        raise InterruptedError
-    if result != verify(rows, op, scale, metric, group, condition):
-        raise ValueError("Independent verification failed. Answer withheld.")
+    return result, scale, selected, skipped
+
+
+def present(names, task, inference, result, selected, skipped):
+    op, metric, group = task.operation, task.metric, task.group
+    condition, descending = task.condition, task.descending
     if not result:
         result[""] = (Decimal(0), 0)
     def display(v, n):
@@ -226,17 +233,167 @@ def analyze(names, rows, question, model=None, cancelled=lambda: False):
                 results=[[k, display(v,n), n] for k,(v,n) in values])
 
 
-class CSVJob:
-    def __init__(self, payload, question, model):
-        self.cancel = threading.Event()
-        self.result = None
-        threading.Thread(target=self.compute, args=(payload, question, model), daemon=True).start()
+@dataclass(frozen=True)
+class CSVTask:
+    operation: str
+    metric: int | None
+    group: int | None
+    condition: tuple | None
+    descending: bool | None
 
-    def compute(self, payload, question, model):
+    @property
+    def label(self):
+        return self.operation + (" by group" if self.group is not None else "")
+
+
+def csv_registry():
+    reg = fixture()
+    reg.analysis_skill = "csv-analysis"
+    for name, profile in reg.profiles.items():
+        if profile.skill == SKILL:
+            reg.profiles[name] = replace(profile, skill=reg.analysis_skill, tools=("csv-decimal",))
+    reg.receipts = {k:replace(v, skill=reg.analysis_skill) if v.skill == SKILL else v
+                    for k,v in reg.receipts.items()}
+    return reg
+
+
+class CSVPlanner(Planner):
+    def __init__(self, reg, task):
+        self.reg, self.segment = reg, "csv:" + task.label
+        self.social = self.adaptive = True
+        self.feeds, self.avoid_feed = {}, None
+
+    def eligible(self, reg, social, floor, blocked):
+        decision = super().eligible(reg, social, floor, blocked)
+        if floor > 1 and not decision["winner"]:
+            # Repeated recoveries can promote every analyst to a direct partner.
+            # Retain the owner exclusion even when no outer circle remains.
+            decision = super().eligible(reg, social, 1, blocked)
+            decision["fallback"] = "No outer circle left. Keep the owner exclusion."
+        return decision
+
+    def decompose(self, task, rows, errors=()):
+        reason = ("Recompute from the original file with another owner." if errors else
+                  "Choose a CSV analyst with verified work and an independent auditor.")
+        self.plan = Plan("csv-decimal", task.label, ("SQLite aggregate", "group counts"), reason)
+        return self.plan
+
+
+def packet_values(values):
+    # Keep the exact numerator and denominator, including for averages.
+    return {key:[str(value.normalize()), n] for key,(value,n) in values.items()}
+
+
+class CSVRun(Run):
+    """The same signed assignment and receipt protocol, with CSV-specific tools."""
+    def __init__(self, names, rows, question, model=None, scenario="normal", registry=None, retries=1):
+        if scenario not in ("normal", "bad-work", "impersonation", "fake-reviews") or retries not in (0, 1):
+            raise ValueError("Unsupported CSV scenario.")
+        op, metric, group, condition, self.inference, descending = plan(names, question, model)
+        self.task = CSVTask(op, metric, group, condition, descending)
+        self.id, self.scenario = token_hex(12), scenario
+        self.rows, self.names = rows, names
+        self.digest = sha256(encode([names, rows])).hexdigest()
+        self.reg = csv_registry()
+        if registry is not None:
+            # Stage receipts until the operator collects a completed run.
+            self.reg.receipts = registry.receipts.copy()
+        self.planner = CSVPlanner(self.reg, self.task)
+        self.plan = self.planner.decompose(self.task, rows)
+        self.policy = "owner"
+        self.begin(True, retries, ())
+
+    def propose(self):
+        t = self.task
+        values, self.scale, self.selected, self.skipped = aggregate(
+            self.rows, t.operation, t.metric, t.group, t.condition)
+        if self.scenario == "bad-work" and self.attempt == 1:
+            key = next(iter(values), "")
+            value, n = values.get(key, (Decimal(0), 0))
+            # Corrupt the signed worker submission only. Never change the source.
+            values[key] = (value + (n if t.operation == "average" else 1), n)
+            self.log("Inflated first aggregate", actor=self.worker, change=1, group=key,
+                     submitted=str(values[key][0] / (n if t.operation == "average" else 1)))
+        return {"values":packet_values(values)}, self.plan.source
+
+    def summary(self, answer):
+        return dict(groups=len(answer["values"]))
+
+    def inspect(self, answer, tier):
+        t = self.task
+        truth = verify(self.rows, t.operation, self.scale, t.metric, t.group, t.condition)
+        mismatch = packet_values(truth) != answer["values"]
+        return (truth, ["aggregate or count"] if mismatch else [],
+                "SQLite rejected the submitted groups or counts." if mismatch else
+                "SQLite confirmed the aggregate and count for every group.")
+
+    def audit_details(self, truth):
+        return dict(verified_groups=len(truth))
+
+    def response(self):
+        if self.state not in TERMINAL:
+            raise ValueError("CSV analysis is unfinished.")
+        trace = self.trace()
+        trace.pop("output")
+        trace["scores"] = {n:self.reg.score(n) for n,p in self.reg.profiles.items()
+                           if p.skill == self.reg.analysis_skill}
+        if self.state != "ACCEPTED":
+            return dict(network=trace, error="Independent verification failed. Answer withheld.")
+        checked = {k:(Decimal(v),n) for k,(v,n) in self.output["values"].items()}
+        return dict(network=trace, **present(self.names, self.task, self.inference, checked,
+                                            self.selected, self.skipped))
+
+
+def analyze(names, rows, question, model=None, cancelled=lambda: False):
+    run = CSVRun(names, rows, question, model)
+    while run.state not in TERMINAL:
+        if cancelled():
+            raise InterruptedError
+        run.step()
+    result = run.response()
+    if "error" in result:
+        raise ValueError(result["error"])
+    return result
+
+
+class CSVJob:
+    def __init__(self, payload, question, model, scenario, registry):
+        self.cancel, self.advance = threading.Event(), threading.Event()
+        self.result = self.registry = None
+        self.progress = "Reading the file" if question is None else "Atlas is interpreting the question"
+        threading.Thread(target=self.compute, args=(payload, question, model, scenario, registry),
+                         daemon=True).start()
+
+    def stop(self):
+        self.cancel.set()
+        self.advance.set()
+
+    def compute(self, payload, question, model, scenario, registry):
         try:
             names, rows = read_csv(payload)
-            result = (preview(names, rows) if question is None else
-                      analyze(names, rows, question, model, self.cancel.is_set))
+            if question is None:
+                result = preview(names, rows)
+                self.registry = csv_registry()
+            else:
+                run = CSVRun(names, rows, question, model, scenario, registry)
+                while run.state not in TERMINAL:
+                    if self.cancel.is_set():
+                        return
+                    if run.state == "DISCOVER":
+                        self.progress = ("Atlas is finding a replacement" if run.attempt else
+                                         "Atlas is choosing a CSV analyst")
+                    elif run.state == "WORK":
+                        self.progress = f"{run.worker} is calculating from the file"
+                    else:
+                        self.progress = f"{run.auditor} is checking {run.worker} with SQLite"
+                    self.advance.clear()
+                    if not self.advance.wait(30):
+                        raise ValueError("Run expired. Ask again to restart.")
+                    if self.cancel.is_set():
+                        return
+                    run.step()
+                result = run.response()
+                self.registry = run.reg
         except ValueError as e:
             result = {"error": str(e)}
         except Exception:

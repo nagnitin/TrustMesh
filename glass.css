@@ -239,6 +239,17 @@ dialog button svg{width:16px;height:16px;vertical-align:middle}
 #csvPanel :is(th,td){padding:7px 12px;text-align:left;color:inherit;border-bottom:1px solid var(--line)}
 #csvPanel th{position:sticky;top:0;background:var(--gd-surface)}
 #csvPanel [hidden]{display:none}
+.csvTests,.csvHop{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px}
+.csvTests{padding:6px 0 12px}
+#csvPanel .csvTests button{padding:6px 10px}
+#csvRoute:not(:empty){border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+#csvRoute p{font-size:13px;margin:6px 0}
+.csvHop{margin:8px 0;justify-content:space-between;background:var(--gd-inner);border-radius:10px;padding:10px 12px;border-left:4px solid var(--gd-teal)}
+.csvHop.failed{border-color:var(--red)}
+.csvHop span{font-variant-numeric:tabular-nums;font-weight:700}
+#csvRoute summary{font-size:13px;cursor:pointer}
 #csvAnswer td:nth-child(2){font-weight:750;font-variant-numeric:tabular-nums;background:linear-gradient(to right,color-mix(in srgb,var(--gd-teal) 18%,transparent) var(--share),transparent var(--share))}
 #csvPanel #csvDrop{margin-top:14px}
+#csvPanel:has(#csvAsk:not([hidden])) #csvDrop{display:none}
+#csvInfo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #csvFile::file-selector-button{font:inherit;background:var(--gd-primary);color:var(--gd-primary-ink);border:none;border-radius:9px;padding:8px 12px;margin-right:10px;cursor:pointer}

@@ -2,7 +2,58 @@
 (()=>{
   const panel=$('csvPanel'), file=$('csvFile'), form=$('csvAsk'), field=$('csvQuestion');
   const status=$('csvStatus'), answer=$('csvAnswer'), preview=$('csvPreview'), toggle=$('csvModel');
-  let source=null, token=null;
+  let source=null, token=null, session=null;
+  const network=$('csvRoute');
+  const pct=n=>(n*100).toFixed(1)+'%';
+  function showNetwork(trace){
+    const events=trace.events;
+    const tests={
+      'bad-work':'Bad work · The first analyst added 1 to a result.',
+      'impersonation':'Impersonation · Echo signed as the selected analyst.',
+      'fake-reviews':'Fake reviews · Two accounts praised Luna without an assignment.'
+    };
+    network.append(element('strong',tests[trace.scenario]||'Agent network'));
+    const altered=events.find(e=>e.kind==='Inflated first aggregate');
+    if(altered){
+      const label=altered.group?' for '+altered.group:'';
+      const proposed=Number(altered.submitted);
+      const shown=altered.submitted.includes('.')&&altered.submitted.split('.')[1].length>5&&Math.abs(proposed)<1e10?
+        '≈ '+proposed.toFixed(4):altered.submitted;
+      network.append(element('p','First submission'+label+' · '+shown));
+    }
+    const blocked=events.filter(e=>e.test_actor);
+    if(blocked.length){
+      const target=blocked[0].target;
+      network.append(element('p',trace.scenario==='fake-reviews'?
+        blocked.length+' reviews blocked. '+target+' stayed at '+pct(blocked[0].after)+'. Reviewers earned nothing.':
+        'Signature rejected. Echo earned no trust. Only verified work counts for '+target+'.'));
+    }
+    for(const e of events.filter(e=>['Rejected','Verified'].includes(e.kind))){
+      const item=trace.decisions[e.attempt-1].selected.winner;
+      const line=element('div','');
+      line.className='csvHop '+(e.kind==='Verified'?'passed':'failed');
+      const path=item.path.length===1?['Atlas',item.name]:item.path;
+      line.append(element('b',[...path,e.actor].join(' → ')),
+        element('span',e.kind+' · '+e.worker+' '+pct(e.before)+' → '+pct(e.after)));
+      network.append(line);
+    }
+    if(trace.decisions.length>1)network.append(element('p',trace.state==='ACCEPTED'?
+      'Recovered on retry. Atlas excluded the first owner and assigned the original rows to another analyst.':
+      'Both attempts failed. No result released.'));
+    const detail=element('details','');
+    detail.append(element('summary','Why these agents?'));
+    for(const {selected} of trace.decisions){
+      if(!selected.winner)continue;
+      const pick=selected.winner;
+      if(selected.fallback)detail.append(element('p',selected.fallback));
+      detail.append(element('p',pick.name+' ranked first among '+selected.candidates.length+
+        ' eligible analysts. '+['','Prior partner','Referral','Vetted analyst','Open network'][pick.tier]+
+        ' · '+pct(pick.predicted)+' estimated success on this kind of question.'));
+    }
+    detail.append(element('p','Trust for this file · '+Object.entries(trace.scores).map(([n,s])=>n+' '+pct(s)).join(' · ')),
+      element('small','Initial history is seeded. Verified outcomes, including tests, update trust until you close or replace this file.'));
+    network.append(detail);
+  }
   function element(tag,text){
     const e=document.createElement(tag);
     e.textContent=text;
@@ -17,7 +68,7 @@
     return t;
   }
   function clear(){
-    answer.replaceChildren();
+    answer.replaceChildren();network.replaceChildren();
     status.textContent='';
   }
   function lock(on){
@@ -34,7 +85,7 @@
     clear();
   }
   function reset(){
-    cancel();source=null;field.value='';
+    cancel();if(session)post('/close',session).catch(()=>{});session=null;source=null;field.value='';
     form.hidden=preview.hidden=true;
     $('csvInfo').textContent='';
     preview.querySelector('div').replaceChildren();
@@ -42,6 +93,9 @@
   }
   function showFile(data){
     $('csvInfo').textContent=source.name+' · '+data.rows.toLocaleString()+' rows · '+data.columns.length+' columns';
+    const change=element('button','Replace CSV');
+    change.onclick=()=>{file.value='';file.click()};
+    $('csvInfo').append(change);
     preview.querySelector('div').replaceChildren(table(data.columns,data.sample));
     form.hidden=preview.hidden=false;
     preview.open=true;
@@ -76,8 +130,8 @@
     answer.append(element('p',matched+' rows matched · '+skipped+' missing values skipped · Python and SQLite agree'));
     const route=inference?'Qwen suggested '+inference.choice+' in '+inference.elapsed_ms+' ms'+
       (inference.choice!==operation?' · Explicit wording took priority':''):'Column rules';
-    answer.append(element('small',route+' · CSV analysis is separate from sample trust scores.'));
-    const save=element('button','Save answer ↓');
+    answer.append(element('small',route+' · File-specific trust history'));
+    const save=element('button','Save answer & agent trace ↓');
     save.onclick=()=>{
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([JSON.stringify({question:field.value,...data},null,2)],{type:'application/json'}));
@@ -85,14 +139,19 @@
       setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     };
     answer.append(save);
-    answer.scrollIntoView({block:'nearest'});
+    network.scrollIntoView({block:'nearest'});
   }
-  async function run(question){
+  async function run(question,scenario='normal'){
     cancel();
     const id=token=crypto.randomUUID().replaceAll('-','');
-    const extra=question===undefined?{}:{'X-Question':encodeURIComponent(question),'X-Model':toggle.checked?'yes':'no'};
+    if(question===undefined)session=id;
+    const extra=question===undefined?{}:{'X-CSV-Session':session,'X-Scenario':scenario,'X-Question':encodeURIComponent(question),'X-Model':toggle.checked?'yes':'no'};
     lock(true);
     status.textContent=question===undefined?'Reading columns…':'Interpreting and checking your answer…';
+    if(question!==undefined){
+      preview.open=false;
+      $('csvStop').scrollIntoView({block:'nearest'});
+    }
     try{
       let response=await post('',id,extra,source);
       while(token===id){
@@ -101,10 +160,12 @@
         if(token!==id)return;
         if(!data.pending){
           status.textContent=data.error||'';
+          if(data.network)showNetwork(data.network);
           if(!data.error)question===undefined?showFile(data):showAnswer(data);
           return;
         }
-        await new Promise(done=>setTimeout(done,130));
+        if(data.progress)status.textContent=data.progress+'…';
+        await new Promise(done=>setTimeout(done,question===undefined?130:270));
         if(token===id)response=await post('/status',id);
       }
     }catch{
@@ -130,5 +191,10 @@
   panel.onclose=()=>{reset();file.value=''};
   $('csvStop').onclick=()=>{cancel();status.textContent='Stopped. No answer released.'};
   field.oninput=toggle.onchange=clear;
+  for(const button of form.querySelectorAll('[data-csv-case]')){
+    button.onclick=()=>{
+      if(source&&!token&&form.reportValidity())run(field.value.trim(),button.dataset.csvCase);
+    };
+  }
   form.onsubmit=e=>{e.preventDefault();if(source&&!token)run(field.value.trim())};
 })();

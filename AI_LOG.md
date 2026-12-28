@@ -2,6 +2,10 @@
 
 I used OpenAI Codex for research, assistance with the app UI and debugging code. It also helped implement the agent workflows, write and run tests, prepare documentation and record the demo.
 
+## CSV network integration
+
+Codex helped connect uploads to the existing discovery, signature, trust and retry code. Browser tests used the public penguins file for all three attacks. Repeated failures revealed that every analyst could become a direct partner. Recovery now keeps the owner exclusion and allows another direct partner when no outer circle remains. Tests also checked cancellation and file changes.
+
 ## CSV workspace
 
 Codex assisted with the upload interface, question parsing, Python and SQLite checks, documentation and browser tests. The initial local Qwen prompt suggested a count when asked for average penguin body mass. Explicit wording preserved the correct calculation. After revising the prompt, the model selected average. Tests checked the 344-row public penguins file, missing cells, filtered totals, cancellation, malformed files and narrow screens.

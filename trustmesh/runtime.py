@@ -33,13 +33,8 @@ class Run:
         self.digest = sha256(encode(self.rows)).hexdigest()
         self.scenario = scenario
         self.reg = registry or fixture("Nova-Test" if scenario == "bad-work" else "Nova")
-        if scenario in ("fake-reviews", "impersonation"):
-            for name in ("Echo", "Echo2"):
-                self.reg.profiles[name] = Profile("Test", "review", "review")
         if scenario == "tool-gap":
             self.reg.profiles["Nova"] = replace(self.reg.profiles["Nova"], tools=("gross-ledger",))
-        if scenario == "fake-reviews":
-            self.reg.profiles["Luna"] = replace(self.reg.profiles["Luna"], owner="Test")
         self.planner = Planner(self.reg, self.rows, social, adaptive)
         self.planner.feeds = dict(feeds or {})
         self.stale_feed = stale_feed
@@ -56,6 +51,14 @@ class Run:
             self.planner.plan = self.plan
         if task.kind != "decline":
             self.planner.segment = task.kind + ":" + self.planner.segment
+        self.begin(social, retries, faults)
+
+    def begin(self, social, retries, faults):
+        if self.scenario in ("fake-reviews", "impersonation"):
+            for name in ("Echo", "Echo2"):
+                self.reg.profiles[name] = Profile("Test", "review", "review")
+        if self.scenario == "fake-reviews":
+            self.reg.profiles["Luna"] = replace(self.reg.profiles["Luna"], owner="Test")
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
         self.pinned = {n: k.public_key() for n, k in self.keys.items()}
         self.social, self.retries = social, retries
@@ -96,13 +99,13 @@ class Run:
             return
         self.auditor = verifier["name"]
         decision["auditor"] = self.auditor
-        if pick["tier"] == 4 and "weekly reconciliation" not in self.plan.checks:
+        if self.reg.analysis_skill == SKILL and pick["tier"] == 4 and "weekly reconciliation" not in self.plan.checks:
             self.plan = replace(self.plan, checks=(*self.plan.checks, "weekly reconciliation"))
             decision["plan"] = asdict(self.plan)
         self.attempt += 1
         self.assignment = dict(run=self.id, attempt=self.attempt, worker=self.worker,
                                auditor=self.auditor, nonce=token_hex(12), digest=self.digest,
-                               skill=SKILL, plan=asdict(self.plan), task=asdict(self.task), deadline=monotonic()+300)
+                               skill=self.reg.analysis_skill, plan=asdict(self.plan), task=asdict(self.task), deadline=monotonic()+300)
         if self.planner.feeds:
             self.assignment["feed"] = self.planner.feeds[self.worker]
             decision["feed"] = self.assignment["feed"]
@@ -144,15 +147,28 @@ class Run:
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
                          test_actor=actor, target=target, actor_delta=0, before=before,
                          after=self.reg.score(target), target_delta=self.reg.score(target)-before)
+        answer, tool = self.propose()
+        self.packet = self.sign(self.worker, "result", answer)
+        self.proposal = answer
+        self.log("Proposed result", tool=tool, actor=self.worker, **self.summary(answer))
+        self.state = "VERIFY"
+
+    def propose(self):
         stale = self.stale_feed is not None and self.assignment.get("feed") == self.stale_feed
         answer, tool = Analyst.solve(self.rows, self.plan, self.task,
                                      self.worker == "Nova-Test" or stale or self.worker in self.omissions)
         if self.worker in self.faults or self.scenario == "all-fail":
             answer[self.task.field] += 100
-        self.packet = self.sign(self.worker, "result", answer)
-        self.proposal = answer
-        self.log("Proposed result", tool=tool, actor=self.worker, store=answer["store"], amount=answer[self.task.field])
-        self.state = "VERIFY"
+        return answer, tool
+
+    def summary(self, answer):
+        return dict(store=answer["store"], amount=answer[self.task.field])
+
+    def inspect(self, answer, tier):
+        return Auditor.inspect(self.rows, answer, tier, self.task, "weekly reconciliation" in self.plan.checks)
+
+    def audit_details(self, truth):
+        return dict(expected_amount=truth[self.task.field])
 
     def verify(self):
         start = perf_counter_ns()
@@ -162,8 +178,7 @@ class Run:
             return
         answer = self.packet[0]["payload"]
         tier = self.decisions[-1]["selected"]["winner"]["tier"]
-        truth, differences, diagnosis = Auditor.inspect(
-            self.rows, answer, tier, self.task, "weekly reconciliation" in self.plan.checks)
+        truth, differences, diagnosis = self.inspect(answer, tier)
         verdict = self.sign(self.auditor, "verdict", dict(
             result_digest=sha256(encode(answer)).hexdigest(), mismatches=differences, diagnosis=diagnosis))
         if not self.authorized(self.auditor, "verdict", verdict):
@@ -172,10 +187,10 @@ class Run:
             return
         key = self.assignment["nonce"]
         before = self.reg.score(self.worker)
-        self.reg.receipts[key] = Receipt("Atlas", self.worker, SKILL, not differences, self.planner.segment)
+        self.reg.receipts[key] = Receipt("Atlas", self.worker, self.reg.analysis_skill, not differences, self.planner.segment)
         self.log("Rejected" if differences else "Verified", actor=self.auditor,
                  worker=self.worker, mismatches=differences, diagnosis=diagnosis,
-                 posterior=estimate(self.reg, self.worker, self.planner.segment), expected_amount=truth[self.task.field],
+                 posterior=estimate(self.reg, self.worker, self.planner.segment), **self.audit_details(truth),
                  before=before, after=self.reg.score(self.worker),
                  audit_us=(perf_counter_ns()-start)//1000)
         self.assignment = None
