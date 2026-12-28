@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/foundation.css">
 <link rel="stylesheet" href="/glass.css">
 <script defer src="/glass.js"></script>
+<script defer src="/dataset.js"></script>
 <script defer src="/outages.js"></script>
 </head>
 <body class="gd-app" data-theme="light">
@@ -60,8 +61,9 @@
 <div id="easy">
 <div class="intro"><div><small>Two-week sales report</small>
 <h1>Which store lost the most sales?</h1>
-<p>Run the sample or change any amount below. The agents compare sales after refunds.</p></div>
-<button id="advanced"><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg> Explore network</button></div>
+<p>Upload your own table or try the editable sales sample below.</p></div>
+<div class="row csvActions"><button id="openCSV">↑ Upload CSV</button>
+<button id="advanced"><svg aria-hidden="true" class="lucide lucide-network" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg> Explore network</button></div></div>
 <div id="snapshot"><div class="gd-metric"><div class="gd-metric-head">Week 1 net sales<span class="gd-metric-icon"><svg aria-hidden="true" class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span></div><strong class="gd-metric-value">—</strong><span class="gd-metric-caption">After refunds</span></div><div class="gd-metric"><div class="gd-metric-head">Week 2 net sales<span class="gd-metric-icon"><svg aria-hidden="true" class="lucide lucide-shopping-bag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /> </svg></span></div><strong class="gd-metric-value">—</strong><span class="gd-metric-caption">After refunds</span></div><div class="gd-metric"><div class="gd-metric-head">Net change<span class="gd-metric-icon"><svg aria-hidden="true" class="lucide lucide-activity" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></span></div><strong class="gd-metric-value">—</strong><span class="gd-metric-caption">Week 2 less week 1</span></div><div class="gd-metric"><div class="gd-metric-head">Refunds<span class="gd-metric-icon"><svg aria-hidden="true" class="lucide lucide-receipt" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg></span></div><strong class="gd-metric-value">—</strong><span class="gd-metric-caption">Both weeks combined</span></div></div>
 <div class="paper">
 <form id="sheet">
@@ -156,11 +158,28 @@
 <footer><span>Editable sample data · Runs on this computer</span><a href="https://unsplash.com/photos/e0oJLc5FYsg" target="_blank" rel="noreferrer">Photo by GoodLifeConstruction ↗</a></footer>
 </div>
 <button id="mobileStop" hidden>Stop run</button>
+<dialog id="csvPanel" aria-labelledby="csvTitle">
+<div class="row"><h2 id="csvTitle">Ask your CSV</h2><button class="dismiss" aria-label="Close and clear file">Close ✕</button></div>
+<p>Processed on this computer. Use a file you have permission to analyze. Closing clears the workspace.</p>
+<label id="csvDrop">Choose a CSV or drop it here
+<input id="csvFile" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values">
+<small>UTF-8 · headers required · up to 5 MB and 50,000 rows</small></label>
+<div id="csvInfo"></div>
+<form id="csvAsk" hidden>
+<label for="csvQuestion">Your question</label>
+<div class="csvEntry"><input id="csvQuestion" autocomplete="off" maxlength="300" required placeholder="Ask about a column…"><button id="csvSubmit">Ask &amp; verify</button></div>
+<div id="csvIdeas"></div>
+<div class="row"><small>Use column names. Filter with “where Column = value”.</small><label id="csvToggle"><input type="checkbox" id="csvModel"> Use local Qwen</label></div>
+</form>
+<div class="row"><div id="csvStatus" role="status"></div><button id="csvStop" hidden>Stop</button></div>
+<div id="csvAnswer"></div>
+<details id="csvPreview" hidden><summary>Preview first five rows</summary><div class="csvScroll"></div></details>
+</dialog>
 <dialog id="finder"><div class="row"><h2>Quick actions</h2><button class="dismiss" aria-label="Close"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
 <input type="search" id="findAction" aria-label="Search actions" placeholder="Search views and actions" autocomplete="off"><div id="matches"></div></dialog>
 <dialog id="guidePanel"><div class="row"><h2>Start with the sales ledger</h2><button class="dismiss" aria-label="Close"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
 <p><b>Network</b> · Edit the sample or run it as supplied. The cards preview the ledger. Only Sentinel can verify an agent’s result. Open Explore network for the graph and step controls.</p>
 <p><b>Break a feed</b> · Try Show a win, then Show a loss. Click an analyst to change their source. New tests opens the larger comparison.</p>
 <p><b>Evaluation lab</b> · Switch the chart metric to compare partner selection and completed tasks. These are saved experiments.</p>
-<p>Use the download button for the current trace or study. Ctrl K opens quick actions. Use fabricated data only.</p></dialog>
+<p>Use the download button for the current trace or study. Ctrl K opens quick actions. Use Upload CSV for your own tables. Keep confidential data out of shared traces.</p></dialog>
 </body></html>

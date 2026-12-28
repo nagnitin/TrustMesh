@@ -12,6 +12,28 @@ TrustMesh grew out of this question for **Dumroo Hackathon · Problem 2, Build a
 
 [Captioned demo · 1 min 52 s](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [Offline experiment](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh.html) · [One-page overview](TrustMesh.pdf) · [Run the project](#run-the-project)
 
+## Ask your own CSV
+
+[Run TrustMesh locally](#run-the-project), open **Network → Upload CSV** and drop in a table. No column mapping is required. Check the first five rows, then click a suggested question or type your own. **Ask & verify** shows the interpreted calculation, how many values it used and any missing values it skipped. **Save answer** downloads JSON. Closing the panel clears the file selection and results.
+
+Try [the Palmer Penguins CSV from seaborn-data](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv). It has 344 observations. Ask *Which species has the highest average body mass?* TrustMesh matches `body_mass_g`, skips two missing measurements and compares three groups.
+
+| Species | Measurements used | Mean body mass in grams |
+|---|---:|---:|
+| Gentoo | 123 | 5,076.02 |
+| Chinstrap | 68 | 3,733.09 |
+| Adelie | 151 | 3,700.66 |
+
+**Other useful questions** for a table with Region, Revenue and Units columns include *How many rows are there?*, *Sum Revenue by Region*, *Average Revenue where Region = East*, *Minimum Units* and *Which Region had the highest total Revenue?*
+
+- **Questions.** Ask for a count, sum, average, minimum or maximum with one optional grouping and one exact, case-insensitive equality filter. Use the header names. Spaces work in place of underscores. A count of a named field counts populated cells. A row count includes every matching row.
+- **Checks.** The [CSV engine](trustmesh/dataset.py) computes with Python decimals. SQLite independently filters and groups the source rows and checks scaled integer aggregates. For a mean it checks the sum and count before division. The two paths share parsing and the question plan. Agreement cannot establish that the question was understood correctly. Review the displayed operation and grouping.
+- **Local model.** Qwen suggests an operation from a short list using a question with column names replaced and the equality filter removed. Explicit wording takes precedence. Turn it off to use the built-in English rules. No generated SQL runs. Unsupported questions may require rephrasing. Forecasts, joins and multi-step analysis are outside this mode.
+- **Files.** UTF-8 with comma, semicolon or tab separators, unique headers, up to 5 MiB, 50,000 rows, 100 columns and one million cells. Grouped answers allow up to 1,000 categories. Blank fields, NA, N/A, NULL and NaN are missing. Use a decimal point and one unit per column. Currency symbols are stripped without conversion. Values exceeding exact arithmetic limits are rejected.
+- **Privacy.** The browser sends the file to the loopback Python process for each question. The app uses an in-memory database and does not save the file to the repo or add it to the ledger trace. Keep exported answers private when they contain sensitive labels. Stop discards a pending answer. An in-flight model call can still finish locally.
+
+The CSV workspace is separate from the six-row agent experiment. It checks new data without modifying reputation, replaying attacks or changing evaluation scores. The standalone HTML and the recorded walkthrough predate CSV support.
+
 ## Try a live run
 
 [Launch the Python app](#run-the-project) to change the numbers and see a new decision. For natural language, follow the optional model setup on Windows. **Local inference** means a copy of Qwen runs on your computer. **Synthetic data** means the six transactions were made up for this example. The calculations use the numbers currently in the editor.
@@ -174,7 +196,7 @@ The planner only sees the previous verifier diagnosis and trusted feed labels. I
 
 ## What can I ask Atlas?
 
-The live application supports six kinds of question. Store comparisons use both weeks. For a leader or a total, choose one week. This gives ten possible operations.
+The two-week sales sample supports six kinds of question. Store comparisons use both weeks. For a leader or a total, choose one week. This gives ten possible operations.
 
 | Example question | Expected answer on the initial fixture |
 |---|---|
@@ -340,7 +362,7 @@ python -m trustmesh.portable
 
 Run `python -m trustmesh.model_eval` separately with the local model installed. The learning and drift examples print their decisions to the terminal. Generated reports and the portable HTML go into `results/`. The dashboard reads the saved reports in [evidence](evidence/). A new run leaves the published comparisons intact.
 
-For the optional browser checks, use a fresh instance on port 8768 with Chrome and Playwright available to Node. Run `node tests/console.cjs` with the basic server and `node tests/local.cjs` with Qwen enabled. These tests replace the active session. Use `node tests/workspace.cjs` to check theme persistence, navigation, exports and mobile Stop. The application itself does not need Node.
+For the optional browser checks, use a fresh instance on port 8768 with Chrome and Playwright available to Node. Run `node tests/console.cjs` with the basic server and `node tests/local.cjs` with Qwen enabled. These tests replace the active session. Use `node tests/workspace.cjs` to check theme persistence, navigation, exports and mobile Stop. Run `node tests/dataset.cjs` for uploads, malformed files, cancellation and export. Set `PENGUINS_CSV` to the local path of the linked penguins file on a Qwen-enabled server to include the real-data question. The application itself does not need Node.
 
 </details>
 
@@ -350,7 +372,7 @@ We can reproduce a choice, change one input and follow its effect through the ne
 
 All stores, owner identities, calibration records and attacks are synthetic. The registry and disposable signing keys share one trusted Python process. Sentinel has an intact copy of the ledger. A shared error in that reference, collusion between owners or a compromised registry would require separate tests. The optional model runs in a second local process.
 
-Keep the console on loopback and use fabricated data. It is designed for one operator. Tabs on the same port share a run, and restarting clears the history. The trace includes the ledger values you entered. No agent contacts people, spends money or posts publicly.
+Keep the console on loopback and use only authorized data. It is designed for one operator. Tabs on the same port share a run, and restarting clears the history. The trace includes the ledger values you entered. No agent contacts people, spends money or posts publicly.
 
 ## Where to look in the repository
 

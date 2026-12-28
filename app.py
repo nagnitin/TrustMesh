@@ -6,7 +6,8 @@ from trustmesh.local import startup, decide, NAME, TASKS
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
+from trustmesh.dataset import CSVJob, LIMIT
 from trustmesh.outages import compare_routes, FAULTS, LAYOUTS
 from trustmesh.sales import SALES
 from trustmesh.streams import schedule, stream
@@ -63,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
             self.wfile.write(payload)
-        elif path in ("/glass.js", "/glass.css", "/foundation.css", "/simple.js", "/simple.css", "/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
+        elif path in ("/dataset.js", "/glass.js", "/glass.css", "/foundation.css", "/simple.js", "/simple.css", "/mesh.js", "/mesh.css", "/lab.js", "/playback.js", "/outages.js", "/outages.css"):
             self.reply((ROOT/path[1:]).read_bytes(), "text/javascript" if path.endswith(".js") else "text/css")
         elif path == "/holdout":
             self.reply((ROOT/"evidence"/"holdout.json").read_bytes())
@@ -87,9 +88,45 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_error(404)
 
+    def csv_request(self):
+        token = self.headers.get("X-CSV-ID", "")
+        if len(token) != 32 or any(c not in "0123456789abcdef" for c in token):
+            return self.send_error(400)
+        current, job = self.server.csv_job
+        if self.path == "/csv":
+            try:
+                size = int(self.headers.get("Content-Length", 0))
+            except ValueError:
+                return self.send_error(400)
+            if not 0 < size <= LIMIT:
+                return self.send_error(413)
+            question = self.headers.get("X-Question")
+            if question is not None:
+                question = unquote(question)
+            model = self.server.model if self.headers.get("X-Model") == "yes" else None
+            if self.headers.get("X-Model") == "yes" and not model:
+                return self.send_error(409)
+            payload = self.rfile.read(size)
+            if job:
+                job.cancel.set()
+            self.server.csv_job = (token, CSVJob(payload, question, model))
+            return self.reply(b'{"pending":true}')
+        if not job or token != current:
+            return self.send_error(409)
+        if self.path == "/csv/cancel":
+            job.cancel.set()
+            self.server.csv_job = (None, None)
+            return self.reply(b'{"cancelled":true}')
+        if job.result is None:
+            return self.reply(b'{"pending":true}')
+        self.server.csv_job = (None, None)
+        return self.reply(json.dumps(job.result).encode())
+
     def do_POST(self):
         if self.headers.get("X-TrustMesh") != "local":
             return self.send_error(403)
+        if self.path in ("/csv", "/csv/status", "/csv/cancel"):
+            return self.csv_request()
         parts = self.path.split("/")
         if len(parts) == 4 and parts[1] == "trial":
             _, _, regime, seed = parts
@@ -183,6 +220,7 @@ class Handler(BaseHTTPRequestHandler):
 def server(port=8768, model=None):
     httpd = HTTPServer(("127.0.0.1", port), Handler)
     httpd.model, httpd.job = model, None
+    httpd.csv_job = (None, None)
     httpd.run = Run()
     return httpd
 

@@ -214,3 +214,31 @@ dialog button svg{width:16px;height:16px;vertical-align:middle}
 #trialResult{overflow:auto}
 #workspace #trialResult a{display:inline-block;margin:10px 0 3px}
 #trialResult:not(:empty){margin-top:6px}
+#workspace #openCSV,#csvPanel #csvSubmit{background:var(--gd-primary);color:var(--gd-primary-ink);border-color:transparent}
+.csvActions{gap:8px;flex-wrap:wrap}
+.gd-app #csvPanel{width:min(840px,95vw);max-height:92dvh;overflow:auto;font-size:14px;overflow-wrap:anywhere}
+#csvPanel h2{margin:0;font-size:25px;letter-spacing:-.04em}
+#csvPanel p,#csvPanel small{color:var(--soft);line-height:1.5}
+#csvPanel button,#csvQuestion{padding:10px 14px;background:var(--gd-inner);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:12px}
+#csvPanel button{font-size:12px;font-weight:750;cursor:pointer}
+#csvPanel button:hover{border-color:var(--ink)}
+#csvPanel button:disabled{opacity:.54}
+#csvDrop{display:grid;gap:8px;border:1px dashed var(--soft);border-radius:16px;padding:16px;cursor:pointer;background:var(--gd-inner);font-weight:700}
+#csvDrop input{max-width:100%;color:inherit}
+#csvInfo,#csvStatus:not(:empty),#csvPreview,#csvAsk{margin:15px 0}
+#csvInfo,#csvAsk>label,#csvAnswer strong{font-weight:800}
+.csvEntry,#csvIdeas{display:flex;gap:7px;margin:10px 0;flex-wrap:wrap}
+#csvQuestion{flex:1 1 260px;min-width:0;font-size:16px}
+#csvPanel .row{flex-wrap:wrap;gap:8px}
+#csvPanel #csvIdeas button{border-radius:22px;padding:7px 11px}
+#csvAnswer:not(:empty){border-radius:15px;border:1px solid var(--line);background:var(--gd-inner);padding:16px;margin-top:12px}
+#csvAnswer h2{font-size:36px}
+#csvAnswer button{display:block;margin-top:10px}
+.csvScroll{max-height:260px;overflow:auto;margin:10px 0}
+#csvPanel table{width:100%;font-size:13px;text-align:left;white-space:nowrap}
+#csvPanel :is(th,td){padding:7px 12px;text-align:left;color:inherit;border-bottom:1px solid var(--line)}
+#csvPanel th{position:sticky;top:0;background:var(--gd-surface)}
+#csvPanel [hidden]{display:none}
+#csvAnswer td:nth-child(2){font-weight:750;font-variant-numeric:tabular-nums;background:linear-gradient(to right,color-mix(in srgb,var(--gd-teal) 18%,transparent) var(--share),transparent var(--share))}
+#csvPanel #csvDrop{margin-top:14px}
+#csvFile::file-selector-button{font:inherit;background:var(--gd-primary);color:var(--gd-primary-ink);border:none;border-radius:9px;padding:8px 12px;margin-right:10px;cursor:pointer}

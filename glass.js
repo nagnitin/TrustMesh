@@ -48,6 +48,7 @@ function listActions(){
   const items=[['Network','live'],['Break a feed','stress'],['Evaluation lab','lab'],
     ['Switch theme','theme'],['Download saved data for this view','exportView'],['How to use TrustMesh','guide']];
   if(viewId==='live')items.push($('desk').classList.contains('simple')?['Explore network','advanced']:['Simple view','backSimple']);
+  if(viewId==='live'&&$('desk').classList.contains('simple'))items.push(['Upload CSV','openCSV']);
   if(viewId==='stress')items.push([$('challenge').textContent,'challenge']);
   $('matches').replaceChildren();
   for(const [title,id] of items){
@@ -65,6 +66,7 @@ $('findAction').onkeydown=e=>{if(e.key==='Enter')$('matches').querySelector('but
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault();
+    if($('csvPanel').open)return;
     if($('finder').open)$('finder').close();
     else if(!$('guidePanel').open)$('quick').click();
   }

@@ -19,6 +19,7 @@ function fillLedger(rows){
 function simpleControls(){
   const locked=busy||playing||!r;
   for(const b of document.querySelectorAll('#sheet input,#calculate,#restore,[data-case],#advanced,#backSimple'))b.disabled=locked;
+  $('openCSV').disabled=locked;
   $('request').disabled=locked||!$('useModel').checked;
   $('cancelRun').disabled=!r||(!playing&&(terminal()||edited||!r.events.length));
 }
