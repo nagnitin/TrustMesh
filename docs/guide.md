@@ -6,13 +6,13 @@ The saved studies predate the HTTP analyst and owner certificates. They measure 
 
 [Run TrustMesh locally](#run-the-project), open **Network → Upload CSV** and drop in a table. No column mapping is required. Check the first five rows, then click a suggested question or type your own. **Ask & verify** shows the interpreted calculation, how many values it used and any missing values it skipped. **Save answer & agent trace** downloads the verified result and the network decisions as JSON. Closing the panel clears the file selection and results.
 
-Try [the Palmer Penguins CSV from seaborn-data](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv). It has 344 observations. Ask *Which species has the highest average body mass?* TrustMesh matches `body_mass_g`, skips two missing measurements and compares three groups.
+Try [the fictional penguin dataset](../fictional-penguins.csv). Ask *What is the average body mass g by species?* All 344 made-up measurements are present.
 
 | Species | Measurements used | Mean body mass in grams |
 |---|---:|---:|
-| Gentoo | 123 | 5,076.02 |
-| Chinstrap | 68 | 3,733.09 |
-| Adelie | 151 | 3,700.66 |
+| Jade | 114 | 3,987.75 |
+| Coral | 115 | 3,969.72 |
+| Azure | 115 | 3,963.54 |
 
 **Other useful questions** for a table with Region, Revenue and Units columns include *How many rows are there?*, *Sum Revenue by Region*, *Average Revenue where Region = East*, *Minimum Units* and *Which Region had the highest total Revenue?*
 
@@ -32,7 +32,7 @@ Ask a question, then press any button under **Test this question**. Each button 
 | Fake reviews | Two accounts praise Luna without an assignment. Both messages are refused and create no receipts. |
 | Bad work | The selected analyst inflates the first group’s answer by one. Sentinel checks the original rows in SQLite. Atlas excludes the failed owner and gives another analyst one retry. If neither passes, the answer is withheld. |
 
-**Try a recovery.** On a fresh penguins upload, ask *What is the average body mass g by species?* Run Impersonation, Fake reviews and Bad work in that order. In the browser test, Nova's score fell from 92.9% to 86.7% after the bad submission. Atlas followed a referral through Iris to Orion. The verified retry raised Orion from 83.3% to 85.7%. Asking the same question again selected Orion first. Open **Why these agents?** to see how prior relationships and the estimate for this operation influenced the decision.
+**Try a recovery.** On a fresh fictional upload, ask the question above and select Bad work. In the demo, Nova fell from 90.9% to 83.3%. Atlas followed a referral through Iris to Orion. The verified retry raised Orion from 83.3% to 85.7%. The next run selected Orion first.
 
 [CSVRun](../trustmesh/dataset.py) uses the [shared network runtime](../trustmesh/runtime.py) for discovery, signed assignments, audit receipts and recovery. CSV analysts have their own skill and decimal tool. Each upload starts with seeded relationships. Completed tests affect subsequent choices on that file. When all analysts are direct partners, recovery can use another direct partner while still excluding the failed owner. Stop discards pending trust changes. Closing the panel or replacing the file resets this history. The sample ledger and saved studies keep separate histories. The standalone HTML replays the separate feed experiment. Use the Python app for uploads.
 
@@ -373,7 +373,7 @@ python -m trustmesh.portable
 
 Run `python -m trustmesh.model_eval` separately with the local model installed. The learning and drift examples print their decisions to the terminal. Generated reports and the portable HTML go into `results/`. The dashboard reads the saved reports in [evidence](../evidence/). A new run leaves the published comparisons intact.
 
-For the optional browser checks, use a fresh instance on port 8768 with Chrome and Playwright available to Node. Run `node tests/console.cjs` with the basic server and `node tests/local.cjs` with Qwen enabled. These tests replace the active session. Use `node tests/workspace.cjs` to check theme persistence, navigation, exports and mobile Stop. Run `node tests/dataset.cjs` for uploads, malformed files, cancellation and export. Set `PENGUINS_CSV` to the local path of the linked penguins file on a Qwen-enabled server to include the real-data question. The application itself does not need Node.
+For the optional browser checks, use a fresh instance on port 8768 with Chrome and Playwright available to Node. Run `node tests/console.cjs` with the basic server and `node tests/local.cjs` with Qwen enabled. These tests replace the active session. Use `node tests/workspace.cjs` to check theme persistence, navigation, exports and mobile Stop. Run `node tests/dataset.cjs` for uploads, malformed files, cancellation and export. Leave PENGUINS_CSV unset for the hackathon. The application itself does not need Node.
 
 </details>
 

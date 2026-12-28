@@ -104,7 +104,7 @@ text(41,717,'The HTTP analyst is separate. Other roles share a process and trust
 text(41,736,'Codex helped implement, test and document the app. An early test rejected every review.',10.8)
 text(41,752,'A signed requester review now passes. Sound provided narration. See AI_LOG.md.',10.8)
 for x,label,url,w in [(30,'github.com/nagnitin/TrustMesh','https://github.com/nagnitin/TrustMesh',295),
-                      (349,'Watch the 2:42 demo  >','https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4',215)]:
+                      (349,'Watch the 2:47 demo  >','https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4',215)]:
     box(x,782,w,35,teal,6)
     text(x+14,804,label,12,white,True)
     c.linkURL(url,(x,H-817,x+w,H-782),relative=0)

@@ -15,6 +15,6 @@ Each button starts an isolated check on the sample. CLI equivalents use python -
 | team | Till and Returns sign separate columns. Verify gross less refunds against the signed row differences. |
 | dishonest | A signed false refund total fails. Only Returns loses trust. |
 
-For CSV run python -m trustmesh.proof crash penguins.csv "Average body mass by species" or replace crash with review, normal or cold. Team and dishonest always use the sales sample. The normal upload dialog uses the local analyst. Stop cancels pending interactive runs. The standalone check buttons are synchronous and have no stop control.
+For CSV run python -m trustmesh.proof crash fictional-penguins.csv "Average body mass by species" or replace crash with review, normal or cold. Team and dishonest always use the sales sample. The normal upload dialog uses the local analyst. Stop cancels pending interactive runs. The standalone check buttons are synchronous and have no stop control.
 
 [Protocol tests](tests/test_protocol.py) cover denial reasons. [Routing evidence](evidence/holdout.json) measures the earlier paired experiment, not live HTTP reliability. The trusted coordinator provisions owner keys locally. This is not independent identity vetting.

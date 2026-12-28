@@ -1,12 +1,12 @@
 # TrustMesh
 
-Would you catch a one-gram error in 344 penguin records? In the bad-work test an analyst reports **3,701.66 g** for Adelie penguins. SQLite finds **3,700.66 g**. Atlas excludes the failed owner, follows a referral and asks another analyst to recompute the mean.
+**What if two AI agents agree and both are wrong?** If both read a sales feed that dropped refunds, asking a different agent can repeat the same mistake. TrustMesh checks signed work against the source rows and can choose a replacement that uses a different feed. In [3,840 matched synthetic cases](evidence/holdout.json), that choice produced **828 more verified answers** than switching owners alone with the same retry budget.
 
 [Demo](https://raw.githubusercontent.com/nagnitin/TrustMesh/main/TrustMesh-Demo.mp4) · [One-page overview](TrustMesh.pdf) · [Detailed guide](docs/guide.md) · [AI log](AI_LOG.md)
 
-**Demo chapters** · 00:00 One-gram error · 00:18 SQL and recovery · 00:39 Reviews · 01:00 Impersonation · 01:09 Cold start · 01:18 HTTP analyst · 01:28 Crash and retry · 01:39 Signed ledgers · 02:00 False total · 02:11 Shared feed · 02:21 Saved comparison · 02:34 Owner limitation
+**Demo chapters** · 00:00 Shared mistakes · 00:17 One-gram error · 00:36 Verification and retry · 00:50 Reviews · 01:12 Impersonation · 01:21 Cold start · 01:30 HTTP analyst · 01:40 Crash recovery · 01:51 Signed ledgers · 02:13 False total · 02:24 Results · 02:37 Limitations
 
-The [captions](docs/demo.vtt) accompany a synthetic voiceover and edited browser captures. Attack inputs are controlled. The recorded run starts with bad work on a fresh upload.
+The [captions](docs/demo.vtt) accompany edited browser captures and synthetic narration. The demo uses fictional records and controlled attacks. On the Azure group, Nova reports **3,964.54 g**. SQLite finds **3,963.54 g**. Atlas follows a referral and retries with Orion.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 python start.py
 ```
 
-On Windows x64, run `python install_model.py` before startup for optional local Qwen. The CSV rules work without it. Open **Network → Upload CSV**, choose [penguins.csv](https://raw.githubusercontent.com/mwaskom/seaborn-data/master/penguins.csv) and ask *Average body mass by species*. Open **Run network checks** on the sample page for reviews, crash recovery, cold start and the two signed ledgers. Run `python -m unittest discover -v` to reproduce the checks.
+On Windows x64, run `python install_model.py` before startup for optional local Qwen. The CSV rules work without it. Open **Network → Upload CSV**, choose [fictional-penguins.csv](fictional-penguins.csv) and ask *Average body mass by species*. Open **Run network checks** on the sample page for reviews, crash recovery, cold start and the two signed ledgers. Run `python -m unittest discover -v` to reproduce the checks.
 
 ## Try the attacks
 

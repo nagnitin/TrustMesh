@@ -1,97 +1,97 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.750
-Can you spot a one gram error in a file of 344 penguins?
-
-00:00:04.750 --> 00:00:09.900
+00:00:01.150 --> 00:00:06.300
 TrustMesh is a network of agents that choose teammates and check each other's work.
 
-00:00:09.900 --> 00:00:12.880
-Upload the Palmer Penguins file.
-
-00:00:12.880 --> 00:00:17.880
-Ask for average body mass by species, and try the bad work test.
-
-00:00:17.880 --> 00:00:24.880
-The local language model suggests an average. Nova gives us a number that's slightly too high.
-
-00:00:24.880 --> 00:00:29.880
-Sentinel checks the original measurements in a database and catches the mistake.
-
-00:00:29.880 --> 00:00:34.160
-Atlas follows a referral through Iris to the next analyst.
-
-00:00:34.160 --> 00:00:38.580
-The replacement corrects the answer and gets picked first on the next run.
-
-00:00:38.580 --> 00:00:45.280
-How does an agent earn trust? Open the network checks on the sample ledger.
-
-00:00:45.280 --> 00:00:50.530
-After a successful audit, the requester can sign one review.
-
-00:00:50.530 --> 00:00:55.200
-That five star rating can break a tie. It cannot change audit trust.
-
-00:00:55.200 --> 00:00:59.580
-Two fake reviewers have no completed assignment. Both get refused.
-
-00:00:59.580 --> 00:01:04.230
-Echo also tries to impersonate another agent. Its signature fails.
-
-00:01:04.230 --> 00:01:08.780
-Each agent key needs a certificate from an approved owner.
-
-00:01:08.780 --> 00:01:13.230
-Most examples start with some history. Cold start removes it.
-
-00:01:13.230 --> 00:01:18.180
-Here the first verified success brings trust from one half to two thirds.
-
-00:01:18.180 --> 00:01:22.180
-Now run an analyst in a separate process on this computer.
-
-00:01:22.180 --> 00:01:28.080
-It generates its own private key. The coordinator receives only the public key.
-
-00:01:28.080 --> 00:01:32.660
-Watch what happens when the analyst crashes before replying.
-
-00:01:32.660 --> 00:01:39.180
-Atlas excludes that owner. Orion takes over, and Sentinel verifies the result.
-
-00:01:39.180 --> 00:01:43.180
-Now let’s split the ledger between two agents.
-
-00:01:43.180 --> 00:01:50.030
-One holds only sales. The other holds only refunds. Each signs its own input.
-
-00:01:50.030 --> 00:01:54.950
-Subtract ₹500 from ₹5,350.
-
-00:01:54.950 --> 00:02:00.180
-The system checks the difference against the signed rows before it releases the net total.
-
-00:02:00.180 --> 00:02:06.280
-Now the refunds contributor signs a false total. The signature is valid, but the sum is wrong.
-
-00:02:06.280 --> 00:02:10.930
-Only that contributor loses trust. The network withholds the answer.
-
-00:02:10.930 --> 00:02:14.480
+00:00:06.550 --> 00:00:10.100
 Two honest agents can also agree on a wrong answer.
 
-00:02:14.480 --> 00:02:21.180
+00:00:10.100 --> 00:00:16.800
 Here, both read a feed that dropped refunds. Switching feeds recovers the missing information.
 
-00:02:21.180 --> 00:02:29.280
+00:00:17.250 --> 00:00:22.000
+Can you spot a one gram error in a file of 344 penguins?
+
+00:00:22.000 --> 00:00:24.980
+Upload fictional-penguins.csv  /  344 made-up measurements
+
+00:00:24.980 --> 00:00:29.980
+Ask for average body mass by species, and try the bad work test.
+
+00:00:29.980 --> 00:00:36.980
+The local language model suggests an average. Nova gives us a number that's slightly too high.
+
+00:00:36.980 --> 00:00:41.980
+Sentinel checks the original measurements in a database and catches the mistake.
+
+00:00:41.980 --> 00:00:46.260
+Atlas follows a referral through Iris to the next analyst.
+
+00:00:46.260 --> 00:00:50.680
+The replacement corrects the answer and gets picked first on the next run.
+
+00:00:51.030 --> 00:00:57.730
+How does an agent earn trust? Open the network checks on the sample ledger.
+
+00:00:57.730 --> 00:01:02.980
+After a successful audit, the requester can sign one review.
+
+00:01:02.980 --> 00:01:07.650
+That five star rating can break a tie. It cannot change audit trust.
+
+00:01:07.650 --> 00:01:12.030
+Two fake reviewers have no completed assignment. Both get refused.
+
+00:01:12.030 --> 00:01:16.680
+Echo also tries to impersonate another agent. Its signature fails.
+
+00:01:16.680 --> 00:01:21.230
+Each agent key needs a certificate from an approved owner.
+
+00:01:21.230 --> 00:01:25.680
+Most examples start with some history. Cold start removes it.
+
+00:01:25.680 --> 00:01:30.630
+Here the first verified success brings trust from one half to two thirds.
+
+00:01:30.930 --> 00:01:34.930
+Now run an analyst in a separate process on this computer.
+
+00:01:34.930 --> 00:01:40.830
+It generates its own private key. The coordinator receives only the public key.
+
+00:01:40.830 --> 00:01:45.410
+Watch what happens when the analyst crashes before replying.
+
+00:01:45.410 --> 00:01:51.930
+Atlas excludes that owner. Orion takes over, and Sentinel verifies the result.
+
+00:01:52.380 --> 00:01:56.380
+Now let’s split the ledger between two agents.
+
+00:01:56.380 --> 00:02:03.230
+One holds only sales. The other holds only refunds. Each signs its own input.
+
+00:02:03.230 --> 00:02:08.150
+Subtract ₹500 from ₹5,350.
+
+00:02:08.150 --> 00:02:13.380
+The system checks the difference against the signed rows before it releases the net total.
+
+00:02:13.380 --> 00:02:19.480
+Now the refunds contributor signs a false total. The signature is valid, but the sum is wrong.
+
+00:02:19.480 --> 00:02:24.130
+Only that contributor loses trust. The network withholds the answer.
+
+00:02:24.780 --> 00:02:32.880
 Across 3,840 matched synthetic cases, preferring another feed produced 828 more verified answers.
 
-00:02:29.280 --> 00:02:33.580
+00:02:32.880 --> 00:02:37.180
 But switching feeds can skip a healthy analyst, as it does here.
 
-00:02:33.580 --> 00:02:37.680
+00:02:37.180 --> 00:02:41.280
 One limit remains. The registry trusts owner approvals.
 
-00:02:37.680 --> 00:02:42.180
+00:02:41.280 --> 00:02:46.780
 An attacker with several approved owners can still appear independent.
