@@ -1,0 +1,156 @@
+{
+  "review": [
+    [
+      "Requester review",
+      "accepted"
+    ],
+    [
+      "Audit trust",
+      "91.7%"
+    ],
+    [
+      "Separate rating",
+      5.0
+    ],
+    [
+      "Unbacked review refused / Echo",
+      "no completed audit"
+    ],
+    [
+      "Unbacked review refused / Echo2",
+      "no completed audit"
+    ],
+    [
+      "Identity mismatch / Echo",
+      "invalid signature"
+    ]
+  ],
+  "team": [
+    [
+      "Till / gross",
+      "signed input verified \u00b7 66.7% trust"
+    ],
+    [
+      "Returns / refunds",
+      "signed input verified \u00b7 66.7% trust"
+    ],
+    [
+      "gross",
+      "\u20b95,350.00"
+    ],
+    [
+      "refunds",
+      "\u20b9500.00"
+    ],
+    [
+      "Verified net",
+      "\u20b94,850.00"
+    ]
+  ],
+  "dishonest": [
+    [
+      "Till / gross",
+      "signed input verified \u00b7 66.7% trust"
+    ],
+    [
+      "Returns / refunds",
+      "input mismatch \u00b7 33.3% trust"
+    ],
+    [
+      "gross",
+      "\u20b95,350.00"
+    ],
+    [
+      "Verified net",
+      "Withheld"
+    ]
+  ],
+  "crash": [
+    [
+      "Partner selected",
+      "Nova"
+    ],
+    [
+      "External failure",
+      "disconnected"
+    ],
+    [
+      "Partner selected",
+      "Orion"
+    ],
+    [
+      "Proposed result",
+      "Orion"
+    ],
+    [
+      "Verified",
+      "Sentinel"
+    ],
+    [
+      "Outcome",
+      "ACCEPTED"
+    ],
+    [
+      "Trust",
+      "85.7%"
+    ]
+  ],
+  "cold": [
+    [
+      "Partner selected",
+      "Vega"
+    ],
+    [
+      "Proposed result",
+      "Vega"
+    ],
+    [
+      "Verified",
+      "Sentinel"
+    ],
+    [
+      "Outcome",
+      "ACCEPTED"
+    ],
+    [
+      "Trust",
+      "66.7%"
+    ]
+  ],
+  "normal": [
+    [
+      "Partner selected",
+      "Nova"
+    ],
+    [
+      "External signature verified",
+      "Nova"
+    ],
+    [
+      "Proposed result",
+      "Nova"
+    ],
+    [
+      "Verified",
+      "Sentinel"
+    ],
+    [
+      "Outcome",
+      "ACCEPTED"
+    ],
+    [
+      "Trust",
+      "91.7%"
+    ]
+  ],
+  "recovery": [
+    "Partner selected",
+    "Proposed result",
+    "Rejected",
+    "Reassign failed step",
+    "Partner selected",
+    "Proposed result",
+    "Verified"
+  ],
+  "drop": 500.0
+}
