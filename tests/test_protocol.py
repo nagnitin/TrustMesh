@@ -5,6 +5,21 @@ from trustmesh.dataset import CSVRun
 
 
 class Protocol(unittest.TestCase):
+    def test_process(self):
+        for mode, reason in [("normal",None),("crash","disconnected"),("timeout","timeout"),
+                             ("malformed","malformed"),("wrong-key","invalid signature"),("replay","wrong assignment")]:
+            for r in (Run(),CSVRun(["X"],[("1",)],"sum X")):
+                r.use_process(mode)
+                r.remote_timeout = .6
+                r.finish()
+                self.assertEqual(r.state,"ACCEPTED",r.events)
+                if reason:
+                    self.assertEqual(next(e["reason"] for e in r.events if e["kind"]=="External failure"),reason)
+                    self.assertEqual(r.attempt,2)
+                else:
+                    self.assertIn("External signature verified",[e["kind"] for e in r.events])
+                    self.assertNotIn(r.worker,r.keys)
+
     def test_reviews(self):
         for r in (Run(), CSVRun(["X"], [("1",)], "sum X")):
             r.finish()

@@ -21,6 +21,20 @@ def encode(value):
 
 
 class Run:
+    external = None
+    remote_timeout = 2
+
+    def use_process(self, mode="normal"):
+        self.external = mode
+        return self
+
+    def unavailable(self, reason):
+        self.log("External failure", actor=self.worker, reason=reason)
+        self.assignment = None
+        self.blocked.add(self.reg.profiles[self.worker].owner)
+        self.floor = self.decisions[-1]["selected"]["winner"]["tier"] + 1
+        self.state = "DISCOVER" if self.attempt <= self.retries else "ABSTAINED"
+
     def __init__(self, scenario="normal", rows=SALES, social=True, retries=1,
                  registry=None, faults=(), adaptive=True, task=Task(), *,
                  feeds=None, stale_feed=None, policy="owner", omissions=(), inference=None):
@@ -178,8 +192,31 @@ class Run:
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
                          reason=reason, test_actor=actor, target=target, actor_delta=0, before=before,
                          after=self.reg.score(target), target_delta=self.reg.score(target)-before)
-        answer, tool = self.propose()
-        self.packet = self.sign(self.worker, "result", answer)
+        if self.external and self.attempt == 1:
+            from .remote import request
+            packet = request(self, self.external)
+            if isinstance(packet, str):
+                return self.unavailable(packet)
+            body, sig = packet
+            if body.get("assignment") != json.loads(encode(self.assignment)):
+                return self.unavailable("wrong assignment")
+            body["assignment"] = self.assignment
+            try:
+                self.pinned[self.worker].verify(sig, encode(body))
+            except InvalidSignature:
+                return self.unavailable("invalid signature")
+            answer, tool = body["payload"], "external HTTP"
+            try:
+                self.summary(answer)
+                if hasattr(self,"names"):
+                    self.scale, self.selected, self.skipped = (answer[k] for k in ("scale","selected","skipped"))
+            except (KeyError, TypeError):
+                return self.unavailable("malformed")
+            self.packet = packet
+            self.log("External signature verified",actor=self.worker)
+        else:
+            answer, tool = self.propose()
+            self.packet = self.sign(self.worker, "result", answer)
         self.proposal = answer
         self.log("Proposed result", tool=tool, actor=self.worker, **self.summary(answer))
         self.state = "VERIFY"
