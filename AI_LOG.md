@@ -32,8 +32,3 @@ Codex captured the running app and assembled the captioned walkthrough. Sound ge
 
 Codex helped implement reviews, child-process checks, owner certificates, separate ledger contributors and tests. Moving faults initially attached the omission to whichever analyst ran first. Three existing learning tests exposed that mistake. The corrected fixture attaches it to a persistent contributor. Blanket review rejection was replaced with a signed positive and negative path.
 
-## Demo revision
-
-Codex initially chose a public dataset despite the made-up-data requirement. The revised demo uses fictional records generated locally and a fresh Qwen run. Codex re-edited the existing Sound narration, added a lead-in and updated captions. Earlier public-data tests are historical.
-
-
