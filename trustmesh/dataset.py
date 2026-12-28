@@ -298,6 +298,7 @@ class CSVRun(Run):
         if registry is not None:
             # Stage receipts until the operator collects a completed run.
             self.reg.receipts = registry.receipts.copy()
+            self.reg.reviews = registry.reviews.copy()
         self.planner = CSVPlanner(self.reg, self.task)
         self.plan = self.planner.decompose(self.task, rows)
         self.policy = "owner"

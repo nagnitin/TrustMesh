@@ -30,6 +30,12 @@ class Registry:
 
     analysis_skill: str = SKILL
 
+    reviews: dict = field(default_factory=dict)
+
+    def review_score(self, name):
+        ratings = [v for n,v in self.reviews.values() if n == name]
+        return sum(ratings)/len(ratings) if ratings else 0
+
     def history(self, name, skill):
         return [r.passed for r in self.receipts.values()
                 if r.worker == name and r.skill == skill]
@@ -70,7 +76,7 @@ class Registry:
                 continue
             eligible.append(dict(name=name, tier=tier, path=path, evidence=evidence,
                                  score=self.score(name, skill), n=len(self.history(name, skill))))
-        eligible.sort(key=lambda c: (c["tier"] if social else 0, -c["score"], -c["n"], c["name"]))
+        eligible.sort(key=lambda c: (c["tier"] if social else 0, -c["score"], -c["n"], -self.review_score(c["name"]), c["name"]))
         return dict(candidates=eligible, excluded=excluded,
                     winner=eligible[0] if eligible else None)
 

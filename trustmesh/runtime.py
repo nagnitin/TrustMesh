@@ -118,6 +118,32 @@ class Run:
         body = dict(assignment=self.assignment, kind=kind, payload=payload)
         return body, self.keys[actor].sign(encode(body))
 
+    def sign_review(self, reviewer, subject, nonce, rating=5):
+        body = dict(kind="review", reviewer=reviewer, target=subject, nonce=nonce, rating=rating)
+        return body, self.keys[reviewer].sign(encode(body))
+
+    def review(self, reviewer, nonce, packet):
+        body, signature = packet
+        try:
+            self.pinned[reviewer].verify(signature, encode(body))
+        except (InvalidSignature, KeyError, TypeError):
+            return "invalid signature"
+        if body.get("kind") != "review" or body.get("reviewer") != reviewer or body.get("nonce") != nonce:
+            return "wrong assignment"
+        receipt = self.reg.receipts.get(nonce)
+        if not receipt or not receipt.segment or not receipt.passed or receipt.worker != body.get("target"):
+            return "no completed audit"
+        if reviewer != receipt.issuer:
+            return "not requester"
+        if self.reg.profiles[reviewer].owner == self.reg.profiles[receipt.worker].owner:
+            return "same owner"
+        if nonce in self.reg.reviews:
+            return "duplicate"
+        if type(body.get("rating")) is not int or not 1 <= body["rating"] <= 5:
+            return "invalid rating"
+        self.reg.reviews[nonce] = (receipt.worker, body["rating"])
+        return "accepted"
+
     def authorized(self, actor, kind, packet):
         body, signature = packet
         expected = {"result": self.worker, "verdict": self.auditor}
@@ -141,11 +167,16 @@ class Run:
             for actor in actors:
                 target = self.worker if kind == "result" else "Luna"
                 before = self.reg.score(target)
-                packet = self.sign(actor, kind, {"rating": 5, "target": target})
-                if self.authorized(self.worker, kind, packet):
+                nonce = self.assignment["nonce"]
+                if kind == "review":
+                    reason = self.review(actor, nonce, self.sign_review(actor, target, nonce))
+                else:
+                    packet = self.sign(actor, kind, {"target":target})
+                    reason = "accepted" if self.authorized(self.worker, kind, packet) else "invalid signature"
+                if reason == "accepted":
                     raise AssertionError("Unassigned message accepted")
                 self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
-                         test_actor=actor, target=target, actor_delta=0, before=before,
+                         reason=reason, test_actor=actor, target=target, actor_delta=0, before=before,
                          after=self.reg.score(target), target_delta=self.reg.score(target)-before)
         answer, tool = self.propose()
         self.packet = self.sign(self.worker, "result", answer)

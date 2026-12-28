@@ -58,7 +58,7 @@ class Planner:
             item.update(estimate(reg, item["name"], self.segment))
         if self.adaptive:
             candidates.sort(key=lambda c: (c["tier"] if self.social else 0,
-                                           -c["predicted"], -c["n"], c["name"]))
+                                           -c["predicted"], -c["n"], -reg.review_score(c["name"]), c["name"]))
         # Stable sort preserves the social ranking within each feed group.
         if self.avoid_feed:
             candidates.sort(key=lambda c: self.feeds.get(c["name"]) == self.avoid_feed)
