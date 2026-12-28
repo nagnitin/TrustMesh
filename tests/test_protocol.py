@@ -5,6 +5,14 @@ from trustmesh.dataset import CSVRun
 
 
 class Protocol(unittest.TestCase):
+    def test_cold(self):
+        for r in (Run(),CSVRun(["X"],[("1",)],"sum X")):
+            r.cold_start()
+            self.assertFalse(r.reg.receipts)
+            r.finish()
+            self.assertEqual(r.reg.score(r.worker),2/3)
+            self.assertEqual(r.events[-1]["kind"],"Verified")
+
     def test_process(self):
         for mode, reason in [("normal",None),("crash","disconnected"),("timeout","timeout"),
                              ("malformed","malformed"),("wrong-key","invalid signature"),("replay","wrong assignment")]:

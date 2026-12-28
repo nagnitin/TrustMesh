@@ -8,6 +8,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from .circles import fixture, Profile, Receipt, SKILL
+from .fixtures import configure, setup_registry
 from .sales import SALES, validate
 from .intent import Task
 from .agents import Planner, Analyst, Auditor, estimate
@@ -23,6 +24,13 @@ def encode(value):
 class Run:
     external = None
     remote_timeout = 2
+
+    def cold_start(self):
+        if self.attempt:
+            raise ValueError("Already started")
+        self.reg = replace(self.reg,receipts={},reviews={})
+        self.planner.reg = self.reg
+        return self
 
     def use_process(self, mode="normal"):
         self.external = mode
@@ -46,9 +54,7 @@ class Run:
         self.id = token_hex(12)
         self.digest = sha256(encode(self.rows)).hexdigest()
         self.scenario = scenario
-        self.reg = registry or fixture("Nova-Test" if scenario == "bad-work" else "Nova")
-        if scenario == "tool-gap":
-            self.reg.profiles["Nova"] = replace(self.reg.profiles["Nova"], tools=("gross-ledger",))
+        self.reg = setup_registry(scenario, registry)
         self.planner = Planner(self.reg, self.rows, social, adaptive)
         self.planner.feeds = dict(feeds or {})
         self.stale_feed = stale_feed
@@ -68,11 +74,7 @@ class Run:
         self.begin(social, retries, faults)
 
     def begin(self, social, retries, faults):
-        if self.scenario in ("fake-reviews", "impersonation"):
-            for name in ("Echo", "Echo2"):
-                self.reg.profiles[name] = Profile("Test", "review", "review")
-        if self.scenario == "fake-reviews":
-            self.reg.profiles["Luna"] = replace(self.reg.profiles["Luna"], owner="Test")
+        configure(self)
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
         self.pinned = {n: k.public_key() for n, k in self.keys.items()}
         self.social, self.retries = social, retries
@@ -175,23 +177,7 @@ class Run:
         return True
 
     def work(self):
-        if self.attempt == 1 and self.scenario in ("impersonation", "fake-reviews"):
-            actors = ["Echo"] if self.scenario == "impersonation" else ["Echo", "Echo2"]
-            kind = "result" if len(actors) == 1 else "review"
-            for actor in actors:
-                target = self.worker if kind == "result" else "Luna"
-                before = self.reg.score(target)
-                nonce = self.assignment["nonce"]
-                if kind == "review":
-                    reason = self.review(actor, nonce, self.sign_review(actor, target, nonce))
-                else:
-                    packet = self.sign(actor, kind, {"target":target})
-                    reason = "accepted" if self.authorized(self.worker, kind, packet) else "invalid signature"
-                if reason == "accepted":
-                    raise AssertionError("Unassigned message accepted")
-                self.log("Identity mismatch" if kind == "result" else "Unbacked review refused",
-                         reason=reason, test_actor=actor, target=target, actor_delta=0, before=before,
-                         after=self.reg.score(target), target_delta=self.reg.score(target)-before)
+        self.inject(self)
         if self.external and self.attempt == 1:
             from .remote import request
             packet = request(self, self.external)
@@ -215,19 +201,14 @@ class Run:
             self.packet = packet
             self.log("External signature verified",actor=self.worker)
         else:
-            answer, tool = self.propose()
+            answer, tool = self.actor(self)
             self.packet = self.sign(self.worker, "result", answer)
         self.proposal = answer
         self.log("Proposed result", tool=tool, actor=self.worker, **self.summary(answer))
         self.state = "VERIFY"
 
     def propose(self):
-        stale = self.stale_feed is not None and self.assignment.get("feed") == self.stale_feed
-        answer, tool = Analyst.solve(self.rows, self.plan, self.task,
-                                     self.worker == "Nova-Test" or stale or self.worker in self.omissions)
-        if self.worker in self.faults or self.scenario == "all-fail":
-            answer[self.task.field] += 100
-        return answer, tool
+        return Analyst.solve(self.rows, self.plan, self.task)
 
     def summary(self, answer):
         return dict(store=answer["store"], amount=answer[self.task.field])

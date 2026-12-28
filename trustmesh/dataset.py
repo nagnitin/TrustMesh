@@ -308,13 +308,6 @@ class CSVRun(Run):
         t = self.task
         values, self.scale, self.selected, self.skipped = aggregate(
             self.rows, t.operation, t.metric, t.group, t.condition)
-        if self.scenario == "bad-work" and self.attempt == 1:
-            key = next(iter(values), "")
-            value, n = values.get(key, (Decimal(0), 0))
-            # Corrupt the signed worker submission only. Never change the source.
-            values[key] = (value + (n if t.operation == "average" else 1), n)
-            self.log("Inflated first aggregate", actor=self.worker, change=1, group=key,
-                     submitted=str(values[key][0] / (n if t.operation == "average" else 1)))
         return {"values":packet_values(values)}, self.plan.source
 
     def summary(self, answer):

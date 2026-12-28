@@ -10,6 +10,7 @@ def experiment(window=None):
     choices = []
     for i in range(40):
         reg = fixture("Nova-Test", (0, 4, 18))
+        reg.omit = {next(iter(history))}
         reg.profiles["Peer"] = Profile("Peer")
         for worker, outcomes in history.items():
             observed = outcomes[-window:] if window else outcomes
