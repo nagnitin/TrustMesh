@@ -8,6 +8,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from .circles import fixture, Profile, Receipt, SKILL
+from .owners import Owners
 from .fixtures import configure, setup_registry
 from .sales import SALES, validate
 from .intent import Task
@@ -77,6 +78,9 @@ class Run:
         configure(self)
         self.keys = {n: Ed25519PrivateKey.generate() for n in self.reg.profiles}
         self.pinned = {n: k.public_key() for n, k in self.keys.items()}
+        self.owners = Owners({"Atlas","Nova","Nova-Test","Orion","Vega","Luna","Sentinel","Iris","Peer","Test"})
+        for agent,key in self.pinned.items():
+            self.owners.issue(self.reg.profiles[agent].owner,agent,key)
         self.social, self.retries = social, retries
         self.faults = set(faults)
         self.blocked, self.used = set(), set()
@@ -139,6 +143,8 @@ class Run:
         return body, self.keys[reviewer].sign(encode(body))
 
     def review(self, reviewer, nonce, packet):
+        if self.identity(reviewer) != "certified":
+            return self.identity(reviewer)
         body, signature = packet
         try:
             self.pinned[reviewer].verify(signature, encode(body))
@@ -160,7 +166,14 @@ class Run:
         self.reg.reviews[nonce] = (receipt.worker, body["rating"])
         return "accepted"
 
+    def identity(self, actor):
+        if actor not in self.reg.profiles or actor not in self.pinned:
+            return "unknown agent"
+        return self.owners.check(self.reg.profiles[actor].owner,actor,self.pinned[actor])
+
     def authorized(self, actor, kind, packet):
+        if self.identity(actor) != "certified":
+            return False
         body, signature = packet
         expected = {"result": self.worker, "verdict": self.auditor}
         if not self.assignment or body["assignment"] != self.assignment:

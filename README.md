@@ -1,5 +1,7 @@
 # TrustMesh
 
+Owner approval is a local trust assumption. An attacker who gets several owners approved can still appear independent.
+
 **How agents choose collaborators, check their work and decide whom to ask next**
 
 **Would you catch a one-gram error in a file of 344 penguins?** In the demo, Nova reports an average of 3,701.66 g for Adelie penguins. The original measurements give **3,700.66 g**. Sentinel catches the discrepancy, Atlas finds a replacement, and the next time the same question comes in, a different analyst gets the job.

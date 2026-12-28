@@ -5,6 +5,23 @@ from trustmesh.dataset import CSVRun
 
 
 class Protocol(unittest.TestCase):
+    def test_owners(self):
+        r = Run()
+        for i in range(20):
+            key = r.pinned["Iris"]
+            name = f"alias{i}"
+            self.assertEqual(r.owners.issue("Test",name,key),"certified")
+            self.assertEqual(r.owners.check("Test",name,key),"certified")
+            self.assertEqual(r.owners.issue(name,name,key),"unknown owner")
+            self.assertEqual(r.owners.check(name,name,key),"unknown owner")
+        self.assertEqual(r.owners.check("Atlas","Atlas",key),"invalid certificate")
+        r.step()
+        r.step()
+        self.assertEqual(r.identity(r.auditor),"certified")
+        r.reg.profiles[r.auditor] = replace(r.reg.profiles[r.auditor],owner="outsider")
+        self.assertEqual(r.identity(r.auditor),"unknown owner")
+        self.assertEqual(r.finish().events[-1]["kind"],"Unverified verdict")
+
     def test_cold(self):
         for r in (Run(),CSVRun(["X"],[("1",)],"sum X")):
             r.cold_start()

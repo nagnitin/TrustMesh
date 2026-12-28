@@ -49,6 +49,9 @@ def request(run, mode):
         pool = ThreadPoolExecutor(1)
         port,key = pool.submit(p.stdout.readline).result(timeout=8).decode().split()
         run.pinned[run.worker] = Ed25519PublicKey.from_public_bytes(bytes.fromhex(key))
+        owner = run.reg.profiles[run.worker].owner
+        if run.owners.issue(owner,run.worker,run.pinned[run.worker]) != "certified":
+            return "unknown owner"
         run.keys.pop(run.worker,None)
         conn = HTTPConnection("127.0.0.1",int(port),timeout=run.remote_timeout)
         try:
