@@ -147,6 +147,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         if self.path in ("/csv", "/csv/status", "/csv/cancel", "/csv/close"):
             return self.csv_request()
+        if self.path.startswith("/proof/"):
+            from trustmesh.proof import check
+            try:
+                return self.reply(json.dumps(check(self.path.split("/")[-1])).encode())
+            except ValueError:
+                return self.send_error(400)
         parts = self.path.split("/")
         if len(parts) == 4 and parts[1] == "trial":
             _, _, regime, seed = parts

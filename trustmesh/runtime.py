@@ -199,6 +199,8 @@ class Run:
             body, sig = packet
             if body.get("assignment") != json.loads(encode(self.assignment)):
                 return self.unavailable("wrong assignment")
+            if body.get("kind") != "result":
+                return self.unavailable("malformed")
             body["assignment"] = self.assignment
             try:
                 self.pinned[self.worker].verify(sig, encode(body))
@@ -208,7 +210,13 @@ class Run:
             try:
                 self.summary(answer)
                 if hasattr(self,"names"):
-                    self.scale, self.selected, self.skipped = (answer[k] for k in ("scale","selected","skipped"))
+                    from .dataset import aggregate
+                    t = self.task
+                    _, self.scale, self.selected, self.skipped = aggregate(self.rows,t.operation,t.metric,t.group,t.condition)
+                    if not isinstance(answer.get("values"),dict):
+                        return self.unavailable("malformed")
+                elif not isinstance(answer.get("totals"),dict):
+                    return self.unavailable("malformed")
             except (KeyError, TypeError):
                 return self.unavailable("malformed")
             self.packet = packet

@@ -46,7 +46,7 @@ class Registry:
 
     def discover(self, social=True, floor=1, blocked=(), skill=None):
         skill = skill or self.analysis_skill
-        permission = "analyze" if skill == self.analysis_skill else "verify"
+        permission = "analyze" if skill == self.analysis_skill else ("verify" if skill == "audit" else "provide")
         edges = {}
         for key, r in self.receipts.items():
             if r.passed and (r.skill == skill or r.issuer == "Atlas" and r.skill == "refer"):

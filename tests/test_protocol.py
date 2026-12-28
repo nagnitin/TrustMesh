@@ -1,10 +1,26 @@
 import unittest
 from dataclasses import replace
-from trustmesh.runtime import Run
+from trustmesh.runtime import Run, Ed25519PrivateKey
 from trustmesh.dataset import CSVRun
 
 
 class Protocol(unittest.TestCase):
+    def test_unapproved_and_alias_reviews(self):
+        for r in (Run(),CSVRun(["X"],[("1",)],"sum X")):
+            r.finish()
+            nonce = list(r.reg.receipts)[-1]
+            for i in range(10):
+                name = f"alias{i}"
+                r.reg.profiles[name] = replace(r.reg.profiles["Atlas"],owner="Test")
+                r.keys[name] = Ed25519PrivateKey.generate()
+                r.pinned[name] = r.keys[name].public_key()
+                r.owners.issue("Test",name,r.pinned[name])
+                packet = r.sign_review(name,r.worker,nonce)
+                self.assertEqual(r.review(name,nonce,packet),"not requester")
+                r.reg.profiles[name] = replace(r.reg.profiles[name],owner=name)
+                self.assertEqual(r.review(name,nonce,packet),"unknown owner")
+            self.assertFalse(r.reg.reviews)
+
     def test_owners(self):
         r = Run()
         for i in range(20):
@@ -21,6 +37,20 @@ class Protocol(unittest.TestCase):
         r.reg.profiles[r.auditor] = replace(r.reg.profiles[r.auditor],owner="outsider")
         self.assertEqual(r.identity(r.auditor),"unknown owner")
         self.assertEqual(r.finish().events[-1]["kind"],"Unverified verdict")
+
+    def test_sources(self):
+        from trustmesh.team import combine
+        from trustmesh.sales import SALES
+        result = combine()
+        self.assertEqual(result["net"],sum(r[3]-r[4] for r in SALES))
+        for i,role in enumerate(("gross","refunds")):
+            self.assertEqual(result["inputs"][i]["reason"],"signed input verified")
+            for key,reason in (("dishonest","input mismatch"),("missing","missing input")):
+                bad = combine(**{key:role})
+                self.assertIsNone(bad["net"])
+                self.assertEqual(bad["inputs"][i]["reason"],reason)
+                self.assertEqual(bad["inputs"][i]["trust"],1/3)
+                self.assertEqual(bad["inputs"][1-i]["trust"],2/3)
 
     def test_cold(self):
         for r in (Run(),CSVRun(["X"],[("1",)],"sum X")):

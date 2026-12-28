@@ -158,3 +158,19 @@ async function askModel(fields){
     $('outcome').textContent='Could not plan. Turn off Qwen or restart the app.';
   }
 }
+
+for(const btn of document.querySelectorAll('[data-proof]'))btn.onclick=async()=>{
+  const out=$('proofRows'), buttons=document.querySelectorAll('[data-proof]');
+  buttons.forEach(b=>b.disabled=true);
+  out.textContent='Checking…';
+  try{
+    const resp=await fetch('/proof/'+btn.dataset.proof,{method:'POST',headers:{'X-TrustMesh':'local'}});
+    const data=await resp.json();
+    out.replaceChildren();
+    for(const pair of data){
+      const row=out.insertRow();
+      for(const value of pair)row.insertCell().textContent=value;
+    }
+  }catch{out.textContent='Check failed. No result.'}
+  finally{buttons.forEach(b=>b.disabled=false)}
+};
